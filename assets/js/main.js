@@ -21,8 +21,8 @@ const INITIAL_EDC_DATA = (typeof window !== 'undefined' && window.INITIAL_EDC_DA
 
 // LocalStorage Keys (bumped to v4 to ensure fresh seed synchronization)
 const STORAGE_KEYS = {
-  TEAM: 'edc_bbit_team_members_v4',
-  APPLICATIONS: 'edc_bbit_student_apps_v2'
+  TEAM: "edc_bbit_team_members_v5",
+  APPLICATIONS: "edc_bbit_student_apps_v2"
 };
 
 // Application State
@@ -63,43 +63,160 @@ document.addEventListener('DOMContentLoaded', () => {
 function initStorage() {
   state.alumniMembers = [...(INITIAL_EDC_DATA.alumniMembers || [])];
 
-  const storedTeam = localStorage.getItem(STORAGE_KEYS.TEAM);
-  let parsed = null;
-  if (storedTeam) {
-    try {
-      parsed = JSON.parse(storedTeam);
-    } catch (e) {
-      console.error('Error parsing stored team:', e);
-      parsed = null;
-    }
-  }
+  const staticMembers = extractStaticTeamMembers();
 
-  // Validate that the cached team contains the official 18-member roster
-  if (parsed && Array.isArray(parsed) && parsed.length >= 18 && parsed.some(m => m.name === 'Rajib Karmakar')) {
-    state.teamMembers = parsed.map(m => {
-      const seed = INITIAL_EDC_DATA.coreMembers.find(s => s.id === m.id);
-      if (seed && seed.photo) {
-        return { ...m, photo: seed.photo, photoClass: seed.photoClass };
+  if (staticMembers.length > 0) {
+    const staticNames = new Set(
+      staticMembers.map(member => member.name.toLowerCase().trim())
+    );
+
+    let cachedMembers = [];
+
+    ["edc_bbit_team_members_v5", "edc_bbit_team_members_v4"].forEach(key => {
+      try {
+        const stored = localStorage.getItem(key);
+
+        if (stored) {
+          const parsed = JSON.parse(stored);
+
+          if (Array.isArray(parsed)) {
+            cachedMembers.push(...parsed);
+          }
+        }
+      } catch (error) {
+        console.warn(`Could not read ${key}:`, error);
       }
-      return m;
     });
-  } else {
-    state.teamMembers = [...(INITIAL_EDC_DATA.coreMembers || [])];
+
+    const additions = cachedMembers.filter(member => {
+      if (!member || !member.name) return false;
+
+      return !staticNames.has(member.name.toLowerCase().trim());
+    });
+
+    state.teamMembers = [
+      ...staticMembers,
+      ...deduplicateMembers(additions)
+    ];
+
     try {
-      localStorage.setItem(STORAGE_KEYS.TEAM, JSON.stringify(state.teamMembers));
-    } catch (e) {}
+      localStorage.setItem(
+        STORAGE_KEYS.TEAM,
+        JSON.stringify(state.teamMembers)
+      );
+    } catch (error) {
+      console.warn("Could not save team roster:", error);
+    }
+  } else {
+    // Fallback if static team cards cannot be found.
+    state.teamMembers = [...(INITIAL_EDC_DATA.coreMembers || [])];
   }
 
   const storedApps = localStorage.getItem(STORAGE_KEYS.APPLICATIONS);
+
   if (storedApps) {
     try {
       state.studentApplications = JSON.parse(storedApps);
-    } catch (e) {
+    } catch (error) {
       state.studentApplications = [];
     }
   }
 }
 
+function extractStaticTeamMembers() {
+  const cards = document.querySelectorAll("#team-grid .team-card");
+
+  return Array.from(cards).map((card, index) => {
+    const name =
+      card.querySelector(".member-name")?.textContent.trim() || "";
+
+    if (!name) return null;
+
+    const role =
+      card.querySelector(".member-role")?.textContent.trim() ||
+      "Member";
+
+    const departmentText =
+      card.querySelector(".member-dept")?.textContent.trim() ||
+      "Engineering (BBIT)";
+
+    const yearMatch = departmentText.match(/(4th|3rd|2nd)\s*Year/i);
+    const year = yearMatch ? `${yearMatch[1]} Year` : "Core Team";
+
+    const department = departmentText
+      .replace(/•.*(4th|3rd|2nd)\s*Year.*$/i, "")
+      .replace(/\s*•\s*$/, "")
+      .trim();
+
+    const photoElement = card.querySelector(".member-avatar img");
+    const photo = photoElement?.getAttribute("src") || "";
+    const photoClass = photoElement?.getAttribute("class") || "";
+
+    const linkedinElement =
+      card.querySelector('a[href*="linkedin.com"]');
+    const githubElement =
+      card.querySelector('a[href*="github.com"]');
+
+    const skills = Array.from(
+      card.querySelectorAll(".skill-tag")
+    ).map(skill => skill.textContent.trim());
+
+    const bio =
+      card.querySelector(".member-bio")?.textContent.trim() ||
+      "Active team member advancing entrepreneurship initiatives at EDC BBIT.";
+
+    const normalizedRole = role.toLowerCase();
+
+    const isCore =
+      normalizedRole.includes("core") ||
+      normalizedRole.includes("lead");
+
+    let category = isCore ? "core" : "volunteer";
+
+    if (year !== "Core Team") {
+      category += ` ${year.toLowerCase()}`;
+    }
+
+    const idName = name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+
+    return {
+      id: `index-member-${index + 1}-${idName}`,
+      name,
+      role,
+      designation: role,
+      year,
+      department: department || "Engineering (BBIT)",
+      category,
+      bio,
+      skills,
+      linkedin: linkedinElement?.getAttribute("href") || "",
+      github: githubElement?.getAttribute("href") || "",
+      photo,
+      photoClass,
+      initials: getInitials(name),
+      avatarBg: "linear-gradient(135deg, #18181b, #000000)",
+      isHighlight: normalizedRole.includes("developer")
+    };
+  }).filter(Boolean);
+}
+
+function deduplicateMembers(members) {
+  const seen = new Set();
+
+  return members.filter(member => {
+    if (!member || !member.name) return false;
+
+    const key = member.name.toLowerCase().trim();
+
+    if (seen.has(key)) return false;
+
+    seen.add(key);
+    return true;
+  });
+}
 /**
  * Navigation & Scroll Highlighting
  */
