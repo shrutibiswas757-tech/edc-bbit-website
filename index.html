@@ -8,6 +8,24 @@
     content="Official website of the Entrepreneurship Development Cell (EDC) at Budge Budge Institute of Technology (BBIT). Fostering student innovation, hackathons, and startup incubation.">
   <meta name="author" content="Shruti Biswas, Developer & Organizer, EDC BBIT">
   <title>EDC BBIT — Entrepreneurship Development Cell | Budge Budge Institute of Technology</title>
+ 
+  <!-- /* Pushes the photo and name slightly down so they sit cleanly below the badge */ -->
+
+<style>
+  .team-card {
+    position: relative;
+  }
+
+  .member-role-badge {
+    position: absolute;
+    top: 12px !important;
+    right: 16px !important;
+  }
+
+  .member-header {
+    margin-top: 18px; /* Pushes the photo and name slightly down so they sit cleanly below the badge */
+  }
+</style>
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title" content="EDC BBIT — Entrepreneurship Development Cell">
@@ -41,7 +59,7 @@
         <div class="brand-logos-group">
           <img src="assets/images/bbit-logo.png" alt="BBIT College Logo" class="brand-logo college-logo"
             title="Budge Budge Institute of Technology">
-          <img src="assets/images/edc-logo.jpg" alt="EDC Cell Logo" class="brand-logo cell-logo"
+          <img src="assets/images/edclogo2.jpg.jpeg" alt="EDC Cell Logo" class="brand-logo cell-logo"
             title="Entrepreneurship Development Cell">
         </div>
         <div class="brand-title-wrap">
@@ -55,17 +73,18 @@
         <ul class="nav-links">
           <li><a href="#home" class="nav-link active">Home</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#edc-universe" class="nav-link">Ecosystem</a></li>
           <li><a href="#faculty" class="nav-link">Faculty</a></li>
           <li><a href="#initiatives" class="nav-link">Initiatives</a></li>
           <li><a href="#events" class="nav-link">Events</a></li>
           <li><a href="#team" class="nav-link">Team</a></li>
+          <li><a href="#alumni-section" class="nav-link">Alumni</a></li>
           <li><a href="#faq" class="nav-link">FAQ</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
         <div class="nav-actions">
           <a href="#join" class="btn btn-primary btn-sm">Join Cell</a>
-          <button id="open-member-modal-btn" class="btn btn-outline btn-sm" aria-label="Register as Core Member">+ Core
-            Member</button>
+          <button id="open-member-modal-btn" class="btn btn-outline btn-sm" aria-label="Register as Core Member">+ Core Member</button>
         </div>
       </nav>
 
@@ -84,10 +103,12 @@
       <ul class="mobile-nav-links">
         <li><a href="#home" class="mobile-nav-link">Home</a></li>
         <li><a href="#about" class="mobile-nav-link">About EDC</a></li>
+        <li><a href="#edc-universe" class="mobile-nav-link">Our Ecosystem Universe</a></li>
         <li><a href="#faculty" class="mobile-nav-link">Faculty Leadership</a></li>
         <li><a href="#initiatives" class="mobile-nav-link">What We Do</a></li>
-        <li><a href="#events" class="mobile-nav-link">Events &amp; Hackathons</a></li>
+        <li><a href="#events" class="mobile-nav-link">Events &amp; Reports Gallery</a></li>
         <li><a href="#team" class="mobile-nav-link">Core Team &amp; Organizers</a></li>
+        <li><a href="#alumni-section" class="mobile-nav-link">Pioneers &amp; Alumni Network</a></li>
         <li><a href="#join" class="mobile-nav-link">Join EDC BBIT</a></li>
         <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
         <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
@@ -106,61 +127,211 @@
       </div>
     </div>
   </header>
-
   <main>
     <!-- ==========================================================================
          Hero Section
          ========================================================================== -->
-    <section id="home" class="hero-section">
-      <div class="container hero-content">
-        <div class="hero-college-badge">
-          <img src="assets/images/bbit-logo.png" alt="Budge Budge Institute of Technology Crest"
-            class="hero-college-emblem">
-          <span>Budge Budge Institute of Technology</span>
+  <section id="home" class="strip-hero">
+  <div class="strip-hero-copy">
+    <p class="strip-label">From Job Seekers to Job Creators</p>
+    <h1>Turn bold ideas into real impact.</h1>
+    <p class="strip-description">
+      EDC BBIT helps students explore entrepreneurship, develop ideas, and build
+      the skills and connections to bring new ventures to life.
+    </p>
+    <div class="strip-hero-actions">
+      <a href="#about" class="strip-button dark">Discover EDC</a>
+      <a href="#team" class="strip-button">Meet the Core Team</a>
+    </div>
+    <div class="strip-highlights" aria-label="EDC activities">
+      <span>Startup mentoring</span>
+      <span>Hackathons</span>
+      <span>Student innovation</span>
+    </div>
+  </div>
+  <div class="strip-hero-mark" aria-label="EDC BBIT logo">
+    <img src="assets/images/edclogo2.jpg.jpeg" alt="EDC BBIT logo">
+  </div>
+</section>
+<!-- ==========================================================================
+         Ecosystem / Universe Section
+         ========================================================================== -->
+    <section id="edc-universe" class="universe-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Our Ecosystem</span>
+      <h2 class="section-title">
+        The <span class="text-gradient">EDC BBIT Universe</span>
+      </h2>
+      <p class="section-desc">
+        A campus network connecting ideas, research, student communities, and entrepreneurship.
+      </p>
+    </div>
+    <div class="universe-shell">
+      <div class="universe-topline">
+        <span class="universe-status">
+          <span></span> IDEAS IN MOTION
+        </span>
+        <span class="universe-hint">💡 Click circle for overview • <strong>Double-click for full dossier</strong></span>
+      </div>
+      <div class="universe-stage">
+        <div class="universe-core" aria-label="EDC BBIT Core">
+          <img src="assets/images/edc-logo.jpg" alt="EDC BBIT logo" onerror="this.src='assets/images/edclogo2.jpg.jpeg'">
+          <strong>EDC</strong>
+          <span>BBIT</span>
         </div>
-
-        <div class="hero-badge">
-          <span class="pulse-dot"></span>
-          <span>Official Entrepreneurship Development Cell • BBIT</span>
+        <div class="universe-orbit orbit-inner">
+          <button
+            class="universe-node planet-top"
+            type="button"
+            data-node-id="bbit-campus"
+            data-title="BBIT Kolkata"
+            data-description="The campus home of EDC BBIT, supporting student entrepreneurship, innovation, and new ventures."
+            data-url="https://bbit.edu.in"
+            aria-pressed="false"
+            title="Double-click to open full dossier">
+            <span class="planet-content">
+              <i class="node-dot"></i>
+              <span class="planet-copy">
+                <strong>BBIT Kolkata</strong>
+                <small>Campus community</small>
+              </span>
+            </span>
+          </button>
+          <button
+            class="universe-node planet-bottom"
+            type="button"
+            data-node-id="rd-cell"
+            data-title="R&amp;D Cell"
+            data-description="Connects research with student ideas and supports practical exploration and prototype development."
+            data-url="https://bbit.edu.in"
+            aria-pressed="false"
+            title="Double-click to open full dossier">
+            <span class="planet-content">
+              <i class="node-dot"></i>
+              <span class="planet-copy">
+                <strong>R&amp;D Cell</strong>
+                <small>Research &amp; prototypes</small>
+              </span>
+            </span>
+          </button>
         </div>
-
-        <h1 class="hero-title">
-          From <span class="text-gradient">Job Seekers</span><br>to <span class="text-gradient">Job Creators</span>
-        </h1>
-
-        <p class="hero-subtitle">
-          Welcome to the official portal of <strong>EDC BBIT</strong>. We empower students across engineering and
-          management to transform disruptive ideas into viable, venture-backed startups and impactful technologies.
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="#join" class="btn btn-primary">
-            <span>Join EDC as Student</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-          <a href="#team" class="btn btn-secondary">
-            <span>Meet Core Team</span>
-          </a>
-          <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer"
-            class="btn btn-outline">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
-            </svg>
-            <span>Follow on LinkedIn</span>
-          </a>
+        <div class="universe-orbit orbit-middle">
+          <button
+            class="universe-node planet-left"
+            type="button"
+            data-node-id="iic-bbit"
+            data-title="Institution's Innovation Council"
+            data-description="Encourages creative thinking, innovation activities, design thinking, and entrepreneurial programs."
+            data-url="https://mic.gov.in"
+            aria-pressed="false"
+            title="Double-click to open full dossier">
+            <span class="planet-content">
+              <i class="node-dot"></i>
+              <span class="planet-copy">
+                <strong>IIC</strong>
+                <small>Innovation council</small>
+              </span>
+            </span>
+          </button>
+          <button
+            class="universe-node planet-right"
+            type="button"
+            data-node-id="gdgc-bbit"
+            data-title="GDGC on Campus"
+            data-description="Brings student developers together to learn, collaborate, exchange ideas, and build technology."
+            data-url="https://gdg.community.dev/"
+            aria-pressed="false"
+            title="Double-click to open full dossier">
+            <span class="planet-content">
+              <i class="node-dot"></i>
+              <span class="planet-copy">
+                <strong>GDGC</strong>
+                <small>Developer community</small>
+              </span>
+            </span>
+          </button>
         </div>
-
-        <!-- Live Stats Strip -->
-        <div id="stats-strip" class="stats-strip" aria-label="Key EDC Statistics">
-          <!-- Populated by JavaScript -->
+        <div class="universe-orbit orbit-outer">
+          <button
+            class="universe-node planet-upper"
+            type="button"
+            data-node-id="student-founders"
+            data-title="Student Founders"
+            data-description="Student teams exploring business ideas, testing solutions, and taking the first steps toward startups."
+            data-url="https://www.linkedin.com/company/ed-cell-bbit/"
+            aria-pressed="false"
+            title="Double-click to open full dossier">
+            <span class="planet-content">
+              <i class="node-dot"></i>
+              <span class="planet-copy">
+                <strong>Student Founders</strong>
+                <small>Ideas &amp; ventures</small>
+              </span>
+            </span>
+          </button>
+          <button
+            class="universe-node planet-lower-left"
+            type="button"
+            data-node-id="mentors-industry"
+            data-title="Mentors &amp; Industry"
+            data-description="Connects students with mentors and industry experience for guidance, feedback, and practical insight."
+            data-url="https://www.linkedin.com/company/ed-cell-bbit/"
+            aria-pressed="false"
+            title="Double-click to open full dossier">
+            <span class="planet-content">
+              <i class="node-dot"></i>
+              <span class="planet-copy">
+                <strong>Mentors &amp; Industry</strong>
+                <small>Guidance &amp; insight</small>
+              </span>
+            </span>
+          </button>
+          <button
+            class="universe-node planet-lower-right"
+            type="button"
+            data-node-id="events-challenges"
+            data-title="Events &amp; Challenges"
+            data-description="Workshops, idea challenges, meetups, and hackathons turn ideas into shared learning experiences."
+            data-url="#events"
+            aria-pressed="false"
+            title="Double-click to open full dossier">
+            <span class="planet-content">
+              <i class="node-dot"></i>
+              <span class="planet-copy">
+                <strong>Events &amp; Challenges</strong>
+                <small>Build &amp; collaborate</small>
+              </span>
+            </span>
+          </button>
         </div>
       </div>
-    </section>
-
+      <div class="universe-detail glass-panel" aria-live="polite">
+        <div class="universe-detail-topline">
+          <span class="universe-detail-kicker">EXPLORE THE NETWORK</span>
+          <span class="universe-detail-badge legend-teal" id="universe-detail-badge">Campus Hub</span>
+        </div>
+        <h3 id="universe-detail-title">BBIT Kolkata</h3>
+        <p id="universe-detail-description">
+          The campus home of EDC BBIT, supporting student entrepreneurship, cutting-edge engineering labs, and institutional startup incubation policy.
+        </p>
+        <div class="universe-detail-actions">
+          <button id="open-planet-modal-btn" class="btn btn-primary btn-sm" type="button">
+            🔍 Explore Dossier
+          </button>
+          <a id="universe-detail-url" href="https://bbit.edu.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            Visit Official Portal
+          </a>
+        </div>
+      </div>
+      <div class="universe-legend" aria-label="Ecosystem colors">
+        <span><i class="legend-teal"></i> Campus</span>
+        <span><i class="legend-coral"></i> Innovation</span>
+        <span><i class="legend-violet"></i> Community</span>
+      </div>
+    </div>
+  </div>
+</section>
     <!-- ==========================================================================
          About EDC Section
          ========================================================================== -->
@@ -172,7 +343,6 @@
           <p class="section-desc">The beating heart of campus innovation, technology translation, and student
             entrepreneurship at Budge Budge Institute of Technology.</p>
         </div>
-
         <div class="about-grid">
           <div class="about-narrative">
             <h3>Nurturing Tomorrow's Visionary Founders</h3>
@@ -185,7 +355,6 @@
               alone. EDC acts as the bridge connecting visionary student ideas with business mentoring, prototype
               funding, and venture development.
             </p>
-
             <div class="motto-banner">
               <div class="icon">🚀</div>
               <div>
@@ -194,7 +363,6 @@
                   employment generators."</div>
               </div>
             </div>
-
             <ul class="about-highlights-list">
               <li>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -248,7 +416,6 @@
         </div>
       </div>
     </section>
-
     <!-- ==========================================================================
          Faculty Leadership Section (President & Convener)
          ========================================================================== -->
@@ -262,7 +429,9 @@
         </div>
 
         <div class="faculty-grid">
+
           <!-- President: Dr. Prof. Ashok Kumar Shaw -->
+
           <div class="faculty-card president-card">
             <div class="faculty-badge-top">President — EDC BBIT &amp; IIC</div>
             <div class="faculty-header">
@@ -385,12 +554,21 @@
         <div class="section-header">
           <span class="section-tag">Campus Milestones</span>
           <h2 class="section-title">Flagship <span class="text-gradient">Events &amp; Hackathons</span></h2>
-          <p class="section-desc">Marquee competitions, ideathons, and summits engineered by EDC and student partner
-            clubs.</p>
+          <p class="section-desc">Marquee competitions, hackathons, outreach programs, and masterclasses engineered by EDC, IIC, and campus partner clubs.</p>
+        </div>
+
+        <!-- Event Filter Tabs -->
+        <div class="events-controls-bar">
+          <div class="filter-pills-group" role="tablist" aria-label="Event categories">
+            <button class="event-filter-btn active" data-category="all" type="button">All Events (7)</button>
+            <button class="event-filter-btn" data-category="competitions" type="button">Competitions &amp; Hackathons</button>
+            <button class="event-filter-btn" data-category="workshops" type="button">Workshops &amp; Masterclasses</button>
+            <button class="event-filter-btn" data-category="outreach" type="button">Outreach &amp; STEM</button>
+          </div>
         </div>
 
         <div id="events-grid" class="events-grid">
-          <!-- Populated by JavaScript -->
+          <!-- Populated by JavaScript with rich event cards & reports -->
         </div>
       </div>
     </section>
@@ -438,16 +616,22 @@
         <div id="team-grid" class="team-grid" aria-live="polite">
           <!-- 1. Rajib Karmakar -->
           <div class="team-card">
-            <div class="member-role-badge">Core Member</div>
+            <div class="member-role-badge"> <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+              </svg> Core Member</div>
             <div class="member-header">
               <div class="member-avatar"><img src="assets/images/rajib-karmakar.jpg" alt="Rajib Karmakar" class="avatar-rajib"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Rajib Karmakar</h4>
-                <span class="member-role">Core Member</span>
+                <span class="member-role"> 
+                 Core Member</span>
                 <span class="member-dept">Engineering (BBIT) • <strong>4th Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">4th Year Core Member guiding strategic cell initiatives, event execution, and student startup acceleration.</p>
+            <p class="member-bio">4th Year Core Member guiding strategic cell initiatives, event execution, and student
+              startup acceleration.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Strategic Planning</span>
               <span class="skill-tag">Team Leadership</span>
@@ -455,15 +639,21 @@
               <span class="skill-tag">Event Logistics</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+919153136004" class="member-contact-pill" title="Call Rajib Karmakar">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 9153136004
-                </a>
-              </div>
+              
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/rajibkarmakar47/" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
+                </a>
+                 <a href="https://github.com/shrutibiswas757-tech" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -471,7 +661,11 @@
 
           <!-- 2. Supravat Pal -->
           <div class="team-card">
-            <div class="member-role-badge">Core Member</div>
+            <div class="member-role-badge"> <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+              </svg> Core Member</div>
             <div class="member-header">
               <div class="member-avatar"><img src="assets/images/supravat-pal.jpg" alt="Supravat Pal" class="avatar-supravat"></div>
               <div class="member-title-info">
@@ -480,7 +674,8 @@
                 <span class="member-dept">Engineering (BBIT) • <strong>4th Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">4th Year Core Member coordinating student innovation pipelines, technical evaluation, and event operations.</p>
+            <p class="member-bio">4th Year Core Member coordinating student innovation pipelines, technical evaluation,
+              and event operations.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Operations Management</span>
               <span class="skill-tag">Event Planning</span>
@@ -488,89 +683,32 @@
               <span class="skill-tag">Logistics</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+917439928855" class="member-contact-pill" title="Call Supravat Pal">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 7439928855
-                </a>
-              </div>
+  
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/supravatpaul2021" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
+                </a>
+                 <a href="https://github.com/Supravat2021" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
             </div>
           </div>
-
-          <!-- 3. Tirtha Shankar Khan -->
+<!-- 5. Avinaba Mitra -->
           <div class="team-card">
-            <div class="member-role-badge">Core Member</div>
-            <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #3f3f46, #18181b);">TK</div>
-              <div class="member-title-info">
-                <h4 class="member-name">Tirtha Shankar Khan</h4>
-                <span class="member-role">Core Member</span>
-                <span class="member-dept">Engineering (BBIT) • <strong>4th Year</strong></span>
-              </div>
-            </div>
-            <p class="member-bio">4th Year Core Member spearheading technical oversight, cross-club synchronization, and major hackathon challenges.</p>
-            <div class="member-skills-list">
-              <span class="skill-tag">Project Coordination</span>
-              <span class="skill-tag">Technical Oversight</span>
-              <span class="skill-tag">Outreach</span>
-              <span class="skill-tag">Operations</span>
-            </div>
-            <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+919382087189" class="member-contact-pill" title="Call Tirtha Shankar Khan">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 9382087189
-                </a>
-              </div>
-              <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4. Arva Jatin -->
-          <div class="team-card">
-            <div class="member-role-badge">Core Member</div>
-            <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #27272a, #09090b);">AJ</div>
-              <div class="member-title-info">
-                <h4 class="member-name">Arva Jatin</h4>
-                <span class="member-role">Core Member</span>
-                <span class="member-dept">Engineering (BBIT) • <strong>3rd Year</strong></span>
-              </div>
-            </div>
-            <p class="member-bio">3rd Year Core Member managing student engagement, administrative operations, and ideation bootcamp workflows.</p>
-            <div class="member-skills-list">
-              <span class="skill-tag">Event Management</span>
-              <span class="skill-tag">Student Engagement</span>
-              <span class="skill-tag">Administration</span>
-              <span class="skill-tag">Outreach</span>
-            </div>
-            <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+918240811834" class="member-contact-pill" title="Call Arva Jatin">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 8240811834
-                </a>
-              </div>
-              <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- 5. Avinaba Mitra -->
-          <div class="team-card">
-            <div class="member-role-badge">Core Member</div>
+            <div class="member-role-badge"> <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+              </svg> Core Member</div>
             <div class="member-header">
               <div class="member-avatar"><img src="assets/images/avinaba-mitra.jpg" alt="Avinaba Mitra" class="avatar-avinaba"></div>
               <div class="member-title-info">
@@ -579,7 +717,8 @@
                 <span class="member-dept">Engineering (BBIT) • <strong>3rd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">3rd Year Core Member leading innovation strategy, hackathon tracks, and technical operational execution.</p>
+            <p class="member-bio">3rd Year Core Member leading innovation strategy, hackathon tracks, and technical
+              operational execution.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Innovation Strategy</span>
               <span class="skill-tag">Hackathon Logistics</span>
@@ -587,16 +726,99 @@
               <span class="skill-tag">Problem Solving</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+919734094131" class="member-contact-pill" title="Call Avinaba Mitra">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 9734094131
+
+              <div class="member-socials">
+                <a href="https://www.linkedin.com/in/avinaba-mitra-62023a437/" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
+                </a>
+              
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Tirtha Shankar Khan -->
+          <div class="team-card">
+            <div class="member-role-badge"> <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+              </svg> Core Member</div>
+            <div class="member-header">
+              <div class="member-avatar"><img src="assets/images/tirtha.jpg.jpeg" alt="Supravat Pal" class="avatar-supravat"></div>
+              <div class="member-title-info">
+                <h4 class="member-name">Tirtha Shankar Khan</h4>
+                <span class="member-role">Core Member</span>
+                <span class="member-dept">Engineering (BBIT) • <strong>4th Year</strong></span>
+              </div>
+            </div>
+            <p class="member-bio">4th Year Core Member spearheading technical oversight, cross-club synchronization, and
+              major hackathon challenges.</p>
+            <div class="member-skills-list">
+              <span class="skill-tag">Project Coordination</span>
+              <span class="skill-tag">Technical Oversight</span>
+              <span class="skill-tag">Outreach</span>
+              <span class="skill-tag">Operations</span>
+            </div>
+            <div class="member-card-footer">
+             
+              <div class="member-socials">
+                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
+                </a>
+            
+                 <a href="https://github.com/shrutibiswas757-tech" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
+            </div>
+          </div>
+          <!-- 4. Arva Jatin -->
+          <div class="team-card">
+            <div class="member-role-badge"> <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+              </svg> Core Member</div>
+        
+              <div class="member-header">
+              <div class="member-avatar"><img src="assets/images/JATIN.jpg.jpeg" alt="Arva Jatin" class="avatar-arva"></div>
+              <div class="member-title-info">
+                <h4 class="member-name">Arva Jatin</h4>
+                <span class="member-role">Core Member</span>
+                <span class="member-dept">Engineering (BBIT) • <strong>3rd Year</strong></span>
+              </div>
+            </div>
+            <p class="member-bio">3rd Year Core Member managing student engagement, administrative operations, and
+              ideation bootcamp workflows.</p>
+            <div class="member-skills-list">
+              <span class="skill-tag">Event Management</span>
+              <span class="skill-tag">Student Engagement</span>
+              <span class="skill-tag">Administration</span>
+              <span class="skill-tag">Outreach</span>
+            </div>
+            <div class="member-card-footer">
+        
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/jatin-roy-1a6697401?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
                 </a>
+                
               </div>
             </div>
           </div>
@@ -605,30 +827,31 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #3f3f46, #27272a);">AK</div>
+              <div class="member-avatar"><img src="assets/images/aritro.jpg.jpeg" alt="Aritroy Kundu" class="avatar-Aritroy"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Aritroy Kundu</h4>
                 <span class="member-role">Volunteer</span>
                 <span class="member-dept">Engineering (BBIT) • <strong>3rd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">3rd Year Volunteer providing technical support, equipment coordination, and campus outreach for EDC activities.</p>
+            <p class="member-bio">3rd Year Volunteer providing technical support, equipment coordination, and campus
+              outreach for EDC activities.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Technical Support</span>
               <span class="skill-tag">Event Logistics</span>
               <span class="skill-tag">Campus Outreach</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+919382211382" class="member-contact-pill" title="Call Aritroy Kundu">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 9382211382
-                </a>
-              </div>
+                  
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/aritroy-kundu-86b6a2376" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
                 </a>
+                
               </div>
             </div>
           </div>
@@ -637,14 +860,15 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #52525b, #27272a);">NS</div>
+              <div class="member-avatar"><img src="assets/images/navneet.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Navneet Singh</h4>
                 <span class="member-role">Volunteer</span>
                 <span class="member-dept">Engineering (BBIT) • <strong>3rd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">3rd Year Volunteer handling inter-departmental communications, public relations, and event hosting.</p>
+            <p class="member-bio">3rd Year Volunteer handling inter-departmental communications, public relations, and
+              event hosting.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Public Relations</span>
               <span class="skill-tag">Communication</span>
@@ -652,16 +876,16 @@
               <span class="skill-tag">Outreach</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+917070444574" class="member-contact-pill" title="Call Navneet Singh">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 7070444574
-                </a>
-              </div>
+             
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/navneet-singh-029782444" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
                 </a>
+                
               </div>
             </div>
           </div>
@@ -670,14 +894,15 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #27272a, #18181b);">AP</div>
+              <div class="member-avatar"><img src="assets/images/ankur.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Ankur Pal</h4>
                 <span class="member-role">Volunteer</span>
                 <span class="member-dept">Engineering (BBIT) • <strong>3rd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">3rd Year Volunteer managing registration desks, attendee tracking, and infrastructure coordination during hackathons.</p>
+            <p class="member-bio">3rd Year Volunteer managing registration desks, attendee tracking, and infrastructure
+              coordination during hackathons.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Operations</span>
               <span class="skill-tag">Registration Support</span>
@@ -685,15 +910,14 @@
               <span class="skill-tag">Logistics</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+919875415054" class="member-contact-pill" title="Call Ankur Pal">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 9875415054
-                </a>
-              </div>
+
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/ankur-pal-b494172b3?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -702,35 +926,34 @@
           <!-- 9. Khushi Kumari -->
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
-            <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #3f3f46, #09090b);">KK</div>
+           <div class="member-header">
+              <div class="member-avatar"><img src="assets/images/khusi.jpeg" alt="Khushi Kumari" class="avatar-khushik"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Khushi Kumari</h4>
                 <span class="member-role">Volunteer</span>
                 <span class="member-dept">Engineering (BBIT) • <strong>3rd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">3rd Year Volunteer driving visual design assets, social media branding, and creative participant campaigns.</p>
+            <p class="member-bio">3rd Year Volunteer driving visual design assets, social media branding, and creative
+              participant campaigns.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Creative Design</span>
               <span class="skill-tag">Social Media</span>
               <span class="skill-tag">Participant Engagement</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+919608875808" class="member-contact-pill" title="Call Khushi Kumari">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 9608875808
-                </a>
-              </div>
+                
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/khushi-kumari-a53617223?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
                 </a>
               </div>
             </div>
           </div>
-
           <!-- 10. Surojit Roy -->
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
@@ -742,22 +965,29 @@
                 <span class="member-dept">Engineering (BBIT) • <strong>3rd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">3rd Year Volunteer assisting with ground logistics, audio-visual technical setups, and event stage flow management.</p>
+            <p class="member-bio">3rd Year Volunteer assisting with ground logistics, audio-visual technical setups, and
+              event stage flow management.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Logistics Management</span>
               <span class="skill-tag">Technical Setup</span>
               <span class="skill-tag">Event Coordination</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+917980488817" class="member-contact-pill" title="Call Surojit Roy">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 7980488817
-                </a>
-              </div>
+              
               <div class="member-socials">
-                <a href="https://www.linkedin.com/in/surojit-roy-04a844373/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/surojit-roy-04a844373?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
+                </a>
+                <a href="https://github.com/Surojit7980" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -774,22 +1004,29 @@
                 <span class="member-dept">Information Technology • <strong>3rd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">3rd Year Volunteer handling media capture, digital certificate administration, and technical coordination.</p>
+            <p class="member-bio">3rd Year Volunteer handling media capture, digital certificate administration, and
+              technical coordination.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Media Operations</span>
               <span class="skill-tag">Infrastructure</span>
               <span class="skill-tag">Technical Coordination</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+916294402163" class="member-contact-pill" title="Call Kuntal Mondal">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 6294402163
-                </a>
-              </div>
+
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/kuntal-mondal-b6a444354?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
+                </a>
+                <a href="https://github.com/kuntal-1729" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -799,29 +1036,36 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #3f3f46, #18181b);">SP</div>
+              <div class="member-avatar"><img src="assets/images/sudi.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Sudip Pal</h4>
                 <span class="member-role">Volunteer</span>
                 <span class="member-dept">Engineering (BBIT) • <strong>2nd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">2nd Year Volunteer facilitating junior student participation, hackathon desk management, and venue setup.</p>
+            <p class="member-bio">2nd Year Volunteer facilitating junior student participation, hackathon desk
+              management, and venue setup.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Campus Logistics</span>
               <span class="skill-tag">Technical Support</span>
               <span class="skill-tag">Volunteer Operations</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+919641718883" class="member-contact-pill" title="Call Sudip Pal">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 9641718883
-                </a>
-              </div>
+              
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/sudip-pal-959413429?utm_source=share_via&utm_content=profile&utm_medium=member_android " target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
+                </a>
+                <a href="https://github.com/sudippal956461-hub" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -829,31 +1073,44 @@
 
           <!-- 13. Abhradeep Basu -->
           <div class="team-card">
-            <div class="member-role-badge volunteer-badge">Volunteer</div>
+            
+            <div class="member-role-badge volunteer-badge "><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+              </svg> Developer &amp; Volunteer </div>
             <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #52525b, #18181b);">AB</div>
+              <div class="member-avatar"><img src="assets/images/abra.jpg.jpeg" alt="Abhradeep Basu" class="avatar-abhra"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Abhradeep Basu</h4>
-                <span class="member-role">Volunteer</span>
+                <span class="member-role">Developer & Volunteer</span>
                 <span class="member-dept">Engineering (BBIT) • <strong>2nd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">2nd Year Volunteer supporting software platforms, digital form workflows, and technical helpdesks.</p>
+            <p class="member-bio">2nd Year Volunteer & Developer supporting software platforms, digital form workflows, and
+              technical helpdesks.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Software Development</span>
               <span class="skill-tag">Web Coordination</span>
               <span class="skill-tag">System Setup</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+916290037905" class="member-contact-pill" title="Call Abhradeep Basu">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 6290037905
-                </a>
-              </div>
+              
+                  
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/abhradeep-basu-254a7b2a7?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
+                </a>
+                <a href="https://github.com/TrojenRex" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -863,29 +1120,36 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #27272a, #000000);">AK</div>
+              <div class="member-avatar"><img src="assets/images/avnishkr.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Avnish Kumar</h4>
                 <span class="member-role">Volunteer</span>
                 <span class="member-dept">Engineering (BBIT) • <strong>2nd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">2nd Year Volunteer actively promoting EDC initiatives, student awareness campaigns, and membership drives across campus.</p>
+            <p class="member-bio">2nd Year Volunteer actively promoting EDC initiatives, student awareness campaigns,
+              and membership drives across campus.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Publicity</span>
               <span class="skill-tag">Outreach</span>
               <span class="skill-tag">Student Relations</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+917044313170" class="member-contact-pill" title="Call Avnish Kumar">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 7044313170
-                </a>
-              </div>
+            
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
+                </a>
+                <a href="https://github.com/Motomoto6908" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -895,29 +1159,30 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #3f3f46, #27272a);">NK</div>
+              <div class="member-avatar"><img src="assets/images/niki.jpg.jpeg" alt="Nitika Kumari" class="avatar-niki"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Nitika Kumari</h4>
                 <span class="member-role">Volunteer</span>
                 <span class="member-dept">Engineering (BBIT) • <strong>2nd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">2nd Year Volunteer crafting publicity collaterals, organizing certificates, and managing participant hospitality.</p>
+            <p class="member-bio">2nd Year Volunteer crafting publicity collaterals, organizing certificates, and
+              managing participant hospitality.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Creative Assets</span>
               <span class="skill-tag">Event Documentation</span>
               <span class="skill-tag">Community Engagement</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+917980460545" class="member-contact-pill" title="Call Nitika Kumari">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 7980460545
-                </a>
-              </div>
+            
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+        
+                <a href="https://github.com/Nitika7980" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -927,29 +1192,30 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #52525b, #27272a);">KS</div>
+              <div class="member-avatar"><img src="assets/images/khusisri.jpg.jpeg" alt="Khushi Srivastav" class="avatar-khusisri"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Khushi Srivastav</h4>
                 <span class="member-role">Volunteer</span>
                 <span class="member-dept">Engineering (BBIT) • <strong>2nd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">2nd Year Volunteer leading stage communications, speaker introductions, and public relations for cell events.</p>
+            <p class="member-bio">2nd Year Volunteer leading stage communications, speaker introductions, and public
+              relations for cell events.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Anchoring</span>
               <span class="skill-tag">Public Relations</span>
               <span class="skill-tag">Stage Management</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+918240744408" class="member-contact-pill" title="Call Khushi Srivastav">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 8240744408
-                </a>
-              </div>
+
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                
+                <a href="https://github.com/khushisrivastav06" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -958,30 +1224,31 @@
           <!-- 17. Anushree Jana -->
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
-            <div class="member-header">
-              <div class="member-avatar" style="background: linear-gradient(135deg, #3f3f46, #18181b);">AJ</div>
+           <div class="member-header">
+              <div class="member-avatar"><img src="assets/images/anusre.jpg.jpeg" alt="Anushree Jana" class="avatar-anusre"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Anushree Jana</h4>
                 <span class="member-role">Volunteer</span>
                 <span class="member-dept">Engineering (BBIT) • <strong>2nd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">2nd Year Volunteer coordinating guest hospitality, student registrations, and event feedback collection.</p>
+            <p class="member-bio">2nd Year Volunteer coordinating guest hospitality, student registrations, and event
+              feedback collection.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Hospitality &amp; PR</span>
               <span class="skill-tag">Documentation</span>
               <span class="skill-tag">Event Management</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+918670218593" class="member-contact-pill" title="Call Anushree Jana">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 8670218593
-                </a>
-              </div>
+              
               <div class="member-socials">
-                <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+               
+                <a href="https://github.com/janaanushree885-creator" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -990,7 +1257,11 @@
           <!-- 18. Shruti Biswas (Developer & Organizer Highlight) -->
           <div class="team-card featured-developer">
             <div class="featured-ribbon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+              </svg>
               Lead Developer &amp; Organizer
             </div>
             <div class="member-header">
@@ -1001,7 +1272,8 @@
                 <span class="member-dept">Computer Science &amp; Engineering • <strong>2nd Year</strong></span>
               </div>
             </div>
-            <p class="member-bio">Developer &amp; Organizer of the official EDC BBIT website and portal. Architecting web systems, student onboarding passes, and interactive member registries.</p>
+            <p class="member-bio">Developer &amp; Organizer of the official EDC BBIT website and portal. Architecting
+              web systems, student onboarding passes, and interactive member registries.</p>
             <div class="member-skills-list">
               <span class="skill-tag">Full Stack Development</span>
               <span class="skill-tag">Web Architecture</span>
@@ -1009,18 +1281,20 @@
               <span class="skill-tag">Event Operations</span>
             </div>
             <div class="member-card-footer">
-              <div class="member-contact-wrap">
-                <a href="tel:+917044411911" class="member-contact-pill" title="Call Shruti Biswas">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  +91 7044411911
-                </a>
-              </div>
               <div class="member-socials">
-                <a href="https://www.linkedin.com/in/shruti-biswas-127250313/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+                <a href="https://www.linkedin.com/in/shruti-biswas-127250313/" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
+                  </svg>
                 </a>
-                <a href="https://github.com/shrutibiswas757-tech" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                <a href="https://github.com/shrutibiswas757-tech" target="_blank" rel="noopener noreferrer"
+                  class="social-icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -1033,7 +1307,37 @@
         </div>
       </div>
     </section>
+    <!-- ==========================================================================
+         Alumni & Founding Pioneers Network (Under Team Section)
+         ========================================================================== -->
+    <section id="alumni-section" class="alumni-sub-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Legacy &amp; Heritage</span>
+          <h2 class="section-title">EDC <span class="text-gradient">Alumni &amp; Founding Pioneers</span></h2>
+          <p class="section-desc">Honoring the pioneering student leaders, founding committee heads, and governing patrons who established the entrepreneurial foundation at BBIT.</p>
+        </div>
 
+        <!-- Alumni Controls Bar -->
+        <div class="alumni-controls-bar">
+          <div class="filter-pills-group" role="tablist" aria-label="Alumni categories">
+            <button class="alumni-filter-btn active" data-filter="all" type="button">All Pioneers (30)</button>
+            <button class="alumni-filter-btn" data-filter="governing" type="button">Governing Patron (1)</button>
+            <button class="alumni-filter-btn" data-filter="core" type="button">Founding Core (5)</button>
+            <button class="alumni-filter-btn" data-filter="volunteer" type="button">Past Volunteers (24)</button>
+          </div>
+
+          <div class="team-actions-right">
+            <div class="search-input-wrapper">
+              <input type="text" id="alumni-search-input" placeholder="Search pioneer by name, role, dept..." aria-label="Search alumni">
+            </div>
+          </div>
+        </div>
+
+        <!-- Alumni Grid (Populated dynamically from INITIAL_EDC_DATA.alumniMembers) -->
+        <div id="alumni-grid" class="alumni-grid"></div>
+      </div>
+    </section>
     <!-- ==========================================================================
          Join EDC BBIT (Student Registration)
          ========================================================================== -->
@@ -1389,7 +1693,7 @@
           <h4>
             <img src="assets/images/bbit-logo.png" alt="BBIT Logo"
               style="height: 34px; width: auto; object-fit: contain;">
-            <img src="assets/images/edc-logo.jpg" alt="EDC Logo"
+            <img src="assets/images/edclogo2.jpg.jpeg" alt="EDC Logo"
               style="height: 30px; width: 30px; border-radius: 4px; object-fit: cover; border: 1px solid #e2e8f0;">
             EDC <span>BBIT</span>
           </h4>
@@ -1447,11 +1751,7 @@
         <div>
           © 2026 Entrepreneurship Development Cell (EDC), BBIT. All Rights Reserved.
         </div>
-        <div class="developer-badge-footer">
-          <span>⚡ Designed &amp; Developed by</span>
-          <span class="dev-name">Shruti Biswas</span>
-          <span style="font-size: 0.75rem; opacity: 0.85;">(Developer &amp; Organizer, EDC BBIT)</span>
-        </div>
+       
       </div>
     </div>
   </footer>
@@ -1562,6 +1862,76 @@
     </form>
   </dialog>
 
+  
+  <!-- ==========================================================================
+       Ecosystem Planet Dossier Modal (Triggered on Double-Click or Button)
+       ========================================================================== -->
+  <dialog id="planet-detail-modal" class="custom-modal glass-modal" aria-labelledby="planet-modal-title">
+    <div class="modal-header">
+      <div class="planet-modal-header-info">
+        <span id="planet-modal-badge" class="planet-modal-badge">Campus Hub</span>
+        <h3 id="planet-modal-title">BBIT Kolkata</h3>
+      </div>
+      <button id="close-planet-modal-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="planet-modal-grid">
+        <div class="planet-modal-main">
+          <h4>Overview &amp; Mandate</h4>
+          <p id="planet-modal-overview" class="planet-modal-text"></p>
+          <div class="planet-modal-stats-box">
+            <strong>Key Metrics:</strong> <span id="planet-modal-stats"></span>
+          </div>
+          <h4>Core Programs &amp; Associated Initiatives</h4>
+          <ul id="planet-modal-events" class="planet-modal-list"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+      <a id="planet-modal-action-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <span>Visit Official Portal</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      </a>
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('planet-detail-modal').close();">Close Dossier</button>
+    </div>
+  </dialog>
+
+  <!-- ==========================================================================
+       Event Details & Gallery Modal
+       ========================================================================== -->
+  <dialog id="event-detail-modal" class="custom-modal glass-modal event-modal" aria-labelledby="event-modal-title">
+    <div class="modal-header">
+      <div>
+        <span id="event-modal-badge" class="event-badge-floating" style="position: static; margin-bottom: 0.4rem; display: inline-block;">Official Event</span>
+        <h3 id="event-modal-title" style="margin-top: 0.2rem;">Event Title</h3>
+        <div id="event-modal-meta" class="event-modal-meta"></div>
+      </div>
+      <button id="close-event-modal-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <!-- Media Gallery Viewer -->
+      <div class="event-modal-gallery-wrap">
+        <div class="event-modal-main-img-wrap">
+          <img id="event-modal-main-img" src="" alt="Event Photograph" class="event-modal-main-img">
+        </div>
+        <div id="event-modal-thumbs" class="event-modal-thumbs-row"></div>
+      </div>
+
+      <div class="event-modal-body-content">
+        <h4>Overview &amp; Objectives</h4>
+        <p id="event-modal-desc" class="event-modal-desc-text"></p>
+
+        <div id="event-modal-winners-box" class="event-modal-info-card winners-card" style="display: none;"></div>
+        <div id="event-modal-judges-box" class="event-modal-info-card judges-card" style="display: none;"></div>
+        <div id="event-modal-highlights" class="event-modal-info-card highlights-card" style="display: none;"></div>
+      </div>
+    </div>
+    <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+      <div id="event-modal-links-box" style="display: flex; gap: 0.6rem; flex-wrap: wrap;"></div>
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('event-detail-modal').close();">Close Report</button>
+    </div>
+  </dialog>
+
   <!-- Toast Notification Container -->
   <div id="toast-container" aria-live="polite"></div>
 
@@ -1569,5 +1939,4 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
-
 </html>
