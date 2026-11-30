@@ -4854,3 +4854,18 @@ summary:focus-visible {
     width: 100%;
   }
 }
+/* Slow ecosystem rotation */
+.universe-orbit.orbit-inner {
+  --orbit-speed: 40s;
+  animation-duration: 40s !important;
+}
+
+.universe-orbit.orbit-middle {
+  --orbit-speed: 60s;
+  animation-duration: 60s !important;
+}
+
+.universe-orbit.orbit-outer {
+  --orbit-speed: 80s;
+  animation-duration: 80s !important;
+}
