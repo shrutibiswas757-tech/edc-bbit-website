@@ -4869,3 +4869,75 @@ summary:focus-visible {
   --orbit-speed: 80s;
   animation-duration: 80s !important;
 }
+/* Polished glass / mirror surfaces */
+.site-header,
+.universe-shell,
+.universe-detail,
+.event-card,
+.team-card,
+.faculty-card,
+.initiative-card,
+.feature-box {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.88),
+    rgba(238, 245, 250, 0.68)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 18px 45px rgba(31, 56, 78, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(120, 150, 175, 0.12);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+}
+
+/* Gentle reflective sheen on cards */
+.event-card,
+.team-card,
+.faculty-card,
+.initiative-card,
+.feature-box {
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card::before,
+.team-card::before,
+.faculty-card::before,
+.initiative-card::before,
+.feature-box::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 42%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.48),
+    rgba(255, 255, 255, 0)
+  );
+  pointer-events: none;
+}
+
+/* Keep card content above the reflective layer */
+.event-card > *,
+.team-card > *,
+.faculty-card > *,
+.initiative-card > *,
+.feature-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* A subtle brighter edge on hover */
+.event-card:hover,
+.team-card:hover,
+.faculty-card:hover,
+.initiative-card:hover,
+.feature-box:hover {
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 24px 55px rgba(31, 56, 78, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(120, 150, 175, 0.16);
+}
