@@ -5,7 +5,7 @@
  * Alumni & Founding Pioneers, Flagship Events & Hackathons, and Ecosystem Universe.
  */
 
-const INITIAL_EDC_DATA = {
+window.INITIAL_EDC_DATA = {
   cellInfo: {
     name: "Entrepreneurship Development Cell",
     shortName: "EDC BBIT",
