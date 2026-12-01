@@ -75,7 +75,6 @@ python -m http.server 8000
 - **Surojit Roy** — 3rd Year | Volunteer (📞 7980488817)
 - **Kuntal Mondal** — 3rd Year | Volunteer (📞 6294402163)
 - **Sudip Pal** — 2nd Year | Volunteer (📞 9641718883)
-- **Abhradeep Basu** — 2nd Year | Volunteer (📞 6290037905)
 - **Avnish Kumar** — 2nd Year | Volunteer (📞 7044313170)
 - **Nitika Kumari** — 2nd Year | Volunteer (📞 7980460545)
 - **Khushi Srivastav** — 2nd Year | Volunteer (📞 8240744408)
