@@ -39,23 +39,18 @@ body:not(.alumni-page) {
 }
 
 .brand-logos-group {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  border: 1px solid rgba(29, 52, 120, 0.12);
-  border-radius: 15px;
-  background: rgba(255, 255, 255, 0.86);
-  box-shadow:
-    0 6px 16px rgba(29, 52, 120, 0.1),
-    inset 0 1px 0 #fff;
+  overflow: visible;
 }
 
 .brand-logo.college-logo {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .brand-title-wrap {
@@ -322,7 +317,7 @@ body:not(.alumni-page) {
 }
 
 .strip-hero:hover .strip-hero-mark {
-  animation: none;
+  animation: edc-logo-float 6s ease-in-out infinite;
   opacity: 1;
   filter: none;
   transform: translateY(-4px);
@@ -362,7 +357,28 @@ body:not(.alumni-page) {
 }
 
 .section-header {
+  position: relative;
   margin-bottom: 1.8rem;
+  padding-bottom: 1.1rem;
+}
+
+.section-header::after {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 72px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #5b7fca, #b8c9ea, transparent);
+  background-size: 200% 100%;
+  content: "";
+  opacity: 0.72;
+  transform: translateX(-50%);
+  animation: edc-section-glint 3.8s ease-in-out infinite;
+}
+
+.section-tag {
+  animation: edc-tag-breathe 4.8s ease-in-out infinite;
 }
 
 .team-grid,
@@ -466,13 +482,16 @@ body:not(.alumni-page) {
 }
 
 .footer-brand h4 .footer-edc-logo {
-  width: 58px;
-  height: 38px;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 5px 14px rgba(29, 52, 120, 0.12);
-  object-fit: cover;
+  width: 78px;
+  height: 42px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  object-fit: contain;
   object-position: center;
+  mix-blend-mode: multiply;
+  animation: edc-logo-float 6s ease-in-out infinite;
 }
 
 .footer-social-links {
@@ -606,6 +625,16 @@ body:not(.alumni-page) {
   50% { box-shadow: 0 0 0 8px rgba(91, 127, 202, 0.06); }
 }
 
+@keyframes edc-section-glint {
+  0%, 100% { background-position: 100% 0; opacity: 0.45; }
+  50% { background-position: 0 0; opacity: 0.9; }
+}
+
+@keyframes edc-tag-breathe {
+  0%, 100% { box-shadow: 0 8px 24px rgba(31, 56, 88, 0.08); }
+  50% { box-shadow: 0 10px 28px rgba(49, 79, 143, 0.16); }
+}
+
 @keyframes edc-card-drift {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
@@ -735,8 +764,8 @@ body:not(.alumni-page) {
   }
 
   .brand-logo.college-logo {
-    width: 40px;
-    height: 40px;
+    width: 46px;
+    height: 46px;
   }
 
   .strip-hero {
@@ -811,10 +840,28 @@ body:not(.alumni-page) {
   }
 }
 
+@media (max-width: 360px) {
+  .site-header .nav-container {
+    gap: 0.5rem;
+    padding-inline: 0.65rem;
+  }
+
+  .brand-wrapper {
+    gap: 0.4rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .strip-hero-mark,
   .strip-hero-mark img.edc-mark-logo,
   .edc-mark-orbit,
+  .section-header::after,
+  .section-tag,
+  .footer-brand h4 .footer-edc-logo,
   .strip-label::before,
   .strip-hero::before,
   .team-card,
