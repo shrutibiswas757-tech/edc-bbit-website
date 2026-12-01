@@ -1,0 +1,221 @@
+.admin-page {
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+  background: #f5f6f8;
+}
+
+.admin-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.admin-header,
+.admin-panel,
+.admin-login {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 7%);
+}
+
+.admin-header,
+.admin-toolbar,
+.admin-member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-header {
+  margin-bottom: 1.25rem;
+}
+
+.admin-header h1,
+.admin-login h1 {
+  margin-bottom: 0.4rem;
+}
+
+.admin-eyebrow,
+.admin-status {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.admin-login {
+  max-width: 480px;
+  margin: 8vh auto;
+}
+
+.admin-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.admin-form label,
+.admin-editor label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 650;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea,
+.admin-editor textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #111827;
+  background: #fff;
+  font: inherit;
+}
+
+.admin-form textarea,
+.admin-editor textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.admin-message {
+  min-height: 1.5rem;
+  margin-top: 0.75rem;
+  color: #475569;
+}
+
+.admin-message.error {
+  color: #b91c1c;
+}
+
+.admin-message.success {
+  color: #15803d;
+}
+
+.admin-dashboard[hidden],
+.admin-login[hidden] {
+  display: none;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+  padding-bottom: 0.25rem;
+}
+
+.admin-tab {
+  flex: 0 0 auto;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.admin-tab[aria-selected="true"] {
+  border-color: #111827;
+  color: #fff;
+  background: #111827;
+}
+
+.admin-panel h2 {
+  margin-bottom: 0.35rem;
+}
+
+.admin-help {
+  margin-bottom: 1rem;
+  color: #64748b;
+}
+
+.admin-content-panel[hidden] {
+  display: none;
+}
+
+.admin-editor {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-editor textarea {
+  min-height: 340px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+.admin-member-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.admin-member-form .full-width {
+  grid-column: 1 / -1;
+}
+
+.admin-member-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.admin-member-row {
+  padding: 0.8rem 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.admin-member-row strong,
+.admin-member-row span {
+  display: block;
+}
+
+.admin-member-row span {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.admin-row-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.admin-row-actions button,
+.admin-secondary-button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.admin-row-actions .danger {
+  color: #b91c1c;
+}
+
+.admin-footer {
+  margin-top: 1rem;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 680px) {
+  .admin-header,
+  .admin-member-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-member-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-member-form .full-width {
+    grid-column: auto;
+  }
+}

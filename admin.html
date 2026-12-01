@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Portal | EDC BBIT</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <section id="admin-login" class="admin-login" aria-labelledby="admin-title">
+      <a href="index.html" class="admin-eyebrow">← Back to EDC BBIT</a>
+      <h1 id="admin-title">Admin portal</h1>
+      <p class="admin-eyebrow">Sign in with the administrator account provided through Supabase.</p>
+      <p id="config-notice" class="admin-message" role="status"></p>
+      <form id="admin-login-form" class="admin-form">
+        <label for="admin-email">Admin ID (email)
+          <input id="admin-email" type="email" autocomplete="username" required>
+        </label>
+        <label for="admin-password">Password
+          <input id="admin-password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+      <p id="login-message" class="admin-message" role="alert"></p>
+    </section>
+
+    <section id="admin-dashboard" class="admin-dashboard" hidden>
+      <header class="admin-header">
+        <div>
+          <p class="admin-eyebrow">EDC BBIT · Content management</p>
+          <h1>Website administration</h1>
+          <p id="signed-in-as" class="admin-status"></p>
+        </div>
+        <button id="admin-logout" class="admin-secondary-button" type="button">Sign out</button>
+      </header>
+
+      <nav class="admin-tabs" role="tablist" aria-label="Content sections">
+        <button class="admin-tab" type="button" role="tab" data-panel="members-panel" aria-selected="true">Core members</button>
+        <button class="admin-tab" type="button" role="tab" data-panel="events-panel" aria-selected="false">Events</button>
+        <button class="admin-tab" type="button" role="tab" data-panel="stats-panel" aria-selected="false">Homepage stats</button>
+        <button class="admin-tab" type="button" role="tab" data-panel="initiatives-panel" aria-selected="false">Initiatives</button>
+        <button class="admin-tab" type="button" role="tab" data-panel="homepage-panel" aria-selected="false">Homepage text</button>
+      </nav>
+
+      <section id="members-panel" class="admin-panel admin-content-panel" role="tabpanel">
+        <h2>Core members</h2>
+        <p class="admin-help">Add or update the public team directory. Changes appear on the website after saving.</p>
+        <form id="member-form" class="admin-member-form">
+          <input id="member-edit-id" type="hidden">
+          <label>Name <input id="member-name" required maxlength="100"></label>
+          <label>Role / designation <input id="member-role" required maxlength="100"></label>
+          <label>Department <input id="member-department" maxlength="120"></label>
+          <label>Year <input id="member-year" placeholder="e.g. 2nd Year" maxlength="40"></label>
+          <label>Category <input id="member-category" placeholder="e.g. core 2nd" maxlength="60"></label>
+          <label>Photo URL <input id="member-photo" type="text" placeholder="https://... or assets/images/..."></label>
+          <label>LinkedIn URL <input id="member-linkedin" type="url" placeholder="https://..."></label>
+          <label>GitHub / portfolio URL <input id="member-github" type="url" placeholder="https://..."></label>
+          <label>Skills (comma separated) <input id="member-skills"></label>
+          <label>Contact <input id="member-contact" type="tel"></label>
+          <label class="full-width">Short bio <textarea id="member-bio" maxlength="600"></textarea></label>
+          <div class="full-width">
+            <button class="btn btn-primary btn-sm" type="submit">Add member</button>
+            <button id="cancel-member-edit" class="admin-secondary-button" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <div class="admin-toolbar">
+          <h3>Published roster</h3>
+          <button id="save-members" class="btn btn-primary btn-sm" type="button">Save roster to website</button>
+        </div>
+        <div id="member-list" class="admin-member-list" aria-live="polite"></div>
+        <p id="members-message" class="admin-message" role="status"></p>
+      </section>
+
+      <section id="events-panel" class="admin-panel admin-content-panel" role="tabpanel" hidden>
+        <h2>Events</h2>
+        <p class="admin-help">Edit event records as a JSON array. Keep each event’s existing fields (id, title, date, venue, category, coverImage, description, and any gallery/report data) so the event cards and reports render correctly.</p>
+        <form class="admin-editor" data-content-key="events">
+          <label for="editor-events">Events JSON</label>
+          <textarea id="editor-events" spellcheck="false" required></textarea>
+          <button class="btn btn-primary btn-sm" type="submit">Publish events</button>
+          <p class="admin-message" role="status"></p>
+        </form>
+      </section>
+
+      <section id="stats-panel" class="admin-panel admin-content-panel" role="tabpanel" hidden>
+        <h2>Homepage statistics</h2>
+        <p class="admin-help">Edit the homepage statistics as an array of objects with label, value, and icon fields.</p>
+        <form class="admin-editor" data-content-key="stats">
+          <label for="editor-stats">Statistics JSON</label>
+          <textarea id="editor-stats" spellcheck="false" required></textarea>
+          <button class="btn btn-primary btn-sm" type="submit">Publish statistics</button>
+          <p class="admin-message" role="status"></p>
+        </form>
+      </section>
+
+      <section id="initiatives-panel" class="admin-panel admin-content-panel" role="tabpanel" hidden>
+        <h2>Initiatives</h2>
+        <p class="admin-help">Edit the initiatives as a JSON array. Each item uses title, description, icon, and tags.</p>
+        <form class="admin-editor" data-content-key="initiatives">
+          <label for="editor-initiatives">Initiatives JSON</label>
+          <textarea id="editor-initiatives" spellcheck="false" required></textarea>
+          <button class="btn btn-primary btn-sm" type="submit">Publish initiatives</button>
+          <p class="admin-message" role="status"></p>
+        </form>
+      </section>
+
+      <section id="homepage-panel" class="admin-panel admin-content-panel" role="tabpanel" hidden>
+        <h2>Homepage text</h2>
+        <p class="admin-help">Edit the homepage text fields as a JSON object. Available fields: heroLabel, heroTitle, heroDescription, heroHighlights (array), aboutTitle, and aboutDescription.</p>
+        <form class="admin-editor" data-content-key="homepage">
+          <label for="editor-homepage">Homepage JSON</label>
+          <textarea id="editor-homepage" spellcheck="false" required></textarea>
+          <button class="btn btn-primary btn-sm" type="submit">Publish homepage text</button>
+          <p class="admin-message" role="status"></p>
+        </form>
+      </section>
+      <p class="admin-footer">Content is stored in Supabase and is shared with every website visitor. Database permissions are enforced by row-level security.</p>
+    </section>
+  </main>
+
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/cms.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -222,7 +222,7 @@
     const isShruti =
       member.id === "shruti-biswas" ||
       member.name.toLowerCase().includes("shruti biswas") ||
-      (member.designation && member.designation.toLowerCase().includes("developer") && member.designation.toLowerCase().includes("organizer"));
+      (member.designation && member.designation.toLowerCase().includes("lead developer") && member.designation.toLowerCase().includes("organizer"));
 
     const cardClass = `member-card ${isShruti ? "featured-developer" : ""}`;
     const initials = getInitials(member.name);

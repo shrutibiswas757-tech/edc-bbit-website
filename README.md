@@ -1,4 +1,4 @@
-# 🚀 EDC BBIT — Official Website & Core Member Portal
+# 🚀 EDC BBIT — Official Website & Admin Portal
 **Entrepreneurship Development Cell | Budge Budge Institute of Technology (BBIT), Kolkata**
 
 Welcome to the official repository for the **EDC BBIT** website. Designed and developed by **Shruti Biswas** (Developer & Organizer) for the students and core committee of the Entrepreneurship Development Cell at BBIT.
@@ -8,10 +8,11 @@ Welcome to the official repository for the **EDC BBIT** website. Designed and de
 ## 🌟 Highlights & Features
 
 - **Official Identity & Logo**: Integrated high-resolution EDC BBIT logo, sapphire-cyan color theme matching the cell's brand identity, and the official motto: *"From Job Seekers to Job Creators"*.
-- **Core Member Self-Registration**:
-  - Interactive "+ Register as Core Member" modal for organizers and leads to add their designation, department, bio, skills, LinkedIn/GitHub links, and photo.
-  - Stored dynamically in browser `localStorage` with real-time UI updates.
-  - **Export JSON** feature: Organizers can export the updated team roster to permanently commit into `assets/js/data.js`.
+- **Administrator-managed website content**:
+  - Supabase Auth protects the private `admin.html` portal with administrator email and password sign-in.
+  - Administrators can add, edit, or remove core members and publish shared changes to the team directory.
+  - Administrators can update event records, homepage statistics, initiatives, and selected homepage text.
+  - Supabase row-level security allows public visitors to read published content but only users with the administrator role to write it.
 - **Student Onboarding Portal**:
   - Educates students across all departments (CSE, CSE-AI, IT, EE, ME, CE, ECE, MBA) on what EDC does, its incubation initiatives, and hackathons.
   - Interactive "Join the Cell" registration form.
@@ -27,7 +28,7 @@ Welcome to the official repository for the **EDC BBIT** website. Designed and de
 
 - **HTML5**: Semantic markup, accessible dialog modals (`<dialog>`), structured meta tags.
 - **Modern CSS3**: Glassmorphism, CSS Custom Properties, flexbox/grid responsive layouts, smooth scroll, dark theme with blue & cyan accents.
-- **Vanilla JavaScript**: Zero build tools required; works offline and online with `localStorage` state management and dynamic DOM rendering.
+- **Vanilla JavaScript**: Zero build tools required; static fallback content remains available while Supabase provides shared published updates.
 
 ---
 
@@ -42,6 +43,23 @@ npx serve .
 # Or using Python:
 python -m http.server 8000
 ```
+
+### Configure the admin portal and shared content
+
+1. Create a Supabase project and open its SQL Editor.
+2. Run [`supabase/setup.sql`](./supabase/setup.sql) to create the content table and row-level security policies.
+3. Keep the local placeholders in `supabase-config.js` for development. For deployment, add the Supabase project URL and publishable/anon key as GitHub repository **Actions secrets** named `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The deploy workflow injects them into the generated site without committing them. Never use a service-role key.
+4. In Supabase Authentication, disable public sign-ups and create or invite the administrator account. Use its email as the admin ID.
+5. In the Supabase SQL Editor, assign the admin role to that existing account (replace the email):
+   ```sql
+   update auth.users
+   set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+   where email = 'admin@example.com';
+   ```
+   This is server-managed app metadata; never set the role in user-editable metadata. Sign out and back in after changing it.
+6. In GitHub, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Push to `main` or run the “Deploy EDC BBIT website” workflow manually. The workflow fails clearly if either Supabase secret is missing. The admin portal is at `/admin.html`; website content is stored in Supabase and appears to all visitors.
+
+For local development with Supabase, replace the placeholders in `supabase-config.js` with the project's URL and publishable/anon key; do not commit real credentials. Until a real project is configured, the public site uses its bundled content and the admin portal shows a setup notice. Add the deployed site URL to Supabase Auth's allowed redirect URLs.
 
 ---
 

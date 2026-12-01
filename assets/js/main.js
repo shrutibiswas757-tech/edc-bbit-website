@@ -21,7 +21,6 @@ const INITIAL_EDC_DATA = (typeof window !== 'undefined' && window.INITIAL_EDC_DA
 
 // LocalStorage Keys (bumped to v4 to ensure fresh seed synchronization)
 const STORAGE_KEYS = {
-  TEAM: "edc_bbit_team_members_v5",
   APPLICATIONS: "edc_bbit_student_apps_v2"
 };
 
@@ -39,8 +38,26 @@ const state = {
 };
 
 // Initialize Application
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const content = await window.EDCBackend.loadContent();
+    window.EDC_CMS_CONTENT = content;
+
+    if (Array.isArray(content.events)) INITIAL_EDC_DATA.events = content.events;
+    if (Array.isArray(content.stats)) INITIAL_EDC_DATA.stats = content.stats;
+    if (Array.isArray(content.initiatives)) INITIAL_EDC_DATA.initiatives = content.initiatives;
+    if (content.homepage && typeof content.homepage === "object" && !Array.isArray(content.homepage)) {
+      applyHomepageContent(content.homepage);
+    }
+  } catch (error) {
+    console.error("Could not load published website content from Supabase:", error);
+    window.EDC_CMS_CONTENT = {};
+  }
+
   initStorage();
+  if (Array.isArray(window.EDC_CMS_CONTENT.members)) {
+    state.teamMembers = window.EDC_CMS_CONTENT.members;
+  }
   initNavigation();
   renderStats();
   renderInitiatives();
@@ -52,10 +69,35 @@ document.addEventListener('DOMContentLoaded', () => {
   initTeamFilters();
   initAlumniFilters();
   initEcosystemUniverse();
-  initCoreMemberModal();
   initStudentJoinForm();
   initFaqAccordion();
 });
+
+function applyHomepageContent(content) {
+  const textTargets = {
+    "home-label": content.heroLabel,
+    "home-title": content.heroTitle,
+    "home-description": content.heroDescription,
+    "about-title": content.aboutTitle,
+    "about-description": content.aboutDescription
+  };
+
+  Object.entries(textTargets).forEach(([id, value]) => {
+    const target = document.getElementById(id);
+    if (target && typeof value === "string") target.textContent = value;
+  });
+
+  const highlights = document.getElementById("home-highlights");
+  if (highlights && Array.isArray(content.heroHighlights)) {
+    highlights.replaceChildren();
+    content.heroHighlights.forEach((text) => {
+      if (typeof text !== "string") return;
+      const item = document.createElement("span");
+      item.textContent = text;
+      highlights.appendChild(item);
+    });
+  }
+}
 
 /**
  * Storage Initialization
@@ -66,47 +108,7 @@ function initStorage() {
   const staticMembers = extractStaticTeamMembers();
 
   if (staticMembers.length > 0) {
-    const staticNames = new Set(
-      staticMembers.map(member => member.name.toLowerCase().trim())
-    );
-
-    let cachedMembers = [];
-
-    ["edc_bbit_team_members_v5", "edc_bbit_team_members_v4"].forEach(key => {
-      try {
-        const stored = localStorage.getItem(key);
-
-        if (stored) {
-          const parsed = JSON.parse(stored);
-
-          if (Array.isArray(parsed)) {
-            cachedMembers.push(...parsed);
-          }
-        }
-      } catch (error) {
-        console.warn(`Could not read ${key}:`, error);
-      }
-    });
-
-    const additions = cachedMembers.filter(member => {
-      if (!member || !member.name) return false;
-
-      return !staticNames.has(member.name.toLowerCase().trim());
-    });
-
-    state.teamMembers = [
-      ...staticMembers,
-      ...deduplicateMembers(additions)
-    ];
-
-    try {
-      localStorage.setItem(
-        STORAGE_KEYS.TEAM,
-        JSON.stringify(state.teamMembers)
-      );
-    } catch (error) {
-      console.warn("Could not save team roster:", error);
-    }
+    state.teamMembers = deduplicateMembers(staticMembers);
   } else {
     // Fallback if static team cards cannot be found.
     state.teamMembers = [...(INITIAL_EDC_DATA.coreMembers || [])];
@@ -270,8 +272,8 @@ function renderStats() {
 
   container.innerHTML = INITIAL_EDC_DATA.stats.map(stat => `
     <div class="stat-card glass-panel">
-      <div class="stat-number">${stat.value}</div>
-      <div class="stat-label">${stat.label}</div>
+      <div class="stat-number">${escapeHtml(stat.value)}</div>
+      <div class="stat-label">${escapeHtml(stat.label)}</div>
     </div>
   `).join('');
 }
@@ -291,7 +293,7 @@ function renderInitiatives() {
       <h3>${escapeHtml(item.title)}</h3>
       <p>${escapeHtml(item.description)}</p>
       <div class="initiative-tags">
-        ${item.tags.map(tag => `<span class="init-tag">${escapeHtml(tag)}</span>`).join('')}
+        ${(item.tags || []).map(tag => `<span class="init-tag">${escapeHtml(tag)}</span>`).join('')}
       </div>
     </article>
   `).join('');
@@ -758,6 +760,10 @@ function renderTeam() {
   grid.innerHTML = filtered.map(member => {
     const isDevHighlight = member.id === 'shruti-biswas' || (member.role && member.role.toLowerCase().includes('developer'));
     const isCore = (member.designation && member.designation.toLowerCase().includes('core')) || (member.role && member.role.toLowerCase().includes('core'));
+    const photoUrl = getSafeMemberUrl(member.photo, true);
+    const linkedInUrl = getSafeMemberUrl(member.linkedin);
+    const githubUrl = getSafeMemberUrl(member.github);
+    const photoClass = /^[a-zA-Z0-9 _-]*$/.test(member.photoClass || '') ? member.photoClass || '' : '';
     return `
       <div class="team-card glass-panel ${isDevHighlight ? 'featured-developer' : ''}">
         ${isDevHighlight ? `
@@ -775,9 +781,9 @@ function renderTeam() {
         `)}
 
         <div class="member-header">
-          <div class="member-avatar" style="${member.photo ? '' : `background: ${member.avatarBg || 'linear-gradient(135deg, #18181b, #000000)'}`}">
-            ${member.photo 
-              ? `<img src="${member.photo}" alt="${escapeHtml(member.name)}" class="${member.photoClass || ''}" onerror="this.onerror=null; this.parentElement.innerText='${member.initials || 'ED'}';">` 
+          <div class="member-avatar" style="${photoUrl ? '' : `background: ${member.avatarBg || 'linear-gradient(135deg, #18181b, #000000)'}`}">
+            ${photoUrl
+              ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(member.name)}" class="${photoClass}" onerror="this.onerror=null; this.parentElement.innerText='${escapeHtml(member.initials || getInitials(member.name))}';">`
               : (member.initials || getInitials(member.name))}
           </div>
           <div class="member-title-info">
@@ -803,13 +809,13 @@ function renderTeam() {
             ` : `<span style="font-size: 0.78rem; color: var(--text-dim); text-transform: uppercase; font-weight: 600;">${escapeHtml(member.designation || 'Member')}</span>`}
           </div>
           <div class="member-socials">
-            ${member.linkedin ? `
-              <a href="${escapeHtml(member.linkedin)}" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+            ${linkedInUrl ? `
+              <a href="${escapeHtml(linkedInUrl)}" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.57a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
               </a>
             ` : ''}
-            ${member.github ? `
-              <a href="${escapeHtml(member.github)}" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub" aria-label="GitHub Profile">
+            ${githubUrl ? `
+              <a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub" aria-label="GitHub Profile">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
               </a>
             ` : ''}
@@ -818,6 +824,22 @@ function renderTeam() {
       </div>
     `;
   }).join('');
+}
+
+function getSafeMemberUrl(value, allowRelative = false) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  const url = value.trim();
+
+  if (allowRelative && /^(\/|\.\/|assets\/)/i.test(url) && !url.startsWith("//")) {
+    return url;
+  }
+
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? url : "";
+  } catch {
+    return "";
+  }
 }
 
 /**
@@ -941,116 +963,6 @@ function renderAlumni() {
       </div>
     `;
   }).join('');
-}
-
-/**
- * Core Member Modal Logic
- */
-function initCoreMemberModal() {
-  const modal = document.getElementById('core-member-modal');
-  const openBtn = document.getElementById('open-member-modal-btn');
-  const openBtn2 = document.getElementById('open-member-modal-btn-2');
-  const openBtnDrawer = document.getElementById('open-member-modal-btn-drawer');
-  const openBtnFooter = document.getElementById('open-member-modal-btn-footer');
-  const closeBtn = document.getElementById('close-member-modal-btn');
-  const cancelBtn = document.getElementById('cancel-modal-btn');
-  const form = document.getElementById('core-member-form');
-
-  const openModal = () => {
-    if (modal) modal.showModal();
-  };
-
-  if (openBtn) openBtn.addEventListener('click', openModal);
-  if (openBtn2) openBtn2.addEventListener('click', openModal);
-  if (openBtnDrawer) openBtnDrawer.addEventListener('click', openModal);
-  if (openBtnFooter) openBtnFooter.addEventListener('click', openModal);
-
-  const closeModal = () => {
-    if (modal) modal.close();
-  };
-
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-  if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
-
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.close();
-    });
-  }
-
-  // Handle Image Upload Preview
-  const photoInput = document.getElementById('member-photo-input');
-  const previewDiv = document.getElementById('member-photo-preview');
-  let uploadedPhotoUrl = '';
-
-  if (photoInput && previewDiv) {
-    photoInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        if (file.size > 2 * 1024 * 1024) {
-          showToast('Image size exceeds 2MB limit. Please choose a smaller photo.', 'error');
-          photoInput.value = '';
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          uploadedPhotoUrl = event.target.result;
-          previewDiv.innerHTML = `<img src="${uploadedPhotoUrl}" alt="Preview" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">`;
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-  }
-
-  // Form Submission
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const name = document.getElementById('member-name').value.trim();
-      const role = document.getElementById('member-role').value.trim();
-      const year = document.getElementById('member-year').value;
-      const department = document.getElementById('member-department').value.trim();
-      const contact = document.getElementById('member-contact').value.trim();
-      const linkedin = document.getElementById('member-linkedin').value.trim();
-      const github = document.getElementById('member-github').value.trim();
-      const skillsRaw = document.getElementById('member-skills').value.trim();
-      const bio = document.getElementById('member-bio').value.trim();
-      const photoUrlInput = document.getElementById('member-photo-url').value.trim();
-
-      const finalPhoto = uploadedPhotoUrl || photoUrlInput || '';
-      const skills = skillsRaw ? skillsRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Innovation', 'Leadership'];
-
-      const newMember = {
-        id: 'member-' + Date.now(),
-        name,
-        role,
-        designation: role,
-        year,
-        department: department || 'Engineering (BBIT)',
-        contact,
-        category: `core ${year.toLowerCase()}`,
-        bio: bio || `Core team member actively advancing entrepreneurship initiatives at EDC BBIT.`,
-        skills,
-        linkedin: linkedin || 'https://www.linkedin.com/company/ed-cell-bbit/',
-        github: github || '',
-        photo: finalPhoto,
-        initials: getInitials(name),
-        avatarBg: 'linear-gradient(135deg, #18181b, #000000)'
-      };
-
-      state.teamMembers.unshift(newMember);
-      localStorage.setItem(STORAGE_KEYS.TEAM, JSON.stringify(state.teamMembers));
-
-      renderTeam();
-      modal.close();
-      form.reset();
-      if (previewDiv) previewDiv.innerHTML = '';
-      uploadedPhotoUrl = '';
-
-      showToast(`Welcome, ${name}! Your profile is now registered on EDC BBIT.`, 'success');
-    });
-  }
 }
 
 /**

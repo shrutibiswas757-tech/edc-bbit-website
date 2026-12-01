@@ -10,7 +10,7 @@ const INITIAL_CORE_MEMBERS = [
   {
     id: "shruti-biswas",
     name: "Shruti Biswas",
-    designation: "Developer & Organizer",
+    designation: "Lead Developer & Organizer",
     category: "tech",
     department: "Computer Science & Engineering",
     year: "Core Team",
@@ -136,8 +136,8 @@ const EDC_FAQS = [
     a: "Any enrolled student at BBIT across all departments (CSE, IT, ECE, EE, ME, CE, MBA, Diploma) regardless of year of study can join. Whether you have an existing startup idea or simply wish to learn how companies are built, you are welcome!"
   },
   {
-    q: "How can Core Members and Organizers register on this website?",
-    a: "Core members and organizers can click the '+ Register as Core Member' button in the navigation or Team section. Enter your designation, department, contact info, bio, and LinkedIn URL. Your profile will be instantly saved and displayed in the Core Team roster."
+    q: "How can Core Members and Organizers update their profile?",
+    a: "Only an authorized EDC administrator can add or update profiles. The administrator signs in through the Admin Portal to publish changes to the shared team roster."
   },
   {
     q: "Do I need a business idea or coding skills to join EDC?",

@@ -78,6 +78,7 @@
           
           <li><a href="#events" class="nav-link">Events</a></li>
           <li><a href="#team" class="nav-link">Team</a></li>
+          <li><a href="admin.html" class="nav-link">Admin</a></li>
           
           <li><a href="#faq" class="nav-link">FAQ</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -107,6 +108,7 @@
         <li><a href="#initiatives" class="mobile-nav-link">What We Do</a></li>
         <li><a href="#events" class="mobile-nav-link">Events &amp; Reports Gallery</a></li>
         <li><a href="#team" class="mobile-nav-link">Core Team &amp; Organizers</a></li>
+        <li><a href="admin.html" class="mobile-nav-link">Admin Portal</a></li>
         <li><a href="#join" class="mobile-nav-link">Join EDC BBIT</a></li>
         <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
         <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
@@ -131,9 +133,9 @@
          ========================================================================== -->
   <section id="home" class="strip-hero">
   <div class="strip-hero-copy">
-    <p class="strip-label">From Job Seekers to Job Creators</p>
-    <h1>Turn bold ideas into real impact.</h1>
-    <p class="strip-description">
+    <p id="home-label" class="strip-label">From Job Seekers to Job Creators</p>
+    <h1 id="home-title">Turn bold ideas into real impact.</h1>
+    <p id="home-description" class="strip-description">
       EDC BBIT helps students explore entrepreneurship, develop ideas, and build
       the skills and connections to bring new ventures to life.
     </p>
@@ -141,7 +143,7 @@
       <a href="#about" class="strip-button dark">Discover EDC</a>
       <a href="#team" class="strip-button">Meet the Core Team</a>
     </div>
-    <div class="strip-highlights" aria-label="EDC activities">
+    <div id="home-highlights" class="strip-highlights" aria-label="EDC activities">
       <span>Startup mentoring</span>
       <span>Hackathons</span>
       <span>Student innovation</span>
@@ -343,8 +345,8 @@
         </div>
         <div class="about-grid">
           <div class="about-narrative">
-            <h3>Nurturing Tomorrow's Visionary Founders</h3>
-            <p>
+            <h3 id="about-title">Nurturing Tomorrow's Visionary Founders</h3>
+            <p id="about-description">
               The <strong>Entrepreneurship Development Cell (EDC)</strong> at Budge Budge Institute of Technology (BBIT)
               is an institutional initiative dedicated to cultivating an entrepreneurial mindset among students.
             </p>
@@ -1346,8 +1348,8 @@
                 style="font-size: 0.85rem; color: #000000; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Note
                 for Core Aspirants:</span>
               <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem;">
-                Already a designated core member or organizer? Use the <strong>"Register as Core Member"</strong> button
-                above to add your official designation to our directory!
+                The EDC administration manages the official core team directory. Contact the EDC administration if your
+                official role needs to be updated.
               </p>
             </div>
           </div>
@@ -1523,9 +1525,8 @@
               </svg>
             </summary>
             <div class="faq-answer">
-              Core members and organizers can register their details using the "+ Register as Core Member" button in the
-              navigation or Core Team section. The profile is instantly added to the live directory and can also be
-              exported as a permanent code update via the "Export JSON" button.
+              Only an authorized EDC administrator can add or update profiles. The administrator signs in through the
+              Admin Portal to publish changes to the shared team directory.
             </div>
           </details>
 
@@ -1691,10 +1692,9 @@
         </div>
 
         <div class="footer-col">
-          <h5>Core Member Access</h5>
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Are you a core member or
-            organizer? Register or update your designation directly.</p>
-          <button id="open-member-modal-btn-footer" class="btn btn-outline btn-sm">+ Register Designation</button>
+          <h5>Administration</h5>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Authorized administrators can manage website content from the secure portal.</p>
+          <a href="admin.html" class="btn btn-outline btn-sm">Admin Portal</a>
         </div>
       </div>
 
@@ -1707,113 +1707,6 @@
     </div>
   </footer>
 
-  <!-- ==========================================================================
-       Modal: Core Member Self-Registration
-       ========================================================================== -->
-  <dialog id="core-member-modal" class="custom-modal" aria-labelledby="modal-title">
-    <div class="modal-header">
-      <h3 id="modal-title">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          style="color: #000000;">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-          <circle cx="8.5" cy="7" r="4"></circle>
-          <line x1="20" y1="8" x2="20" y2="14"></line>
-          <line x1="23" y1="11" x2="17" y2="11"></line>
-        </svg>
-        Register as Core Member / Organizer
-      </h3>
-      <button id="close-member-modal-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
-    </div>
-
-    <form id="core-member-form">
-      <div class="modal-body">
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-          Enter your details below to feature your profile, designation, and skills on the official EDC BBIT Core Team
-          directory.
-        </p>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="member-name" class="form-label">Full Name <span class="req">*</span></label>
-            <input type="text" id="member-name" class="form-control" placeholder="e.g. Shruti Biswas" required>
-          </div>
-
-          <div class="form-group">
-            <label for="member-role" class="form-label">Position / Designation <span class="req">*</span></label>
-            <input type="text" id="member-role" class="form-control" placeholder="e.g. Developer & Organizer, PR Lead"
-              required>
-          </div>
-
-          <div class="form-group">
-            <label for="member-category" class="form-label">Category</label>
-            <select id="member-category" class="form-control">
-              <option value="Tech & Operations">Tech &amp; Operations</option>
-              <option value="Leadership">Leadership</option>
-              <option value="Design">Design &amp; Creative</option>
-              <option value="Outreach">Outreach &amp; PR</option>
-              <option value="Events">Events &amp; Logistics</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="member-department" class="form-label">Department / Branch</label>
-            <input type="text" id="member-department" class="form-control"
-              placeholder="e.g. Computer Science & Engineering">
-          </div>
-
-          <div class="form-group">
-            <label for="member-year" class="form-label">Year of Study</label>
-            <select id="member-year" class="form-control">
-              <option value="Final Year">Final Year</option>
-              <option value="Pre-Final Year">Pre-Final Year (3rd Year)</option>
-              <option value="2nd Year">2nd Year</option>
-              <option value="Core Committee">Core Committee</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="member-linkedin" class="form-label">LinkedIn Profile URL</label>
-            <input type="url" id="member-linkedin" class="form-control" placeholder="https://linkedin.com/in/username">
-          </div>
-
-          <div class="form-group">
-            <label for="member-github" class="form-label">GitHub URL (Optional)</label>
-            <input type="url" id="member-github" class="form-control" placeholder="https://github.com/username">
-          </div>
-
-          <div class="form-group">
-            <label for="member-skills" class="form-label">Skills / Tags (Comma separated)</label>
-            <input type="text" id="member-skills" class="form-control" placeholder="Frontend, Event Ops, Python, UI/UX">
-          </div>
-
-          <div class="form-group full-width">
-            <label for="member-bio" class="form-label">Brief Bio / Responsibilities</label>
-            <textarea id="member-bio" class="form-control" rows="3"
-              placeholder="Describe your key role, contributions, or achievements at EDC BBIT..."></textarea>
-          </div>
-
-          <div class="form-group full-width">
-            <label class="form-label">Profile Photo (Optional)</label>
-            <div style="display: flex; gap: 1rem; align-items: center;">
-              <input type="file" id="member-photo-input" class="form-control" accept="image/*" style="flex: 1;">
-              <div id="member-photo-preview"></div>
-            </div>
-            <div style="margin-top: 0.5rem;">
-              <input type="url" id="member-photo-url" class="form-control"
-                placeholder="Or enter an image web URL (e.g. LinkedIn/GitHub avatar)">
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" id="cancel-member-modal-btn" class="btn btn-secondary btn-sm">Cancel</button>
-        <button type="submit" class="btn btn-primary btn-sm">Save &amp; Add to Team</button>
-      </div>
-    </form>
-  </dialog>
-
-  
   <!-- ==========================================================================
        Ecosystem Planet Dossier Modal (Triggered on Double-Click or Button)
        ========================================================================== -->
@@ -1887,6 +1780,9 @@
   <div id="toast-container" aria-live="polite"></div>
 
   <!-- Application Scripts (Zero external build dependencies, runs seamlessly offline & online) -->
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/cms.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
