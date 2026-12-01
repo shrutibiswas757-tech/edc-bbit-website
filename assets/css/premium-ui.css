@@ -197,119 +197,41 @@ body:not(.alumni-page) {
 
 .strip-hero-mark {
   position: relative;
-  isolation: isolate;
-  width: min(100%, 360px);
-  height: 320px;
+  width: min(100%, 260px);
+  height: 240px;
   justify-self: center;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  border-radius: 30px;
-  color: #fff;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(80, 111, 184, 0.48), transparent 48%),
-    linear-gradient(145deg, #20376f, #101c38 78%);
-  box-shadow:
-    0 28px 65px rgba(17, 31, 62, 0.26),
-    inset 0 1px 0 rgba(255, 255, 255, 0.48),
-    inset 0 -1px 0 rgba(174, 193, 231, 0.18);
+  overflow: visible;
   opacity: 1;
   filter: none;
-  mix-blend-mode: normal;
   transform: none;
-  animation: edc-logo-float 6s ease-in-out infinite;
-  backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
 }
 
 .strip-hero-mark::before {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  border-radius: inherit;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.17), transparent 46%);
-  content: "";
-  pointer-events: none;
-}
-
-.edc-mark-orbit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(74%, 250px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(210, 224, 255, 0.27);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 18px rgba(213, 226, 255, 0.035),
-    inset 0 0 42px rgba(153, 183, 246, 0.08);
-  transform: translate(-50%, -50%);
-  animation: edc-orbit-turn 32s linear infinite;
-}
-
-.edc-mark-orbit::before,
-.edc-mark-orbit::after {
-  position: absolute;
-  inset: 12%;
-  border: 1px solid rgba(210, 224, 255, 0.18);
-  border-radius: 50%;
-  content: "";
-}
-
-.edc-mark-orbit::after {
-  inset: 25%;
-  border-color: rgba(210, 224, 255, 0.14);
-}
-
-.edc-mark-orbit span {
-  position: absolute;
-  top: 12%;
-  right: 12%;
-  width: 9px;
-  height: 9px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #91b2f6;
-  box-shadow: 0 0 18px rgba(145, 178, 246, 0.9);
+  content: none;
 }
 
 .strip-hero-mark img.edc-mark-logo {
   display: block;
-  width: min(72%, 230px);
-  height: 108px;
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 14px 36px rgba(5, 13, 31, 0.24);
-  object-fit: cover;
+  width: min(100%, 230px);
+  height: auto;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  object-fit: contain;
   object-position: center;
-  animation: edc-logo-hover 5.5s ease-in-out infinite;
+  mix-blend-mode: multiply;
+  animation: edc-logo-float 6s ease-in-out infinite;
 }
 
 .edc-mark-copy {
-  width: 100%;
-  position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
-  flex-direction: column;
-  padding: 1rem;
+  justify-content: center;
   text-align: center;
-}
-
-.edc-mark-campus {
-  margin-top: 0.55rem;
-  padding: 0.34rem 0.78rem;
-  border: 1px solid rgba(228, 237, 255, 0.28);
-  border-radius: 999px;
-  color: #dce7ff;
-  background: rgba(8, 18, 42, 0.3);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .strip-label::before {
@@ -317,10 +239,9 @@ body:not(.alumni-page) {
 }
 
 .strip-hero:hover .strip-hero-mark {
-  animation: edc-logo-float 6s ease-in-out infinite;
   opacity: 1;
   filter: none;
-  transform: translateY(-4px);
+  transform: none;
 }
 
 .universe-section {
@@ -611,15 +532,6 @@ body:not(.alumni-page) {
   50% { transform: translateY(-9px); }
 }
 
-@keyframes edc-logo-hover {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
-@keyframes edc-orbit-turn {
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
 @keyframes edc-label-pulse {
   0%, 100% { box-shadow: 0 0 0 4px rgba(91, 127, 202, 0.12); }
   50% { box-shadow: 0 0 0 8px rgba(91, 127, 202, 0.06); }
@@ -782,10 +694,9 @@ body:not(.alumni-page) {
   .strip-hero-mark {
     position: relative;
     inset: auto;
-    width: min(100%, 340px);
-    height: 280px;
+    width: min(100%, 240px);
+    height: 220px;
     justify-self: center;
-    opacity: 1;
   }
 
   .footer-top {
@@ -832,7 +743,8 @@ body:not(.alumni-page) {
   }
 
   .strip-hero-mark {
-    height: 260px;
+    width: min(100%, 210px);
+    height: 190px;
   }
 
   .alumni-page .back-link {
@@ -858,7 +770,6 @@ body:not(.alumni-page) {
 @media (prefers-reduced-motion: reduce) {
   .strip-hero-mark,
   .strip-hero-mark img.edc-mark-logo,
-  .edc-mark-orbit,
   .section-header::after,
   .section-tag,
   .footer-brand h4 .footer-edc-logo,
