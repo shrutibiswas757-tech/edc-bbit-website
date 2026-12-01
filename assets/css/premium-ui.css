@@ -92,18 +92,82 @@ body:not(.alumni-page) {
   transform: translateY(-1px);
 }
 
+.nav-about-menu {
+  position: relative;
+}
+
+.nav-about-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-chevron {
+  transition: transform 180ms ease;
+}
+
+.nav-about-menu:hover .nav-chevron,
+.nav-about-menu:focus-within .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-submenu {
+  position: absolute;
+  z-index: 25;
+  top: calc(100% + 0.65rem);
+  left: 0;
+  min-width: 190px;
+  margin: 0;
+  padding: 0.45rem;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18px 42px rgba(23, 36, 59, 0.14);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+
+.nav-about-menu:hover .nav-submenu,
+.nav-about-menu:focus-within .nav-submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-submenu a {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  color: #43516a;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.nav-submenu a:hover,
+.nav-submenu a:focus-visible {
+  color: var(--premium-blue);
+  background: var(--premium-blue-soft);
+}
+
 .strip-hero {
   width: min(1240px, calc(100% - 32px));
-  min-height: 430px;
+  min-height: 470px;
   grid-template-columns: minmax(0, 1fr) minmax(300px, 390px);
   gap: clamp(2rem, 5vw, 5rem);
-  margin: 24px auto 34px;
-  padding: clamp(32px, 5vw, 68px);
+  margin: 20px auto 24px;
+  padding: clamp(36px, 5.5vw, 76px);
   border: 1px solid rgba(255, 255, 255, 0.88);
   border-radius: 34px;
   background:
-    radial-gradient(ellipse at 84% 50%, rgba(199, 215, 245, 0.38), transparent 26rem),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(237, 243, 251, 0.72));
+    radial-gradient(ellipse at 82% 45%, rgba(178, 199, 237, 0.48), transparent 24rem),
+    radial-gradient(ellipse at 10% 100%, rgba(225, 233, 248, 0.68), transparent 28rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(232, 239, 251, 0.78));
   box-shadow:
     0 32px 90px rgba(23, 36, 59, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.98),
@@ -197,8 +261,8 @@ body:not(.alumni-page) {
 
 .strip-hero-mark {
   position: relative;
-  width: min(100%, 320px);
-  height: 280px;
+  width: min(100%, 370px);
+  height: 340px;
   justify-self: center;
   display: grid;
   place-items: center;
@@ -214,7 +278,7 @@ body:not(.alumni-page) {
 
 .strip-hero-mark img.edc-mark-logo {
   display: block;
-  width: min(100%, 290px);
+  width: min(100%, 350px);
   height: auto;
   aspect-ratio: 1;
   border: 0;
@@ -255,15 +319,17 @@ body:not(.alumni-page) {
 .initiatives-section,
 .events-section,
 .team-section,
+.alumni-sub-section,
 .join-section,
 .faq-section,
-.contact-section,
-.site-footer {
-  margin-block: 10px;
+.contact-section {
+  margin-block: 0;
+  padding-block: clamp(2.5rem, 4vw, 3.5rem);
 }
 
 .universe-section {
-  padding-block: 2.4rem;
+  margin-block: 0;
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .about-section .container,
@@ -274,7 +340,7 @@ body:not(.alumni-page) {
 .join-section .container,
 .faq-section .container,
 .contact-section .container {
-  padding-block: clamp(28px, 3.5vw, 42px);
+  padding-block: clamp(20px, 2.5vw, 30px);
 }
 
 .section-header {
@@ -651,7 +717,8 @@ body:not(.alumni-page) {
   }
 
   .strip-hero-mark {
-      height: 280px;
+    width: min(100%, 300px);
+    height: 300px;
   }
 
   .nav-links {
@@ -668,6 +735,27 @@ body:not(.alumni-page) {
 
   .site-header .nav-container {
     min-height: 64px;
+  }
+
+  .mobile-nav-group {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .mobile-nav-sub-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0.25rem 0 0.25rem 0.9rem;
+    border-left: 2px solid rgba(29, 52, 120, 0.16);
+    list-style: none;
+  }
+
+  .mobile-nav-sub-links .mobile-nav-link {
+    padding: 0.25rem 0;
+    font-size: 1rem;
+    color: #64728a;
   }
 
   .brand-logos-group {
@@ -694,8 +782,8 @@ body:not(.alumni-page) {
   .strip-hero-mark {
     position: relative;
     inset: auto;
-    width: min(100%, 290px);
-    height: 260px;
+    width: min(100%, 310px);
+    height: 300px;
     justify-self: center;
   }
 
@@ -743,8 +831,8 @@ body:not(.alumni-page) {
   }
 
   .strip-hero-mark {
-    width: min(100%, 250px);
-    height: 230px;
+    width: min(100%, 280px);
+    height: 280px;
   }
 
   .alumni-page .back-link {
