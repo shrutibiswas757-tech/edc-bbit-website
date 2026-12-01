@@ -212,17 +212,30 @@
   }
 
   async function loadDashboardContent() {
-    loadedContent = await backend.loadContent();
+    loadedContent = await backend.loadContent({ includePastVolunteers: true });
     const data = window.INITIAL_EDC_DATA;
 
     setEditorValue("events", loadedContent.events || data.events || []);
     setEditorValue("stats", loadedContent.stats || data.stats || []);
     setEditorValue("initiatives", loadedContent.initiatives || data.initiatives || []);
     setEditorValue("homepage", { ...homepageDefaults, ...(loadedContent.homepage || {}) });
-    members = Array.isArray(loadedContent.members)
-      ? loadedContent.members
+    const storedMembers = Array.isArray(loadedContent.members) ? loadedContent.members : null;
+    members = storedMembers
+      ? storedMembers.filter((member) => !backend.isPastVolunteerMember(member))
       : await loadStaticMembers();
+    const removedCount = storedMembers ? storedMembers.length - members.length : 0;
+    if (removedCount > 0) {
+      await backend.saveContent("members", members);
+      loadedContent.members = members;
+    }
     displayMembers();
+    if (removedCount > 0) {
+      showMessage(
+        membersMessage,
+        `Removed ${removedCount} Past Volunteer ${removedCount === 1 ? "member" : "members"} and saved the cleaned roster.`,
+        "success"
+      );
+    }
   }
 
   tabs.forEach((tab) => {

@@ -13,7 +13,16 @@
       ? window.supabase.createClient(url, anonKey)
       : null;
 
-  async function loadContent() {
+  function isPastVolunteerMember(member) {
+    if (!member || typeof member !== "object") return false;
+
+    return ["role", "designation", "badge", "category"].some((field) => {
+      const value = member[field];
+      return typeof value === "string" && /\bpast[\s_-]+vol(?:unteer|enteer)s?\b/i.test(value);
+    });
+  }
+
+  async function loadContent(options = {}) {
     if (!configured) return {};
     if (!client) {
       throw new Error("Supabase is configured, but its JavaScript client is unavailable.");
@@ -30,12 +39,25 @@
       content[row.key] = row.value;
     });
 
+    if (!options.includePastVolunteers && Array.isArray(content.members)) {
+      content.members = content.members.filter((member) => !isPastVolunteerMember(member));
+    }
+
     return content;
   }
 
   async function saveContent(key, value) {
     if (!client) {
       throw new Error("Supabase is not configured. Add the project URL and anon key to supabase-config.js.");
+    }
+
+    if (key === "members") {
+      if (!Array.isArray(value)) {
+        throw new Error("The member roster must be an array.");
+      }
+      if (value.some(isPastVolunteerMember)) {
+        throw new Error("Past Volunteer members must be removed before publishing the roster.");
+      }
     }
 
     const { error } = await client
@@ -52,6 +74,7 @@
     client,
     configured,
     loadContent,
-    saveContent
+    saveContent,
+    isPastVolunteerMember
   };
 })();

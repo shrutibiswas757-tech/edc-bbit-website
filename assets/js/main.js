@@ -209,7 +209,7 @@ function deduplicateMembers(members) {
   const seen = new Set();
 
   return members.filter(member => {
-    if (!member || !member.name) return false;
+    if (!member || !member.name || window.EDCBackend.isPastVolunteerMember(member)) return false;
 
     const key = member.name.toLowerCase().trim();
 
@@ -709,7 +709,7 @@ function renderTeam() {
   const grid = document.getElementById('team-grid');
   if (!grid) return;
 
-  const filtered = state.teamMembers.filter(member => {
+  const filtered = state.teamMembers.filter(member => !window.EDCBackend.isPastVolunteerMember(member)).filter(member => {
     const filter = (state.activeTeamFilter || 'all').toLowerCase();
     let matchesFilter = false;
 
@@ -760,12 +760,22 @@ function renderTeam() {
   grid.innerHTML = filtered.map(member => {
     const isDevHighlight = member.id === 'shruti-biswas' || (member.role && member.role.toLowerCase().includes('developer'));
     const isCore = (member.designation && member.designation.toLowerCase().includes('core')) || (member.role && member.role.toLowerCase().includes('core'));
+    const roleText = [member.role, member.designation, member.category].filter(Boolean).join(" ").toLowerCase();
+    const rolePriorityClass = /\b(president|convener|director|founder|patron|chair)\b/.test(roleText)
+      ? "role-priority-leadership"
+      : /\b(lead|developer|organizer|manager|coordinator)\b/.test(roleText)
+        ? "role-priority-lead"
+        : isCore
+          ? "role-priority-core"
+          : /\bvolunteer\b/.test(roleText)
+            ? "role-priority-volunteer"
+            : "role-priority-member";
     const photoUrl = getSafeMemberUrl(member.photo, true);
     const linkedInUrl = getSafeMemberUrl(member.linkedin);
     const githubUrl = getSafeMemberUrl(member.github);
     const photoClass = /^[a-zA-Z0-9 _-]*$/.test(member.photoClass || '') ? member.photoClass || '' : '';
     return `
-      <div class="team-card glass-panel ${isDevHighlight ? 'featured-developer' : ''}">
+      <div class="team-card glass-panel ${rolePriorityClass} ${isDevHighlight ? 'featured-developer' : ''}">
         ${isDevHighlight ? `
           <div class="featured-ribbon">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -873,7 +883,7 @@ function renderAlumni() {
   const grid = document.getElementById('alumni-grid');
   if (!grid) return;
 
-  const alumni = state.alumniMembers || [];
+  const alumni = (state.alumniMembers || []).filter(member => !window.EDCBackend.isPastVolunteerMember(member));
   const filtered = alumni.filter(member => {
     const filter = (state.activeAlumniFilter || 'all').toLowerCase();
     let matchesFilter = false;
@@ -884,8 +894,6 @@ function renderAlumni() {
       matchesFilter = member.category && member.category.includes('governing');
     } else if (filter === 'core') {
       matchesFilter = member.category && member.category.includes('core');
-    } else if (filter === 'volunteer') {
-      matchesFilter = member.category && member.category.includes('volunteer');
     } else {
       matchesFilter = true;
     }
@@ -914,9 +922,14 @@ function renderAlumni() {
   grid.innerHTML = filtered.map(member => {
     const isPatron = member.category && member.category.includes('governing');
     const isCore = member.category && member.category.includes('core');
+    const rolePriorityClass = isPatron
+      ? "role-priority-leadership"
+      : isCore
+        ? "role-priority-core"
+        : "role-priority-member";
 
     return `
-      <div class="team-card glass-panel ${isPatron ? 'featured-patron' : ''}">
+      <div class="team-card glass-panel ${rolePriorityClass} ${isPatron ? 'featured-patron' : ''}">
         <div class="member-role-badge ${isPatron ? 'patron-badge' : (isCore ? 'alumni-core-badge' : 'volunteer-badge')}">
           ${escapeHtml(member.badge || 'Pioneer')}
         </div>
