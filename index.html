@@ -46,6 +46,7 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/premium-ui.css">
 </head>
 
 <body>
@@ -59,8 +60,6 @@
         <div class="brand-logos-group">
           <img src="assets/images/bbit-logo.png" alt="BBIT College Logo" class="brand-logo college-logo"
             title="Budge Budge Institute of Technology">
-          <img src="assets/images/edclogo2.jpg.jpeg" alt="EDC Cell Logo" class="brand-logo cell-logo"
-            title="Entrepreneurship Development Cell">
         </div>
         <div class="brand-title-wrap">
           <span class="brand-name">EDC <span>BBIT</span></span>
@@ -149,8 +148,12 @@
       <span>Student innovation</span>
     </div>
   </div>
-  <div class="strip-hero-mark" aria-label="EDC BBIT logo">
-    <img src="assets/images/edclogo2.jpg.jpeg" alt="EDC BBIT logo">
+  <div class="strip-hero-mark" aria-label="EDC BBIT identity">
+    <div class="edc-mark-orbit" aria-hidden="true"><span></span></div>
+    <div class="edc-mark-copy">
+      <img class="edc-mark-logo" src="assets/images/edc-cell-logo.jpg" alt="Official Entrepreneurship Development Cell logo, BBIT">
+      <span class="edc-mark-campus">BBIT &bull; Kolkata</span>
+    </div>
   </div>
 </section>
 <!-- ==========================================================================
@@ -176,7 +179,6 @@
       </div>
       <div class="universe-stage">
         <div class="universe-core" aria-label="EDC BBIT Core">
-          <img src="assets/images/edc-logo.jpg" alt="EDC BBIT logo" onerror="this.src='assets/images/edclogo2.jpg.jpeg'">
           <strong>EDC</strong>
           <span>BBIT</span>
         </div>
@@ -1643,15 +1645,13 @@
       <div class="footer-top">
         <div class="footer-brand">
           <h4>
-            <img src="assets/images/bbit-logo.png" alt="BBIT Logo"
-              style="height: 34px; width: auto; object-fit: contain;">
-            <img src="assets/images/edclogo2.jpg.jpeg" alt="EDC Logo"
-              style="height: 30px; width: 30px; border-radius: 4px; object-fit: cover; border: 1px solid #e2e8f0;">
+            <img class="footer-bbit-logo" src="assets/images/bbit-logo.png" alt="BBIT logo" width="38" height="38">
+            <img class="footer-edc-logo" src="assets/images/edc-cell-logo.jpg" alt="EDC Cell BBIT logo" width="42" height="42">
             EDC <span>BBIT</span>
           </h4>
           <p>Entrepreneurship Development Cell at Budge Budge Institute of Technology, Kolkata. Guided by President
             Ashok Shaw Sir and Convener Yusuf Alam. Cultivating the next generation of founders.</p>
-          <div style="display: flex; gap: 0.8rem;">
+          <div class="footer-social-links">
             <a href="https://www.linkedin.com/company/ed-cell-bbit/" target="_blank" rel="noopener noreferrer"
               class="social-icon-btn" aria-label="EDC BBIT LinkedIn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -1693,7 +1693,7 @@
 
         <div class="footer-col">
           <h5>Administration</h5>
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Authorized administrators can manage website content from the secure portal.</p>
+          <p class="footer-admin-copy">Authorized administrators can manage website content from the secure portal.</p>
           <a href="admin.html" class="btn btn-outline btn-sm">Admin Portal</a>
         </div>
       </div>
