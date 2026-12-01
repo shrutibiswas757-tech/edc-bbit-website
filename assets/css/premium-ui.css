@@ -468,6 +468,14 @@ body:not(.alumni-page) {
   border-left-width: 6px !important;
 }
 
+.member-bio,
+.faculty-bio {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .section-title {
   color: #17243b;
   letter-spacing: -0.045em;

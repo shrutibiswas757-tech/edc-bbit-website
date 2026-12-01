@@ -747,6 +747,14 @@ function renderTeam() {
     return matchesFilter && matchesSearch;
   });
 
+  const shrutiIndex = filtered.findIndex(member => member.name === "Shruti Biswas");
+  const avinabaIndex = filtered.findIndex(member => member.name === "Avinaba Mitra");
+  if (shrutiIndex >= 0 && avinabaIndex >= 0 && shrutiIndex !== avinabaIndex + 1) {
+    const [shruti] = filtered.splice(shrutiIndex, 1);
+    const updatedAvinabaIndex = filtered.findIndex(member => member.name === "Avinaba Mitra");
+    filtered.splice(updatedAvinabaIndex + 1, 0, shruti);
+  }
+
   if (filtered.length === 0) {
     grid.innerHTML = `
       <div class="glass-panel" style="grid-column: 1 / -1; padding: 3rem; text-align: center;">
@@ -758,9 +766,11 @@ function renderTeam() {
   }
 
   grid.innerHTML = filtered.map(member => {
-    const isDevHighlight = member.id === 'shruti-biswas' || (member.role && member.role.toLowerCase().includes('developer'));
+    const isShruti = member.name === "Shruti Biswas";
+    const displayRole = isShruti ? "Lead Developer" : member.role || member.designation || "Member";
+    const isDevHighlight = isShruti || (member.role && member.role.toLowerCase().includes('developer'));
     const isCore = (member.designation && member.designation.toLowerCase().includes('core')) || (member.role && member.role.toLowerCase().includes('core'));
-    const roleText = [member.role, member.designation, member.category].filter(Boolean).join(" ").toLowerCase();
+    const roleText = [displayRole, member.designation, member.category].filter(Boolean).join(" ").toLowerCase();
     const rolePriorityClass = /\b(president|convener|director|founder|patron|chair)\b/.test(roleText)
       ? "role-priority-leadership"
       : /\b(lead|developer|organizer|manager|coordinator)\b/.test(roleText)
@@ -779,7 +789,7 @@ function renderTeam() {
         ${isDevHighlight ? `
           <div class="featured-ribbon">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            Lead Developer &amp; Organizer
+            Lead Developer
           </div>
         ` : (isCore ? `
           <div class="member-role-badge">
@@ -798,7 +808,7 @@ function renderTeam() {
           </div>
           <div class="member-title-info">
             <h4 class="member-name">${escapeHtml(member.name)}</h4>
-            <span class="member-role">${escapeHtml(member.role)}</span>
+            <span class="member-role">${escapeHtml(displayRole)}</span>
             <span class="member-dept">${escapeHtml(member.department || 'BBIT')} ${member.year ? `• <strong>${escapeHtml(member.year)}</strong>` : ''}</span>
           </div>
         </div>
