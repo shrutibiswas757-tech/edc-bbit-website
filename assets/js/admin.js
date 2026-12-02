@@ -10,6 +10,7 @@
   const configNotice = document.getElementById("config-notice");
   const memberForm = document.getElementById("member-form");
   const memberList = document.getElementById("member-list");
+  const formerMemberList = document.getElementById("former-member-list");
   const membersMessage = document.getElementById("members-message");
   const memberSaveButton = document.getElementById("save-members");
   const cancelMemberEdit = document.getElementById("cancel-member-edit");
@@ -61,7 +62,8 @@
   function displayMembers() {
     memberList.replaceChildren();
 
-    if (members.length === 0) {
+    const currentMembers = members.filter((member) => !isFormerMember(member));
+    if (currentMembers.length === 0) {
       const empty = document.createElement("p");
       empty.className = "admin-help";
       empty.textContent = "No members in the roster yet.";
@@ -69,35 +71,109 @@
       return;
     }
 
-    members.forEach((member) => {
-      const row = document.createElement("div");
-      row.className = "admin-member-row";
-      const details = document.createElement("div");
-      const name = document.createElement("strong");
-      const role = document.createElement("span");
-      name.textContent = member.name;
-      role.textContent = `${member.role || member.designation || "Member"}${member.year ? ` · ${member.year}` : ""}`;
-      details.append(name, role);
+    currentMembers.forEach((member) => memberList.appendChild(createMemberRow(member, false)));
+  }
 
-      const actions = document.createElement("div");
-      actions.className = "admin-row-actions";
-      const edit = document.createElement("button");
-      edit.type = "button";
-      edit.textContent = "Edit";
-      edit.addEventListener("click", () => beginEdit(member.id));
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "danger";
-      remove.textContent = "Remove";
-      remove.addEventListener("click", () => {
-        members = members.filter((item) => item.id !== member.id);
-        displayMembers();
-        showMessage(membersMessage, "Roster changed. Save the roster to publish these changes.", "");
-      });
-      actions.append(edit, remove);
-      row.append(details, actions);
-      memberList.appendChild(row);
+  function displayFormerMembers() {
+    formerMemberList.replaceChildren();
+    const formerMembers = members.filter(isFormerMember);
+
+    if (formerMembers.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "admin-help";
+      empty.textContent = "No former core members have been added yet.";
+      formerMemberList.appendChild(empty);
+      return;
+    }
+
+    formerMembers.forEach((member) => formerMemberList.appendChild(createMemberRow(member, true)));
+  }
+
+  function createMemberRow(member, former) {
+    const row = document.createElement("div");
+    row.className = "admin-member-row";
+    const details = document.createElement("div");
+    const name = document.createElement("strong");
+    const role = document.createElement("span");
+    name.textContent = member.name;
+    role.textContent = `${member.role || member.designation || "Member"}${member.year ? ` · ${member.year}` : ""}${former && member.formerMemberSince ? ` · Former since ${member.formerMemberSince}` : ""}`;
+    details.append(name, role);
+
+    const actions = document.createElement("div");
+    actions.className = "admin-row-actions";
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => beginEdit(member.id));
+    actions.appendChild(edit);
+
+    if (former) {
+      const restore = document.createElement("button");
+      restore.type = "button";
+      restore.textContent = "Return to current";
+      restore.addEventListener("click", () => restoreFormerMember(member.id));
+      actions.appendChild(restore);
+    } else if (isPermanentMember(member)) {
+      const archive = document.createElement("button");
+      archive.type = "button";
+      archive.textContent = "Move to former";
+      archive.addEventListener("click", () => archiveMember(member.id));
+      actions.appendChild(archive);
+    }
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "danger";
+    remove.textContent = "Remove";
+    remove.addEventListener("click", () => {
+      members = members.filter((item) => item.id !== member.id);
+      displayMembers();
+      displayFormerMembers();
+      showMessage(membersMessage, "Roster changed. Save the roster to publish these changes.", "");
     });
+    actions.appendChild(remove);
+    row.append(details, actions);
+    return row;
+  }
+
+  function isFormerMember(member) {
+    return member.status === "former" ||
+      (typeof member.category === "string" && /\bformer\b/i.test(member.category));
+  }
+
+  function isPermanentMember(member) {
+    const roleText = `${member.role || ""} ${member.designation || ""} ${member.category || ""}`;
+    return /\b(core|permanent|lead developer)\b/i.test(roleText);
+  }
+
+  function archiveMember(id) {
+    const member = members.find((item) => item.id === id);
+    if (!member || !isPermanentMember(member)) return;
+    if (!window.confirm(`Move ${member.name} to Former Members? Confirm they have passed out before continuing.`)) return;
+
+    member.status = "former";
+    member.category = `${member.category || "core"} former`.trim();
+    member.formerMemberSince = new Date().getFullYear();
+    member.formerPreviousBadge = member.badge || null;
+    member.badge = member.name === "Shruti Biswas" ? "Former Lead Developer" : "Former Core Member";
+    displayMembers();
+    displayFormerMembers();
+    showMessage(membersMessage, "Member moved to Former Members. Save the roster to publish this change.", "");
+  }
+
+  function restoreFormerMember(id) {
+    const member = members.find((item) => item.id === id);
+    if (!member || !isFormerMember(member)) return;
+
+    member.status = "current";
+    member.category = (member.category || "").replace(/\bformer\b/ig, "").replace(/\s+/g, " ").trim();
+    delete member.formerMemberSince;
+    if (member.formerPreviousBadge) member.badge = member.formerPreviousBadge;
+    else delete member.badge;
+    delete member.formerPreviousBadge;
+    displayMembers();
+    displayFormerMembers();
+    showMessage(membersMessage, "Member returned to the current roster. Save the roster to publish this change.", "");
   }
 
   function resetMemberForm() {
@@ -140,7 +216,9 @@
     validateWebUrl(linkedin, "LinkedIn URL");
     validateWebUrl(github, "GitHub URL");
 
+    const existingMember = members.find((item) => item.id === editId);
     const member = {
+      ...(existingMember || {}),
       id: editId || `member-${crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)}`,
       name,
       role,
@@ -200,7 +278,9 @@
         designation: role,
         department: departmentText.replace(/•.*$/, "").trim(),
         year,
-        category: role.toLowerCase().includes("core") ? `core ${year.toLowerCase()}` : "volunteer",
+        category: /\b(core|lead developer)\b/i.test(role)
+          ? `core permanent ${year.toLowerCase()}`
+          : "volunteer",
         bio: card.querySelector(".member-bio")?.textContent.trim() || "",
         skills: Array.from(card.querySelectorAll(".skill-tag")).map((skill) => skill.textContent.trim()),
         linkedin: card.querySelector('a[href*="linkedin.com"]')?.getAttribute("href") || "",
@@ -229,6 +309,7 @@
       loadedContent.members = members;
     }
     displayMembers();
+    displayFormerMembers();
     if (removedCount > 0) {
       showMessage(
         membersMessage,
@@ -308,6 +389,7 @@
 
       resetMemberForm();
       displayMembers();
+      displayFormerMembers();
       showMessage(membersMessage, "Roster changed. Save the roster to publish these changes.", "");
     } catch (error) {
       showMessage(membersMessage, error.message, "error");

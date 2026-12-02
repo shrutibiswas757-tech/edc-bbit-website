@@ -24,6 +24,14 @@ const STORAGE_KEYS = {
   APPLICATIONS: "edc_bbit_student_apps_v2"
 };
 
+const CORE_MEMBER_BIO_OVERRIDES = {
+  "Rajib Karmakar": "Leads EDC planning and event execution, bringing core initiatives together and helping student teams move their ideas forward.",
+  "Supravat Pal": "Coordinates innovation activities, technical reviews, and event operations, helping teams stay aligned from planning through delivery.",
+  "Avinaba Mitra": "Leads innovation planning and hackathon tracks, coordinating technical operations and helping student teams turn ideas into working solutions.",
+  "Tirtha Shankar Khan": "Supports technical planning and cross-club coordination, helping deliver collaborative hackathons and student innovation projects.",
+  "Arva Jatin": "Coordinates student engagement and EDC operations, supporting outreach, administration, and ideation programs."
+};
+
 // Application State
 const state = {
   teamMembers: [],
@@ -57,6 +65,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   initStorage();
   if (Array.isArray(window.EDC_CMS_CONTENT.members)) {
     state.teamMembers = window.EDC_CMS_CONTENT.members;
+    state.alumniMembers = [
+      ...(INITIAL_EDC_DATA.alumniMembers || []),
+      ...state.teamMembers.filter(isFormerMember)
+    ];
   }
   initNavigation();
   renderStats();
@@ -118,8 +130,14 @@ function initStorage() {
 
   if (storedApps) {
     try {
-      state.studentApplications = JSON.parse(storedApps);
+      const applications = JSON.parse(storedApps);
+      if (Array.isArray(applications)) {
+        state.studentApplications = applications;
+      } else {
+        console.error('Saved student applications are not in the expected list format.');
+      }
     } catch (error) {
+      console.error('Could not read saved student applications:', error);
       state.studentApplications = [];
     }
   }
@@ -709,7 +727,9 @@ function renderTeam() {
   const grid = document.getElementById('team-grid');
   if (!grid) return;
 
-  const filtered = state.teamMembers.filter(member => !window.EDCBackend.isPastVolunteerMember(member)).filter(member => {
+  const filtered = state.teamMembers.filter(member =>
+    !window.EDCBackend.isPastVolunteerMember(member) && !isFormerMember(member)
+  ).filter(member => {
     const filter = (state.activeTeamFilter || 'all').toLowerCase();
     let matchesFilter = false;
 
@@ -718,7 +738,8 @@ function renderTeam() {
     } else if (filter === 'core') {
       matchesFilter = (member.designation && member.designation.toLowerCase().includes('core')) || 
                       (member.role && member.role.toLowerCase().includes('core')) ||
-                      (member.category && member.category.toLowerCase().includes('core'));
+                      (member.category && member.category.toLowerCase().includes('core')) ||
+                      member.name === "Shruti Biswas";
     } else if (filter === 'volunteer') {
       matchesFilter = (member.designation && member.designation.toLowerCase().includes('volunteer')) || 
                       (member.role && member.role.toLowerCase().includes('volunteer')) ||
@@ -769,7 +790,10 @@ function renderTeam() {
     const isShruti = member.name === "Shruti Biswas";
     const displayRole = isShruti ? "Lead Developer" : member.role || member.designation || "Member";
     const isDevHighlight = isShruti || (member.role && member.role.toLowerCase().includes('developer'));
-    const isCore = (member.designation && member.designation.toLowerCase().includes('core')) || (member.role && member.role.toLowerCase().includes('core'));
+    const isCore = isShruti ||
+      (member.designation && member.designation.toLowerCase().includes('core')) ||
+      (member.role && member.role.toLowerCase().includes('core')) ||
+      (member.category && member.category.toLowerCase().includes('core'));
     const roleText = [displayRole, member.designation, member.category].filter(Boolean).join(" ").toLowerCase();
     const rolePriorityClass = /\b(president|convener|director|founder|patron|chair)\b/.test(roleText)
       ? "role-priority-leadership"
@@ -784,6 +808,8 @@ function renderTeam() {
     const linkedInUrl = getSafeMemberUrl(member.linkedin);
     const githubUrl = getSafeMemberUrl(member.github);
     const photoClass = /^[a-zA-Z0-9 _-]*$/.test(member.photoClass || '') ? member.photoClass || '' : '';
+    const bio = CORE_MEMBER_BIO_OVERRIDES[member.name] || member.bio ||
+      'Active team member facilitating student innovation, hackathons, and operations at EDC BBIT.';
     return `
       <div class="team-card glass-panel ${rolePriorityClass} ${isDevHighlight ? 'featured-developer' : ''}">
         ${isDevHighlight ? `
@@ -813,7 +839,7 @@ function renderTeam() {
           </div>
         </div>
 
-        <p class="member-bio">${escapeHtml(member.bio || 'Active team member facilitating student innovation, hackathons, and operations at EDC BBIT.')}</p>
+        <p class="member-bio">${escapeHtml(bio)}</p>
 
         <div class="member-skills-list">
           ${(member.skills || []).map(skill => `<span class="skill-tag">${escapeHtml(skill)}</span>`).join('')}
@@ -862,6 +888,13 @@ function getSafeMemberUrl(value, allowRelative = false) {
   }
 }
 
+function isFormerMember(member) {
+  return member && (
+    member.status === "former" ||
+    (typeof member.category === "string" && /\bformer\b/i.test(member.category))
+  );
+}
+
 /**
  * Alumni Filters & Search
  */
@@ -894,6 +927,19 @@ function renderAlumni() {
   if (!grid) return;
 
   const alumni = (state.alumniMembers || []).filter(member => !window.EDCBackend.isPastVolunteerMember(member));
+  const counts = {
+    all: alumni.length,
+    governing: alumni.filter(member => member.category && member.category.includes('governing')).length,
+    core: alumni.filter(member => member.category && member.category.includes('core')).length
+  };
+  document.querySelectorAll('.alumni-filter-btn').forEach(button => {
+    const labels = {
+      all: `All Pioneers (${counts.all})`,
+      governing: `Governing Patron (${counts.governing})`,
+      core: `Former Core (${counts.core})`
+    };
+    if (labels[button.dataset.filter]) button.textContent = labels[button.dataset.filter];
+  });
   const filtered = alumni.filter(member => {
     const filter = (state.activeAlumniFilter || 'all').toLowerCase();
     let matchesFilter = false;
@@ -946,7 +992,7 @@ function renderAlumni() {
 
         <div class="member-header">
           <div class="member-avatar">
-            <img src="${member.photo}" alt="${escapeHtml(member.name)}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerText='${getInitials(member.name)}';">
+            <img src="${escapeHtml(getSafeMemberUrl(member.photo, true))}" alt="${escapeHtml(member.name)}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerText='${getInitials(member.name)}';">
           </div>
           <div class="member-title-info">
             <h4 class="member-name">${escapeHtml(member.name)}</h4>
@@ -963,7 +1009,7 @@ function renderAlumni() {
 
         <div class="member-card-footer">
           <div class="member-contact-wrap">
-            <span class="alumni-era-pill">🏛️ Founding Era</span>
+            <span class="alumni-era-pill">${member.formerMemberSince ? `Former Member · ${escapeHtml(member.formerMemberSince)}` : '🏛️ Founding Era'}</span>
           </div>
           <div class="member-socials">
             ${member.linkedin ? `
@@ -1002,37 +1048,73 @@ function initStudentJoinForm() {
       const name = document.getElementById('student-name').value.trim();
       const email = document.getElementById('student-email').value.trim();
       const phone = document.getElementById('student-phone').value.trim();
+      const roll = document.getElementById('student-roll').value.trim();
       const dept = document.getElementById('student-dept').value;
       const year = document.getElementById('student-year').value;
-      const interest = document.getElementById('student-interest').value;
+      const interests = Array.from(form.querySelectorAll('input[name="interests"]:checked'))
+        .map((input) => input.value);
+      const reason = document.getElementById('student-why').value.trim();
+      const idea = document.getElementById('student-idea').value.trim();
+
+      if (!name || !roll) {
+        showToast('Please enter your name and college roll number.', 'error');
+        return;
+      }
 
       const appData = {
         id: 'EDC-PASS-' + Math.floor(100000 + Math.random() * 900000),
         name,
         email,
         phone,
+        roll,
         dept,
         year,
-        interest,
+        interests,
+        reason,
+        idea,
         date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
       };
 
-      state.studentApplications.push(appData);
-      localStorage.setItem(STORAGE_KEYS.APPLICATIONS, JSON.stringify(state.studentApplications));
+      const applications = [...state.studentApplications, appData];
+      try {
+        localStorage.setItem(STORAGE_KEYS.APPLICATIONS, JSON.stringify(applications));
+      } catch (error) {
+        console.error('Could not save the student application:', error);
+        showToast('Could not save your application in this browser. Check storage settings and try again.', 'error');
+        return;
+      }
+      state.studentApplications = applications;
 
       if (resultCard) {
-        resultCard.style.display = 'block';
+        resultCard.hidden = false;
+        resultCard.innerHTML = `
+          <section class="membership-pass-card" aria-labelledby="membership-pass-title">
+            <div class="pass-header">
+              <h3 id="membership-pass-title">EDC BBIT Membership Pass</h3>
+              <span class="pass-badge">Pass generated</span>
+            </div>
+            <div class="pass-body">
+              <p><strong>Pass ID:</strong> <span id="pass-id"></span></p>
+              <p><strong>Name:</strong> <span id="pass-name"></span></p>
+              <p><strong>Roll number:</strong> <span id="pass-roll"></span></p>
+              <p><strong>Department &amp; year:</strong> <span id="pass-dept"></span></p>
+              <p><strong>Interests:</strong> <span id="pass-interest"></span></p>
+              <p><strong>Submitted:</strong> <span id="pass-date"></span></p>
+            </div>
+          </section>
+        `;
         resultCard.scrollIntoView({ behavior: 'smooth' });
 
         document.getElementById('pass-id').textContent = appData.id;
         document.getElementById('pass-name').textContent = appData.name;
+        document.getElementById('pass-roll').textContent = appData.roll;
         document.getElementById('pass-dept').textContent = `${appData.dept} • ${appData.year}`;
-        document.getElementById('pass-interest').textContent = appData.interest;
+        document.getElementById('pass-interest').textContent = appData.interests.join(', ') || 'Not specified';
         document.getElementById('pass-date').textContent = appData.date;
       }
 
       form.reset();
-      showToast(`Congratulations ${name}! Your EDC membership pass has been generated.`, 'success');
+      showToast('Your membership pass is ready. This browser saved the application.', 'success');
     });
   }
 }

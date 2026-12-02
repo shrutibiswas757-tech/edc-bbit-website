@@ -61,6 +61,8 @@ python -m http.server 8000
 
 For local development with Supabase, replace the placeholders in `supabase-config.js` with the project's URL and publishable/anon key; do not commit real credentials. Until a real project is configured, the public site uses its bundled content and the admin portal shows a setup notice. Add the deployed site URL to Supabase Auth's allowed redirect URLs.
 
+Core members and the Lead Developer are shown as permanent EDC members. After confirming that a member has passed out, an administrator can use **Move to former** in the Core members panel and save the roster. The profile then leaves the current team and appears in the homepage Former Members section and the alumni archive. Use **Return to current** if a move needs to be reversed; academic-year labels do not trigger automatic graduation.
+
 ---
 
 ## 🏛️ Leadership & Faculty Mentorship
