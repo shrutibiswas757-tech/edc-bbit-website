@@ -30,6 +30,7 @@ Welcome to the official repository for the **EDC BBIT** website. Designed and de
 - **HTML5**: Semantic markup, accessible dialog modals (`<dialog>`), structured meta tags.
 - **Modern CSS3**: Glassmorphism, CSS Custom Properties, flexbox/grid responsive layouts, smooth scroll, dark theme with blue & cyan accents.
 - **Vanilla JavaScript**: Zero build tools required; static fallback content remains available while Supabase provides shared published updates.
+- **Mobile-ready**: Responsive layouts, safe-area spacing for notched iPhones, touch-sized controls, and phone-friendly forms, navigation, and event dialogs on iOS and Android.
 
 ---
 

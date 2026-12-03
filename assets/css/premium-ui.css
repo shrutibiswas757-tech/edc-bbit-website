@@ -1081,3 +1081,212 @@ body:not(.alumni-page) {
     padding: 1.2rem !important;
   }
 }
+
+@media (max-width: 760px) {
+  html {
+    overflow-x: clip;
+    scroll-padding-top: calc(82px + env(safe-area-inset-top));
+  }
+
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .site-header {
+    top: max(6px, env(safe-area-inset-top));
+    width: calc(100% - 20px);
+    margin-top: max(6px, env(safe-area-inset-top));
+  }
+
+  .site-header .nav-container {
+    min-height: 64px;
+    padding-inline: 0.75rem;
+  }
+
+  .hamburger-btn {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    touch-action: manipulation;
+  }
+
+  button,
+  .btn,
+  .event-filter-btn,
+  .filter-btn,
+  .alumni-filter-btn {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .mobile-nav-drawer {
+    top: calc(5rem + env(safe-area-inset-top));
+    height: calc(100vh - (5rem + env(safe-area-inset-top)));
+    height: calc(100dvh - (5rem + env(safe-area-inset-top)));
+    padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-nav-link,
+  .mobile-nav-drawer .btn {
+    min-height: 44px;
+  }
+
+  .strip-nav,
+  .strip-hero,
+  .strip-stats {
+    width: calc(100% - 20px);
+  }
+
+  .strip-hero {
+    min-width: 0;
+  }
+
+  .strip-hero-copy,
+  .strip-highlights,
+  .strip-hero-actions {
+    min-width: 0;
+  }
+
+  .strip-hero h1 {
+    font-size: clamp(2rem, 9.5vw, 3.4rem);
+    overflow-wrap: anywhere;
+  }
+
+  .stats-strip {
+    gap: 0.65rem;
+  }
+
+  .team-grid,
+  .events-grid,
+  .initiatives-grid,
+  .faculty-grid,
+  .alumni-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team-grid > *,
+  .events-grid > *,
+  .initiatives-grid > *,
+  .faculty-grid > *,
+  .alumni-grid > * {
+    min-width: 0;
+  }
+
+  .filter-pills-group,
+  .events-controls-bar .filter-pills-group,
+  .alumni-controls-bar .filter-pills-group {
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+
+  .filter-pills-group::-webkit-scrollbar,
+  .events-controls-bar .filter-pills-group::-webkit-scrollbar,
+  .alumni-controls-bar .filter-pills-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pills-group > * {
+    flex: 0 0 auto;
+  }
+
+  .event-modal .modal-header {
+    padding: 1.1rem 1rem 0.9rem;
+  }
+
+  .event-modal .modal-body {
+    max-height: calc(100dvh - 155px);
+    padding: 1rem;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .event-modal .modal-footer {
+    padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom));
+  }
+
+  .event-modal-meta {
+    gap: 0.6rem 1rem;
+  }
+
+  .event-modal-info-card {
+    padding: 1rem;
+  }
+
+  .alumni-page .topbar-inner,
+  .alumni-page main,
+  .alumni-page footer {
+    width: calc(100% - 28px);
+  }
+
+  .alumni-page .hero {
+    padding-top: 48px;
+  }
+
+  .alumni-page h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+
+  .alumni-page .topbar-inner {
+    min-height: 62px;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .alumni-page footer {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 400px) {
+  .strip-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .strip-hero-actions .strip-button {
+    justify-content: center;
+  }
+
+  .strip-hero-mark {
+    width: min(100%, 260px);
+    height: 190px;
+  }
+
+  .strip-hero-mark .edc-mark-copy,
+  .strip-hero-mark img.edc-mark-logo {
+    height: 190px;
+  }
+
+  .stats-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: none) {
+  .team-card:hover,
+  .faculty-card:hover,
+  .feature-box:hover,
+  .event-card:hover,
+  .initiative-card:hover,
+  .join-benefits-card:hover,
+  .join-form-wrapper:hover,
+  .contact-card-box:hover,
+  .faq-item:hover,
+  .alumni-page .member-card:hover,
+  .alumni-page .activity-card:hover {
+    transform: none;
+  }
+}

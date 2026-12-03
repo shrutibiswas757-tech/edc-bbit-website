@@ -1,5 +1,6 @@
 .admin-page {
   min-height: 100vh;
+  min-height: 100svh;
   padding: 2rem 1rem 4rem;
   background: #f5f6f8;
 }
@@ -237,9 +238,32 @@
 }
 
 @media (max-width: 680px) {
+  .admin-page {
+    padding: max(1rem, env(safe-area-inset-top))
+      max(0.75rem, env(safe-area-inset-right))
+      max(2rem, env(safe-area-inset-bottom))
+      max(0.75rem, env(safe-area-inset-left));
+  }
+
+  .admin-shell {
+    width: 100%;
+  }
+
+  .admin-header,
+  .admin-panel,
+  .admin-login {
+    padding: 1rem;
+    border-radius: 14px;
+  }
+
   .admin-header,
   .admin-member-row {
     align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-toolbar {
+    align-items: stretch;
     flex-direction: column;
   }
 
@@ -249,5 +273,41 @@
 
   .admin-member-form .full-width {
     grid-column: auto;
+  }
+
+  .admin-member-form input,
+  .admin-member-form select,
+  .admin-member-form textarea,
+  .admin-form input,
+  .admin-form select,
+  .admin-form textarea {
+    font-size: 16px;
+  }
+
+  .admin-tabs {
+    margin-inline: -0.25rem;
+    padding: 0.25rem 0.25rem 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .admin-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-tab,
+  .admin-row-actions button,
+  .admin-secondary-button,
+  .admin-panel .btn {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  .admin-row-actions {
+    flex-wrap: wrap;
+  }
+
+  .admin-editor textarea {
+    font-size: 16px;
   }
 }

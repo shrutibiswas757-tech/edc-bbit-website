@@ -246,20 +246,32 @@ function initNavigation() {
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
   if (hamburgerBtn && mobileDrawer) {
-    hamburgerBtn.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.toggle('open');
-      hamburgerBtn.setAttribute('aria-expanded', isOpen);
-      hamburgerBtn.innerHTML = isOpen 
+    const setMenuOpen = (isOpen) => {
+      mobileDrawer.classList.toggle('open', isOpen);
+      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      mobileDrawer.inert = !isOpen;
+      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+      hamburgerBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      hamburgerBtn.innerHTML = isOpen
         ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
         : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+    };
+
+    hamburgerBtn.addEventListener('click', () => {
+      setMenuOpen(!mobileDrawer.classList.contains('open'));
     });
 
     mobileLinks.forEach(link => {
       link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        hamburgerBtn.setAttribute('aria-expanded', 'false');
-        hamburgerBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+        setMenuOpen(false);
       });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        setMenuOpen(false);
+        hamburgerBtn.focus();
+      }
     });
   }
 
