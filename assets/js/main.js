@@ -83,6 +83,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initEcosystemUniverse();
   initStudentJoinForm();
   initFaqAccordion();
+  initScrollReveals();
 });
 
 function applyHomepageContent(content) {
@@ -237,6 +238,49 @@ function deduplicateMembers(members) {
     return true;
   });
 }
+
+function initScrollReveals() {
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const revealSelector = [
+    ".strip-hero-copy > *",
+    ".strip-hero-mark",
+    ".universe-shell",
+    ".universe-detail",
+    ".section-header",
+    ".about-grid > *",
+    ".faculty-grid > *",
+    ".initiatives-grid > *",
+    "#events-grid > *",
+    "#team-grid > *",
+    "#alumni-grid > *",
+    ".join-grid > *",
+    ".faq-item",
+    ".contact-card-box"
+  ].join(", ");
+  const revealItems = document.querySelectorAll(revealSelector);
+
+  document.documentElement.dataset.scrollReveals = "enabled";
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.dataset.scrollVisible = "true";
+      currentObserver.unobserve(entry.target);
+    });
+  }, {
+    rootMargin: "0px 0px -8% 0px",
+    threshold: 0.12
+  });
+
+  revealItems.forEach((item, index) => {
+    item.dataset.scrollReveal = "true";
+    item.style.setProperty("--scroll-reveal-delay", `${(index % 4) * 65}ms`);
+    observer.observe(item);
+  });
+}
+
 /**
  * Navigation & Scroll Highlighting
  */

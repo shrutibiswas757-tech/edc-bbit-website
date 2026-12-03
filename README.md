@@ -31,6 +31,7 @@ Welcome to the official repository for the **EDC BBIT** website. Designed and de
 - **Modern CSS3**: Glassmorphism, CSS Custom Properties, flexbox/grid responsive layouts, smooth scroll, dark theme with blue & cyan accents.
 - **Vanilla JavaScript**: Zero build tools required; static fallback content remains available while Supabase provides shared published updates.
 - **Mobile-ready**: Responsive layouts, safe-area spacing for notched iPhones, touch-sized controls, and phone-friendly forms, navigation, and event dialogs on iOS and Android.
+- **Scroll-led experience**: Lightweight, reduced-motion-aware section reveals and an animated, larger EDC hero mark keep the same core content available across phones and laptops.
 
 ---
 
