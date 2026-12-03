@@ -155,8 +155,40 @@
   margin: 1rem 0 1.5rem;
 }
 
+.admin-member-form label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 650;
+}
+
+.admin-member-form input,
+.admin-member-form select,
+.admin-member-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #111827;
+  background: #fff;
+  font: inherit;
+}
+
+.admin-member-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
 .admin-member-form .full-width {
   grid-column: 1 / -1;
+}
+
+.admin-toolbar {
+  margin: 1.5rem 0 0.5rem;
+}
+
+.admin-toolbar h3 {
+  margin: 0;
 }
 
 .admin-member-list {

@@ -340,12 +340,16 @@ function renderEvents(category = 'all') {
 
   grid.innerHTML = filtered.map((evt, idx) => {
     const hasWinners = evt.winners && (evt.winners.pitch || evt.winners.poster);
-    const hasLinks = evt.links && (evt.links.attendance || evt.links.feedback || evt.links.media);
+    const attendanceLink = getSafeMemberUrl(evt.links?.attendance);
+    const feedbackLink = getSafeMemberUrl(evt.links?.feedback);
+    const mediaLink = getSafeMemberUrl(evt.links?.media);
+    const hasLinks = attendanceLink || feedbackLink || mediaLink;
+    const coverImage = getSafeMemberUrl(evt.coverImage, true);
     
     return `
-      <article class="event-card glass-panel ${idx === 0 && category === 'all' ? 'featured-event' : ''}" data-event-id="${evt.id}">
+      <article class="event-card glass-panel ${idx === 0 && category === 'all' ? 'featured-event' : ''}" data-event-id="${escapeHtml(evt.id)}">
         <div class="event-image-wrap">
-          <img src="${evt.coverImage}" alt="${escapeHtml(evt.title)}" class="event-cover-img" loading="lazy" onerror="this.src='assets/images/events/bbit-campus.jpg'">
+          <img src="${escapeHtml(coverImage)}" alt="${escapeHtml(evt.title)}" class="event-cover-img" loading="lazy" onerror="this.src='assets/images/events/bbit-campus.jpg'">
           <span class="event-badge-floating">${escapeHtml(evt.badge || 'Official Event')}</span>
         </div>
 
@@ -377,11 +381,11 @@ function renderEvents(category = 'all') {
           </div>
 
           <div class="event-card-actions">
-            <button class="btn btn-primary btn-sm view-event-btn" data-event-id="${evt.id}">
+            <button class="btn btn-primary btn-sm view-event-btn" data-event-id="${escapeHtml(evt.id)}">
               📸 View Report &amp; Gallery
             </button>
             ${hasLinks ? `
-              <a href="${evt.links.attendance || evt.links.feedback || evt.links.media}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" title="View Official Report / Links">
+              <a href="${escapeHtml(attendanceLink || feedbackLink || mediaLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" title="View Official Report / Links">
                 📄 Docs
               </a>
             ` : ''}
@@ -411,6 +415,19 @@ function renderEvents(category = 'all') {
  */
 function initEventFilters() {
   const filterBtns = document.querySelectorAll('.event-filter-btn');
+  const labels = {
+    all: 'All Events',
+    competitions: 'Competitions & Hackathons',
+    workshops: 'Workshops & Masterclasses',
+    outreach: 'Outreach & STEM'
+  };
+  filterBtns.forEach(btn => {
+    const key = btn.dataset.category;
+    const count = key === 'all'
+      ? (INITIAL_EDC_DATA.events || []).length
+      : (INITIAL_EDC_DATA.events || []).filter(evt => evt.category === key).length;
+    if (labels[key]) btn.textContent = `${labels[key]} (${count})`;
+  });
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
@@ -454,15 +471,20 @@ function openEventModal(eventId) {
   `;
 
   // Gallery
-  const gallery = evt.gallery && evt.gallery.length ? evt.gallery : [evt.coverImage];
+  const gallery = (evt.gallery || [])
+    .map(image => getSafeMemberUrl(image, true))
+    .filter(Boolean);
+  if (gallery.length === 0) {
+    gallery.push(getSafeMemberUrl(evt.coverImage, true) || 'assets/images/events/bbit-campus.jpg');
+  }
   const mainImg = document.getElementById('event-modal-main-img');
   mainImg.src = gallery[0];
   mainImg.alt = evt.title;
 
   const thumbsContainer = document.getElementById('event-modal-thumbs');
   thumbsContainer.innerHTML = gallery.map((img, i) => `
-    <button type="button" class="event-thumb-btn ${i === 0 ? 'active' : ''}" data-src="${img}">
-      <img src="${img}" alt="Thumbnail ${i + 1}" loading="lazy">
+    <button type="button" class="event-thumb-btn ${i === 0 ? 'active' : ''}" data-src="${escapeHtml(img)}">
+      <img src="${escapeHtml(img)}" alt="Thumbnail ${i + 1}" loading="lazy">
     </button>
   `).join('');
 
@@ -550,21 +572,25 @@ function openEventModal(eventId) {
   // Links & Drive Action buttons
   const linksBox = document.getElementById('event-modal-links-box');
   if (evt.links) {
-    linksBox.style.display = 'flex';
     let linksHtml = '';
-    if (evt.links.attendance) {
-      linksHtml += `<a href="${evt.links.attendance}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">📋 Attendance &amp; Participants (Drive)</a>`;
+    const attendanceLink = getSafeMemberUrl(evt.links.attendance);
+    const mediaLink = getSafeMemberUrl(evt.links.media);
+    const feedbackLink = getSafeMemberUrl(evt.links.feedback);
+    const facebookLink = getSafeMemberUrl(evt.links.facebook);
+    if (attendanceLink) {
+      linksHtml += `<a href="${escapeHtml(attendanceLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">📋 Attendance &amp; Participants (Drive)</a>`;
     }
-    if (evt.links.media) {
-      linksHtml += `<a href="${evt.links.media}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">🎬 Media Coverage (Drive)</a>`;
+    if (mediaLink) {
+      linksHtml += `<a href="${escapeHtml(mediaLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">🎬 Media Coverage (Drive)</a>`;
     }
-    if (evt.links.feedback) {
-      linksHtml += `<a href="${evt.links.feedback}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📊 Participant Feedback Sheet</a>`;
+    if (feedbackLink) {
+      linksHtml += `<a href="${escapeHtml(feedbackLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📊 Participant Feedback Sheet</a>`;
     }
-    if (evt.links.facebook) {
-      linksHtml += `<a href="${evt.links.facebook}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">🌐 Facebook Coverage</a>`;
+    if (facebookLink) {
+      linksHtml += `<a href="${escapeHtml(facebookLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">🌐 Facebook Coverage</a>`;
     }
     linksBox.innerHTML = linksHtml;
+    linksBox.style.display = linksHtml ? 'flex' : 'none';
   } else {
     linksBox.style.display = 'none';
   }

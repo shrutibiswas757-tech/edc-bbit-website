@@ -11,7 +11,8 @@ Welcome to the official repository for the **EDC BBIT** website. Designed and de
 - **Administrator-managed website content**:
   - Supabase Auth protects the private `admin.html` portal with administrator email and password sign-in.
   - Administrators can add, edit, or remove core members and publish shared changes to the team directory.
-  - Administrators can update event records, homepage statistics, initiatives, and selected homepage text.
+  - Administrators can add, edit, or remove events with a form and publish them to the homepage without entering JSON.
+  - Administrators can update homepage statistics, initiatives, and selected homepage text.
   - Supabase row-level security allows public visitors to read published content but only users with the administrator role to write it.
 - **Student Onboarding Portal**:
   - Educates students across all departments (CSE, CSE-AI, IT, EE, ME, CE, ECE, MBA) on what EDC does, its incubation initiatives, and hackathons.
