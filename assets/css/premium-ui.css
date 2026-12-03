@@ -972,6 +972,324 @@ body:not(.alumni-page) {
   }
 }
 
+/* Brighter EDC palette with soft color accents across every public section. */
+:root {
+  --premium-blue: #3657d6;
+  --premium-blue-soft: #eaf0ff;
+  --premium-ink: #17213f;
+  --vibrant-violet: #7952d6;
+  --vibrant-coral: #e85c83;
+  --vibrant-teal: #0c9d9a;
+  --vibrant-amber: #e49a24;
+}
+
+body:not(.alumni-page) {
+  background:
+    radial-gradient(ellipse at 4% 8%, rgba(80, 145, 255, 0.22), transparent 34rem),
+    radial-gradient(ellipse at 96% 18%, rgba(222, 104, 232, 0.17), transparent 33rem),
+    radial-gradient(ellipse at 7% 55%, rgba(40, 198, 180, 0.13), transparent 32rem),
+    radial-gradient(ellipse at 95% 78%, rgba(255, 176, 90, 0.16), transparent 34rem),
+    #f7f8ff;
+}
+
+.site-header {
+  border-color: rgba(255, 255, 255, 0.92);
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.92), rgba(240, 244, 255, 0.86));
+  box-shadow:
+    0 16px 42px rgba(49, 66, 133, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.brand-name span,
+.nav-link:hover,
+.nav-link.active,
+.nav-submenu a:hover,
+.nav-submenu a:focus-visible {
+  color: #4a43c5;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: linear-gradient(120deg, rgba(94, 126, 238, 0.12), rgba(185, 113, 224, 0.1));
+}
+
+.strip-hero {
+  border-color: rgba(255, 255, 255, 0.95);
+  background:
+    radial-gradient(ellipse at 78% 28%, rgba(97, 140, 255, 0.35), transparent 27rem),
+    radial-gradient(ellipse at 94% 82%, rgba(246, 119, 170, 0.27), transparent 24rem),
+    radial-gradient(ellipse at 5% 90%, rgba(76, 218, 191, 0.24), transparent 27rem),
+    radial-gradient(ellipse at 45% 0%, rgba(250, 198, 97, 0.15), transparent 22rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(231, 237, 255, 0.9));
+  box-shadow:
+    0 32px 90px rgba(71, 76, 161, 0.17),
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.strip-hero .strip-label {
+  color: #493ab7;
+  border-color: rgba(98, 79, 205, 0.18);
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.92), rgba(239, 234, 255, 0.82));
+}
+
+.strip-hero h1 {
+  color: #17213f;
+}
+
+.strip-hero .strip-button.dark,
+.btn-primary {
+  border-color: #4352cd;
+  background: linear-gradient(125deg, #365fdb, #6848ca 58%, #954fc1);
+  box-shadow: 0 9px 22px rgba(76, 76, 194, 0.25);
+}
+
+.strip-hero .strip-button.dark:hover,
+.btn-primary:hover {
+  border-color: #3345b9;
+  background: linear-gradient(125deg, #2d50c4, #5938b5 58%, #843cab);
+  box-shadow: 0 12px 26px rgba(76, 76, 194, 0.32);
+}
+
+.strip-highlights span:nth-child(4n + 1) {
+  color: #3156b8;
+  border-color: rgba(73, 113, 220, 0.2);
+  background: rgba(234, 240, 255, 0.82);
+}
+
+.strip-highlights span:nth-child(4n + 2) {
+  color: #087c78;
+  border-color: rgba(12, 157, 154, 0.2);
+  background: rgba(224, 249, 244, 0.84);
+}
+
+.strip-highlights span:nth-child(4n + 3) {
+  color: #a34a74;
+  border-color: rgba(232, 92, 131, 0.2);
+  background: rgba(255, 235, 243, 0.84);
+}
+
+.strip-hero-mark::before {
+  border-color: rgba(100, 92, 211, 0.24);
+  background:
+    radial-gradient(ellipse at 40% 36%, rgba(109, 151, 255, 0.4), transparent 55%),
+    radial-gradient(ellipse at 66% 70%, rgba(244, 125, 193, 0.26), transparent 62%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.7), transparent 74%);
+  box-shadow:
+    0 0 0 16px rgba(116, 113, 218, 0.055),
+    0 0 86px rgba(94, 105, 220, 0.28);
+}
+
+.universe-section {
+  background:
+    radial-gradient(ellipse at 15% 28%, rgba(78, 159, 244, 0.2), transparent 42%),
+    radial-gradient(ellipse at 88% 66%, rgba(172, 112, 224, 0.16), transparent 45%),
+    transparent;
+}
+
+.about-section .container,
+.faculty-section .container,
+.initiatives-section .container,
+.events-section .container,
+.team-section .container,
+.join-section .container,
+.faq-section .container,
+.contact-section .container,
+.universe-shell,
+.universe-detail {
+  border-color: rgba(255, 255, 255, 0.94);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(95, 155, 255, 0.09), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(212, 125, 226, 0.08), transparent 54%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(246, 248, 255, 0.76));
+  box-shadow:
+    0 24px 70px rgba(56, 68, 139, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.section-tag {
+  border-color: rgba(255, 255, 255, 0.68);
+  background: linear-gradient(115deg, #2674d9, #6151d5 52%, #b54ab7);
+  box-shadow: 0 9px 24px rgba(91, 82, 195, 0.26);
+}
+
+.section-header::after {
+  background: linear-gradient(90deg, transparent, #25a8db, #8362dc, #f079a8, transparent);
+  background-size: 220% 100%;
+}
+
+.section-title .text-gradient {
+  background: linear-gradient(110deg, #2875d6 5%, #6650d2 48%, #bf4fa1 78%, #e8756c);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.team-card,
+.faculty-card,
+.feature-box,
+.initiative-card,
+.event-card,
+.join-benefits-card,
+.join-form-wrapper,
+.contact-card-box,
+.faq-item {
+  border-color: rgba(255, 255, 255, 0.98);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(111, 149, 255, 0.11), transparent 46%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(247, 248, 255, 0.86));
+  box-shadow:
+    0 18px 48px rgba(68, 73, 146, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.99);
+}
+
+.team-card:nth-child(4n + 1),
+.event-card:nth-child(4n + 1),
+.initiative-card:nth-child(4n + 1) {
+  border-top: 3px solid #5281ec;
+}
+
+.team-card:nth-child(4n + 2),
+.event-card:nth-child(4n + 2),
+.initiative-card:nth-child(4n + 2) {
+  border-top: 3px solid #16a99e;
+}
+
+.team-card:nth-child(4n + 3),
+.event-card:nth-child(4n + 3),
+.initiative-card:nth-child(4n + 3) {
+  border-top: 3px solid #dc70aa;
+}
+
+.team-card:nth-child(4n),
+.event-card:nth-child(4n),
+.initiative-card:nth-child(4n) {
+  border-top: 3px solid #e7a63c;
+}
+
+.faculty-card:nth-child(odd) {
+  border-top: 3px solid #7a61dc;
+}
+
+.faculty-card:nth-child(even) {
+  border-top: 3px solid #209fbb;
+}
+
+.team-card:hover,
+.faculty-card:hover,
+.feature-box:hover,
+.initiative-card:hover,
+.event-card:hover,
+.join-benefits-card:hover,
+.join-form-wrapper:hover,
+.contact-card-box:hover,
+.faq-item:hover {
+  border-color: rgba(104, 112, 214, 0.42);
+  box-shadow:
+    0 25px 60px rgba(74, 77, 157, 0.19),
+    inset 0 1px 0 #fff;
+}
+
+.initiative-icon-wrap {
+  color: #4f58ca;
+  border-color: rgba(104, 104, 219, 0.16);
+  background: linear-gradient(140deg, #eaf1ff, #f5eaff);
+}
+
+.init-tag,
+.skill-tag,
+.spec-tag {
+  color: #4647a8;
+  border-color: rgba(113, 107, 212, 0.15);
+  background: linear-gradient(110deg, #eef1ff, #f8edff);
+}
+
+.event-badge-floating,
+.member-role-badge:not(.volunteer-badge),
+.featured-ribbon {
+  background: linear-gradient(120deg, #315bd0, #7147c2 60%, #9b42a8);
+}
+
+.event-meta-pill {
+  color: #3d4c9d;
+  border-color: rgba(95, 105, 205, 0.17);
+  background: linear-gradient(110deg, #edf2ff, #f6edff);
+}
+
+.events-controls-bar .filter-pills-group,
+.alumni-controls-bar .filter-pills-group {
+  border-color: rgba(143, 149, 226, 0.22);
+  background: linear-gradient(110deg, rgba(231, 239, 255, 0.92), rgba(250, 233, 250, 0.9));
+}
+
+.event-filter-btn.active,
+.alumni-filter-btn.active,
+.filter-btn.active {
+  color: #fff;
+  background: linear-gradient(120deg, #3466d5, #7248cb 65%, #a34aac);
+  box-shadow: 0 6px 16px rgba(82, 78, 190, 0.25);
+}
+
+.contact-icon-bubble {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(145deg, #3676df, #7550ce 65%, #ae54b4);
+  box-shadow: 0 9px 22px rgba(89, 84, 191, 0.22);
+}
+
+.site-footer {
+  border-color: rgba(160, 168, 225, 0.25);
+  background:
+    radial-gradient(ellipse at 5% 0%, rgba(83, 136, 232, 0.1), transparent 38%),
+    radial-gradient(ellipse at 95% 100%, rgba(207, 99, 194, 0.1), transparent 42%),
+    rgba(255, 255, 255, 0.92);
+}
+
+.alumni-page {
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(91, 146, 242, 0.24), transparent 32rem),
+    radial-gradient(ellipse at 94% 30%, rgba(218, 111, 204, 0.19), transparent 32rem),
+    radial-gradient(ellipse at 10% 82%, rgba(55, 190, 177, 0.14), transparent 30rem),
+    #f7f8ff;
+}
+
+.alumni-page .topbar-inner,
+.alumni-page .member-card,
+.alumni-page .activity-card {
+  border-color: rgba(255, 255, 255, 0.98);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(113, 139, 242, 0.14), transparent 55%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(247, 246, 255, 0.87));
+}
+
+.alumni-page .brand,
+.alumni-page .member-card h3,
+.alumni-page .activity-card h3 {
+  color: #4052bb;
+}
+
+.alumni-page .eyebrow {
+  color: #fff;
+  background: linear-gradient(115deg, #3474d8, #704bc8 58%, #b14da8);
+}
+
+.alumni-page .avatar {
+  background: linear-gradient(145deg, #2e76d6, #7451cb 62%, #b451a2);
+  box-shadow: 0 10px 24px rgba(84, 82, 190, 0.25);
+}
+
+.custom-modal.glass-modal {
+  border-color: rgba(160, 153, 230, 0.36);
+  box-shadow: 0 30px 90px rgba(49, 50, 124, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip-hero-mark::before,
+  .section-header::after,
+  .section-tag::before {
+    animation: none;
+  }
+}
+
 .team-grid,
 .faculty-grid {
   gap: clamp(0.85rem, 1.5vw, 1.15rem);
@@ -1323,4 +1641,87 @@ html[data-scroll-reveals="enabled"] [data-scroll-reveal][data-scroll-visible="tr
     translate: none;
     transition: none;
   }
+}
+
+.member-role-badge:not(.volunteer-badge),
+.featured-ribbon {
+  background: linear-gradient(120deg, #315bd0, #7147c2 60%, #9b42a8);
+}
+
+.faculty-card:nth-child(odd),
+.faculty-card:nth-child(odd):hover {
+  border-color: #7a61dc !important;
+}
+
+.faculty-card:nth-child(even),
+.faculty-card:nth-child(even):hover {
+  border-color: #209fbb !important;
+}
+
+.section-tag {
+  border-color: rgba(255, 255, 255, 0.68) !important;
+  color: #fff !important;
+  background: linear-gradient(115deg, #2674d9, #6151d5 52%, #b54ab7) !important;
+  box-shadow: 0 9px 24px rgba(91, 82, 195, 0.26) !important;
+}
+
+.team-card,
+.faculty-card,
+.feature-box,
+.initiative-card,
+.event-card,
+.join-benefits-card,
+.join-form-wrapper,
+.contact-card-box,
+.faq-item,
+.alumni-page .member-card,
+.alumni-page .activity-card {
+  border-color: rgba(255, 255, 255, 0.98) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(111, 149, 255, 0.12), transparent 46%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(247, 248, 255, 0.88)) !important;
+  box-shadow:
+    0 18px 48px rgba(68, 73, 146, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.99) !important;
+}
+
+.team-card:nth-child(4n + 1),
+.event-card:nth-child(4n + 1),
+.initiative-card:nth-child(4n + 1) {
+  border-top: 3px solid #5281ec !important;
+}
+
+.team-card:nth-child(4n + 2),
+.event-card:nth-child(4n + 2),
+.initiative-card:nth-child(4n + 2) {
+  border-top: 3px solid #16a99e !important;
+}
+
+.team-card:nth-child(4n + 3),
+.event-card:nth-child(4n + 3),
+.initiative-card:nth-child(4n + 3) {
+  border-top: 3px solid #dc70aa !important;
+}
+
+.team-card:nth-child(4n),
+.event-card:nth-child(4n),
+.initiative-card:nth-child(4n) {
+  border-top: 3px solid #e7a63c !important;
+}
+
+.team-card:hover,
+.faculty-card:hover,
+.feature-box:hover,
+.initiative-card:hover,
+.event-card:hover,
+.join-benefits-card:hover,
+.join-form-wrapper:hover,
+.contact-card-box:hover,
+.faq-item:hover,
+.alumni-page .member-card:hover,
+.alumni-page .activity-card:hover {
+  border-color: rgba(104, 112, 214, 0.48) !important;
+  box-shadow:
+    0 25px 60px rgba(74, 77, 157, 0.2),
+    inset 0 1px 0 #fff !important;
 }
