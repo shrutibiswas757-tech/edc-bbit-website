@@ -39,16 +39,22 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/images/edc-logo-hero.jpg" fetchpriority="high">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet">
+  </noscript>
 
   <!-- Favicon: Official BBIT College Logo -->
   <link rel="icon" type="image/png" href="assets/images/bbit-logo.png">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/premium-ui.css?v=20261204-4">
+  <link rel="stylesheet" href="assets/css/premium-ui.css?v=20261204-5">
 </head>
 
 <body>
@@ -84,6 +90,8 @@
               <li><a href="#about">About the Cell</a></li>
               <li><a href="#edc-universe">Our Ecosystem</a></li>
               <li><a href="#initiatives">What We Do</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#contact">Contact</a></li>
             </ul>
           </li>
           <li><a href="#faculty" class="nav-link">Faculty</a></li>
@@ -91,9 +99,6 @@
           <li><a href="#events" class="nav-link">Events</a></li>
           <li><a href="#team" class="nav-link">Team</a></li>
           <li><a href="admin.html" class="nav-link">Admin</a></li>
-          
-          <li><a href="#faq" class="nav-link">FAQ</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
         <div class="nav-actions">
           <a href="#join" class="btn btn-primary btn-sm">Join Cell</a>
@@ -119,6 +124,8 @@
           <ul class="mobile-nav-sub-links">
             <li><a href="#edc-universe" class="mobile-nav-link">Our Ecosystem</a></li>
             <li><a href="#initiatives" class="mobile-nav-link">What We Do</a></li>
+            <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+            <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
           </ul>
         </li>
         <li><a href="#faculty" class="mobile-nav-link">Faculty Leadership</a></li>
@@ -126,8 +133,6 @@
         <li><a href="#team" class="mobile-nav-link">Core Team &amp; Organizers</a></li>
         <li><a href="admin.html" class="mobile-nav-link">Admin Portal</a></li>
         <li><a href="#join" class="mobile-nav-link">Join EDC BBIT</a></li>
-        <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
-        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
       </ul>
       <div style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem;">
         <a href="#join" class="btn btn-primary">Join EDC as Student</a>
@@ -167,7 +172,7 @@
   </div>
   <div class="strip-hero-mark" aria-label="EDC BBIT identity">
     <div class="edc-mark-copy">
-      <img class="edc-mark-logo" src="assets/images/edc-cell-logo.jpg" alt="Official Entrepreneurship Development Cell logo, BBIT">
+      <img class="edc-mark-logo" src="assets/images/edc-logo-hero.jpg" alt="Official Entrepreneurship Development Cell logo, BBIT" width="400" height="400" decoding="async" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -453,7 +458,7 @@
             <div class="faculty-badge-top">President — EDC BBIT &amp; IIC</div>
             <div class="faculty-header">
               <div class="faculty-avatar">
-                <img src="assets/images/dr-ashok-shaw.jpg" alt="Dr. Prof. Ashok Kumar Shaw" class="faculty-img">
+                <img src="assets/images/dr-ashok-shaw.jpg" alt="Dr. Prof. Ashok Kumar Shaw" class="faculty-img" loading="lazy" decoding="async">
               </div>
               <div class="faculty-meta">
                 <h3 class="faculty-name">Dr. Prof. Ashok Kumar Shaw</h3>
@@ -495,7 +500,7 @@
             <div class="faculty-badge-top">Convener — EDC BBIT</div>
             <div class="faculty-header">
               <div class="faculty-avatar">
-                <img src="assets/images/dr-munshi-yusuf-alam.jpg" alt="Dr. Prof. Munshi Yusuf Alam" class="faculty-img">
+                <img src="assets/images/dr-munshi-yusuf-alam.jpg" alt="Dr. Prof. Munshi Yusuf Alam" class="faculty-img" loading="lazy" decoding="async">
               </div>
               <div class="faculty-meta">
                 <h3 class="faculty-name">Dr. Prof. Munshi Yusuf Alam</h3>
@@ -628,7 +633,7 @@
                 </polygon>
               </svg> Core Member</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/rajib-karmakar.jpg" alt="Rajib Karmakar" class="avatar-rajib"></div>
+              <div class="member-avatar"><img src="assets/images/rajib-karmakar.jpg" alt="Rajib Karmakar" class="avatar-rajib" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Rajib Karmakar</h4>
                 <span class="member-role"> 
@@ -672,7 +677,7 @@
                 </polygon>
               </svg> Core Member</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/supravat-pal.jpg" alt="Supravat Pal" class="avatar-supravat"></div>
+              <div class="member-avatar"><img src="assets/images/supravat-pal.jpg" alt="Supravat Pal" class="avatar-supravat" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Supravat Pal</h4>
                 <span class="member-role">Core Member</span>
@@ -714,7 +719,7 @@
                 </polygon>
               </svg> Core Member</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/avinaba-mitra.jpg" alt="Avinaba Mitra" class="avatar-avinaba"></div>
+              <div class="member-avatar"><img src="assets/images/avinaba-mitra.jpg" alt="Avinaba Mitra" class="avatar-avinaba" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Avinaba Mitra</h4>
                 <span class="member-role">Core Member</span>
@@ -751,7 +756,7 @@
                 </polygon>
               </svg> Core Member</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/tirtha.jpg.jpeg" alt="Supravat Pal" class="avatar-supravat"></div>
+              <div class="member-avatar"><img src="assets/images/tirtha.jpg.jpeg" alt="Supravat Pal" class="avatar-supravat" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Tirtha Shankar Khan</h4>
                 <span class="member-role">Core Member</span>
@@ -795,7 +800,7 @@
               </svg> Core Member</div>
         
               <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/JATIN.jpg.jpeg" alt="Arva Jatin" class="avatar-arva"></div>
+              <div class="member-avatar"><img src="assets/images/JATIN.jpg.jpeg" alt="Arva Jatin" class="avatar-arva" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Arva Jatin</h4>
                 <span class="member-role">Core Member</span>
@@ -828,7 +833,7 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/aritro.jpg.jpeg" alt="Aritroy Kundu" class="avatar-Aritroy"></div>
+              <div class="member-avatar"><img src="assets/images/aritro.jpg.jpeg" alt="Aritroy Kundu" class="avatar-Aritroy" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Aritroy Kundu</h4>
                 <span class="member-role">Volunteer</span>
@@ -860,7 +865,7 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/navneet.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk"></div>
+              <div class="member-avatar"><img src="assets/images/navneet.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Navneet Singh</h4>
                 <span class="member-role">Volunteer</span>
@@ -893,7 +898,7 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/ankur.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk"></div>
+              <div class="member-avatar"><img src="assets/images/ankur.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Ankur Pal</h4>
                 <span class="member-role">Volunteer</span>
@@ -925,7 +930,7 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
            <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/khusi.jpeg" alt="Khushi Kumari" class="avatar-khushik"></div>
+              <div class="member-avatar"><img src="assets/images/khusi.jpeg" alt="Khushi Kumari" class="avatar-khushik" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Khushi Kumari</h4>
                 <span class="member-role">Volunteer</span>
@@ -955,7 +960,7 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/surojit-roy.jpg" alt="Surojit Roy" class="avatar-surojit"></div>
+              <div class="member-avatar"><img src="assets/images/surojit-roy.jpg" alt="Surojit Roy" class="avatar-surojit" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Surojit Roy</h4>
                 <span class="member-role">Volunteer</span>
@@ -993,7 +998,7 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/kuntal-mondal.jpg" alt="Kuntal Mondal" class="avatar-kuntal"></div>
+              <div class="member-avatar"><img src="assets/images/kuntal-mondal.jpg" alt="Kuntal Mondal" class="avatar-kuntal" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Kuntal Mondal</h4>
                 <span class="member-role">Volunteer</span>
@@ -1031,7 +1036,7 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/sudi.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk"></div>
+              <div class="member-avatar"><img src="assets/images/sudi.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Sudip Pal</h4>
                 <span class="member-role">Volunteer</span>
@@ -1069,7 +1074,7 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/avnishkr.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk"></div>
+              <div class="member-avatar"><img src="assets/images/avnishkr.jpg.jpeg" alt="Avnish Kumar" class="avatar-avnishk" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Avnish Kumar</h4>
                 <span class="member-role">Volunteer</span>
@@ -1107,7 +1112,7 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/niki.jpg.jpeg" alt="Nitika Kumari" class="avatar-niki"></div>
+              <div class="member-avatar"><img src="assets/images/niki.jpg.jpeg" alt="Nitika Kumari" class="avatar-niki" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Nitika Kumari</h4>
                 <span class="member-role">Volunteer</span>
@@ -1139,7 +1144,7 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/khusisri.jpg.jpeg" alt="Khushi Srivastav" class="avatar-khusisri"></div>
+              <div class="member-avatar"><img src="assets/images/khusisri.jpg.jpeg" alt="Khushi Srivastav" class="avatar-khusisri" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Khushi Srivastav</h4>
                 <span class="member-role">Volunteer</span>
@@ -1171,7 +1176,7 @@
           <div class="team-card">
             <div class="member-role-badge volunteer-badge">Volunteer</div>
            <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/anusre.jpg.jpeg" alt="Anushree Jana" class="avatar-anusre"></div>
+              <div class="member-avatar"><img src="assets/images/anusre.jpg.jpeg" alt="Anushree Jana" class="avatar-anusre" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Anushree Jana</h4>
                 <span class="member-role">Volunteer</span>
@@ -1210,7 +1215,7 @@
               Lead Developer
             </div>
             <div class="member-header">
-              <div class="member-avatar"><img src="assets/images/shruti-biswas.jpg" alt="Shruti Biswas" class="avatar-shruti"></div>
+              <div class="member-avatar"><img src="assets/images/shruti-biswas.jpg" alt="Shruti Biswas" class="avatar-shruti" loading="lazy" decoding="async"></div>
               <div class="member-title-info">
                 <h4 class="member-name">Shruti Biswas</h4>
                 <span class="member-role">Lead Developer</span>
@@ -1633,8 +1638,8 @@
       <div class="footer-top">
         <div class="footer-brand">
           <h4>
-            <img class="footer-bbit-logo" src="assets/images/bbit-logo.png" alt="BBIT logo" width="38" height="38">
-            <img class="footer-edc-logo" src="assets/images/edc-cell-logo.jpg" alt="EDC Cell BBIT logo" width="42" height="42">
+            <img class="footer-bbit-logo" src="assets/images/bbit-logo.png" alt="BBIT logo" width="38" height="38" loading="lazy" decoding="async">
+            <img class="footer-edc-logo" src="assets/images/edc-logo-hero.jpg" alt="EDC Cell BBIT logo" width="42" height="42" loading="lazy" decoding="async">
             EDC <span>BBIT</span>
           </h4>
           <p>Entrepreneurship Development Cell at Budge Budge Institute of Technology, Kolkata. Guided by President

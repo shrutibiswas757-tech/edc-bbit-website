@@ -1725,3 +1725,45 @@ html[data-scroll-reveals="enabled"] [data-scroll-reveal][data-scroll-visible="tr
     0 25px 60px rgba(74, 77, 157, 0.2),
     inset 0 1px 0 #fff !important;
 }
+
+.strip-hero-mark {
+  width: min(100%, 440px);
+  height: clamp(300px, 32vw, 400px);
+  transform: translateY(-18px);
+}
+
+.strip-hero-mark::before {
+  opacity: 0.28;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(128, 161, 244, 0.14), transparent 58%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.38), transparent 72%);
+  box-shadow:
+    0 0 0 10px rgba(111, 142, 213, 0.02),
+    0 0 40px rgba(70, 105, 190, 0.1);
+}
+
+.strip-hero-mark img.edc-mark-logo {
+  width: min(100%, 400px);
+  height: min(100%, 360px);
+}
+
+.strip-hero:hover .strip-hero-mark {
+  transform: translateY(-22px);
+}
+
+@media (max-width: 760px) {
+  .strip-hero-mark {
+    width: min(100%, 320px);
+    height: clamp(230px, 65vw, 280px);
+    transform: translateY(-8px);
+  }
+
+  .strip-hero-mark img.edc-mark-logo {
+    width: min(100%, 300px);
+    height: min(100%, 260px);
+  }
+
+  .strip-hero:hover .strip-hero-mark {
+    transform: translateY(-12px);
+  }
+}
