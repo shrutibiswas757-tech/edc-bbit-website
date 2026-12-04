@@ -1217,10 +1217,14 @@ function sendPassEmail(appData) {
   const SERVICE_ID = 'service_edc_bbit';
   const TEMPLATE_ID = 'template_edc_pass';
   const PUBLIC_KEY = 'YOUR_EMAILJS_PUBLIC_KEY';
+  const OFFICIAL_EMAIL = 'edc.bbit.official@gmail.com';
 
   emailjs.send(SERVICE_ID, TEMPLATE_ID, {
     to_email: appData.email,
     to_name: appData.name,
+    from_email: OFFICIAL_EMAIL,
+    from_name: 'EDC BBIT',
+    reply_to: OFFICIAL_EMAIL,
     pass_id: appData.id,
     pass_date: appData.date,
     roll_number: appData.roll,
@@ -1232,7 +1236,7 @@ function sendPassEmail(appData) {
     })
     .catch((error) => {
       console.error('Failed to send pass ID email:', error);
-      showToast('Pass generated, but the email could not be sent right now. Please contact the EDC team.', 'error');
+      showToast(`Pass generated, but the email could not be sent right now. Please contact EDC BBIT at edc.bbit.official@gmail.com.`, 'error');
     });
 }
 
