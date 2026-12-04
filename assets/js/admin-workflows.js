@@ -34,6 +34,21 @@
     const list = $("calendar-admin-list");
     list.innerHTML = calendarEvents.length ? calendarEvents.map((event) => `<article class="admin-member-row"><div><strong>${safe(event.title)}</strong><span>${safe(event.startDate)} · ${safe(event.startTime)} · ${safe(event.venue)} · ${event.published === false ? "Unpublished" : "Published"}</span></div><div class="admin-row-actions"><button type="button" data-edit-cal="${safe(event.id)}">Edit</button><button type="button" data-publish-cal="${safe(event.id)}">${event.published === false ? "Publish" : "Unpublish"}</button><button type="button" class="danger" data-delete-cal="${safe(event.id)}">Delete</button></div></article>`).join("") : "<p class='admin-help'>No calendar events yet.</p>";
   }
+  async function loadCalendar() {
+    try {
+      calendarEvents = await backend.loadCalendarEvents(true);
+      drawCalendar();
+      message($("calendar-message"), "", "");
+    } catch (error) {
+      calendarEvents = [];
+      drawCalendar();
+      const missingTable = /calendar_events|schema cache|PGRST205/i.test(`${error.code || ""} ${error.message || ""}`);
+      const text = missingTable
+        ? "The event calendar table is missing in Supabase. Run supabase/setup.sql in the Supabase SQL Editor, then reload this page."
+        : `Calendar events could not be loaded: ${error.message}`;
+      message($("calendar-message"), text, "error");
+    }
+  }
   function clearCalendar() { calendarForm.reset(); $("calendar-edit-id").value = ""; $("calendar-published").checked = true; $("calendar-cancel").hidden = true; }
   calendarForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -54,11 +69,20 @@
     catch (error) { message($("calendar-message"), error.message, "error"); }
   });
   async function load() {
-    try {
-      calendarEvents = await backend.loadCalendarEvents(true);
-      drawCalendar(); await loadRequests();
-      await loadMessages();
-    } catch (error) { message(requestMessage, `Admin data could not be loaded: ${error.message}`, "error"); }
+    const [, requestResult, messagesResult] = await Promise.allSettled([
+      loadCalendar(),
+      loadRequests(),
+      loadMessages()
+    ]);
+    if (requestResult.status === "rejected") {
+      message(requestMessage, `Join requests could not be loaded: ${requestResult.reason.message}`, "error");
+    } else {
+      requestMessage.textContent = "";
+      requestMessage.className = "admin-message";
+    }
+    if (messagesResult.status === "rejected") {
+      message($("contact-message-status"), `Messages could not be loaded: ${messagesResult.reason.message}`, "error");
+    }
   }
   if (backend.client) backend.client.auth.onAuthStateChange((_event, session) => { if (session) setTimeout(load, 0); });
   load();
