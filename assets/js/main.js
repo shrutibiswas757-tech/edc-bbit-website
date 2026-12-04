@@ -1558,22 +1558,17 @@ function initStudentJoinForm() {
       if (resultCard) {
         resultCard.hidden = false;
         resultCard.innerHTML = `
-          <section class="membership-pass-card" aria-labelledby="membership-pass-title">
-            <div class="pass-header">
-              <h3 id="membership-pass-title">EDC BBIT Membership Request</h3>
-              <span class="pass-badge">Pending review</span>
+          <section class="membership-pass-card membership-pass-confirmation" role="status" aria-labelledby="membership-pass-title">
+            <span class="membership-confirmation-icon" aria-hidden="true">✓</span>
+            <div class="membership-confirmation-copy">
+              <h3 id="membership-pass-title">Your application to join EDC BBIT was submitted successfully.</h3>
+              <p>Your membership request is pending review.</p>
+              <p class="membership-email-status" aria-live="polite">Sending your ID pass to your email…</p>
             </div>
-            <div class="pass-body">
-              <p><strong>Pass ID:</strong> <span id="pass-id"></span></p>
-              <p><strong>Name:</strong> <span id="pass-name"></span></p>
-              <p><strong>Roll number:</strong> <span id="pass-roll"></span></p>
-              <p><strong>Department &amp; year:</strong> <span id="pass-dept"></span></p>
-              <p><strong>Interests:</strong> <span id="pass-interest"></span></p>
-              <p><strong>Submitted:</strong> <span id="pass-date"></span></p>
-            </div>
+            <span class="pass-badge">Pending review</span>
+            <div hidden aria-hidden="true"><span id="pass-id"></span><span id="pass-name"></span><span id="pass-roll"></span><span id="pass-dept"></span><span id="pass-interest"></span><span id="pass-date"></span></div>
           </section>
         `;
-        resultCard.scrollIntoView({ behavior: 'smooth' });
 
         document.getElementById('pass-id').textContent = appData.pass_id;
         document.getElementById('pass-name').textContent = appData.name;
@@ -1587,7 +1582,8 @@ function initStudentJoinForm() {
       sendPassEmail(appData);
 
       form.reset();
-      showToast('Application submitted. EDC administration will review it.', 'success');
+      form.hidden = true;
+      if (resultCard) resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
 }
@@ -1599,6 +1595,7 @@ function initStudentJoinForm() {
 function sendPassEmail(appData) {
   if (typeof emailjs === 'undefined') {
     console.warn('EmailJS not loaded — pass ID email not sent.');
+    setMembershipEmailStatus('We could not send your ID pass email. Please contact EDC BBIT for help.', true);
     return;
   }
 
@@ -1620,12 +1617,19 @@ function sendPassEmail(appData) {
   }, PUBLIC_KEY)
     .then(() => {
       console.log('Pass ID email sent successfully to', appData.email);
-      showToast(`Membership Pass ${appData.pass_id} sent to your email.`, 'success');
+      setMembershipEmailStatus('Check your email for your ID pass.');
     })
     .catch((error) => {
       console.error('Failed to send pass ID email:', error);
-      showToast(`Pass generated, but the email could not be sent right now. Please contact EDC BBIT at ${OFFICIAL_EMAIL}.`, 'error');
+      setMembershipEmailStatus(`We could not send your ID pass email. Please contact EDC BBIT at ${OFFICIAL_EMAIL}.`, true);
     });
+}
+
+function setMembershipEmailStatus(text, isError = false) {
+  const status = document.querySelector('#membership-pass-result .membership-email-status');
+  if (!status) return;
+  status.textContent = text;
+  status.classList.toggle('is-error', isError);
 }
 
 /**
