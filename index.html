@@ -54,7 +54,7 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/premium-ui.css?v=20261205-36">
+  <link rel="stylesheet" href="assets/css/premium-ui.css?v=20261205-37">
 </head>
 
 <body>
@@ -1507,10 +1507,10 @@
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </button>
+              <p id="join-form-status" class="join-form-status" role="status" aria-live="polite"></p>
             </form>
 
-            <!-- Digital Pass Container -->
-            <div id="membership-pass-result" hidden aria-live="polite"></div>
+            <div id="join-submit-result" hidden aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -1823,11 +1823,11 @@
   <!-- Application Scripts (Zero external build dependencies, runs seamlessly offline & online) -->
   <script src="supabase-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/cms.js?v=20261205-2"></script>
+  <script src="assets/js/cms.js?v=20261205-3"></script>
   <script src="assets/js/data.js?v=20261202-6"></script>
   <!-- EmailJS for sending generated membership pass IDs to student emails -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="assets/js/main.js?v=20261205-10"></script>
+  <script src="assets/js/main.js?v=20261205-11"></script>
   <script src="assets/js/calendar.js?v=20261205-3"></script>
 </body>
 </html>

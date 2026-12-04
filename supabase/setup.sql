@@ -69,6 +69,26 @@ create table if not exists public.join_requests (
   created_at timestamptz not null default now(),
   reviewed_at timestamptz
 );
+-- Enforce one application per normalized email and mobile number when existing rows permit it.
+-- If older duplicate submissions exist, preserve them and report a warning instead of deleting data.
+do $$
+begin
+  if exists (
+    select 1 from public.join_requests
+    group by lower(btrim(email))
+    having count(*) > 1
+  ) or exists (
+    select 1 from public.join_requests
+    group by regexp_replace(phone, '[^0-9]', '', 'g')
+    having count(*) > 1
+  ) then
+    raise warning 'Join request uniqueness indexes were not installed because existing duplicate emails or mobile numbers were found. Review and resolve duplicates, then run supabase/migrations/20261205_join_request_unique_identity.sql.';
+  else
+    execute 'create unique index if not exists join_requests_email_normalized_uidx on public.join_requests ((lower(btrim(email))))';
+    execute $index$create unique index if not exists join_requests_phone_normalized_uidx on public.join_requests ((regexp_replace(phone, '[^0-9]', '', 'g')))$index$;
+  end if;
+end
+$$;
 alter table public.join_requests enable row level security;
 grant insert on public.join_requests to anon, authenticated;
 grant select, update on public.join_requests to authenticated;

@@ -53,7 +53,7 @@ python -m http.server 8000
 ### Configure the admin portal and shared content
 
 1. Create a Supabase project and open its SQL Editor.
-2. Run [`supabase/setup.sql`](./supabase/setup.sql) to create the content, calendar, membership-request, and contact tables with row-level security policies. Re-running it on an existing project also removes Past Volunteer records from the stored member roster.
+2. Run [`supabase/setup.sql`](./supabase/setup.sql) to create the content, calendar, membership-request, and contact tables with row-level security policies. Re-running it on an existing project also removes Past Volunteer records from the stored member roster. Existing projects should also run [`supabase/migrations/20261205_join_request_unique_identity.sql`](./supabase/migrations/20261205_join_request_unique_identity.sql) to enforce one application per normalized email or mobile number across all application statuses. The migration preserves existing requests and stops with conflicting request IDs if duplicate records need review; resolve those conflicts and rerun it.
 3. Keep the local placeholders in `supabase-config.js` for development. For deployment, add the Supabase project URL and publishable/anon key as GitHub repository **Actions secrets** named `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The deploy workflow injects them into the generated site without committing them. Never use a service-role key.
 4. In Supabase Authentication, disable public sign-ups and create or invite the administrator account. Use its email as the admin ID.
 5. In the Supabase SQL Editor, assign the admin role to that existing account (replace the email):

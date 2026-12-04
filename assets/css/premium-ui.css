@@ -2393,14 +2393,15 @@ main>section .section-header::after{margin-top:10px;margin-bottom:8px}
 .universe-section .universe-starfield{filter:drop-shadow(0 0 2px rgba(29,78,150,.2))}
 .universe-section .universe-detail{border-color:rgba(85,132,212,.48);box-shadow:0 14px 40px rgba(17,37,79,.24),0 0 30px rgba(58,102,180,.18),inset 0 1px rgba(255,255,255,.15)}
 
-/* Compact, readable membership submission confirmation. */
-#student-join-form[hidden],#membership-pass-result[hidden]{display:none!important}
-.join-section .membership-pass-confirmation{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:12px 0 0;padding:16px;border:1px solid rgba(190,210,244,.9);border-style:solid;border-radius:16px;background:linear-gradient(135deg,#fff,#f0f5ff);color:#172b50;box-shadow:0 10px 26px rgba(3,12,31,.2);overflow:visible}
-.membership-confirmation-icon{display:grid;width:34px;height:34px;place-items:center;border-radius:50%;background:#dcfce7;color:#16803a;font-size:1.2rem;font-weight:900}
-.membership-confirmation-copy{min-width:0}
-.join-section .membership-confirmation-copy h3{margin:0 0 4px;color:#14264a!important;font-size:1rem;line-height:1.4}
-.join-section .membership-confirmation-copy p{margin:2px 0;color:#455675;font-size:.9rem;line-height:1.45}
-.join-section .membership-confirmation-copy .membership-email-status{color:#1b4b88;font-weight:700}
-.join-section .membership-confirmation-copy .membership-email-status.is-error{color:#b42318}
-.join-section .membership-pass-confirmation .pass-badge{padding:6px 10px;border:1px solid #d4def2;border-radius:999px;background:#eaf0ff;color:#344a76;font-size:.7rem;white-space:nowrap}
-@media(max-width:600px){.join-section .membership-pass-confirmation{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:13px}.join-section .membership-pass-confirmation .pass-badge{grid-column:2;justify-self:start}}
+/* Compact accessible feedback for join applications. */
+#student-join-form[hidden],#join-submit-result[hidden]{display:none!important}
+.join-section #join-form-status{min-height:0;margin:8px 0 0;color:#fecaca;font-size:.86rem;line-height:1.4}
+.join-section #join-form-status:empty{display:none}
+.join-section #join-form-status.is-pending{color:rgba(245,248,255,.85)}
+.join-section #join-form-status.is-error{padding:8px 10px;border:1px solid rgba(252,165,165,.34);border-radius:10px;background:rgba(127,29,29,.24);color:#fee2e2}
+.join-section #student-join-form button[type="submit"]:disabled{cursor:wait;opacity:.68}
+.join-section #join-submit-result{margin-top:12px}
+.join-section .join-submit-confirmation{display:grid;gap:4px;margin:0;color:rgba(245,248,255,.9);font-size:.9rem;line-height:1.45}
+.join-section .join-submit-confirmation strong{color:#fff;font-size:.98rem}
+.join-section .join-submit-confirmation .membership-email-status{color:#fed7aa;font-weight:700}
+.join-section .join-submit-confirmation .membership-email-status.is-error{color:#fecaca}

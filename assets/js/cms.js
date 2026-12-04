@@ -72,7 +72,15 @@
 
   async function submitJoinRequest(request) {
     if (!client) throw new Error("Applications require the shared EDC database. Please try again later.");
-    const { error } = await client.from("join_requests").insert(request);
+    const normalizedRequest = {
+      ...request,
+      email: String(request.email || "").trim().toLowerCase(),
+      phone: String(request.phone || "").replace(/\D/g, "")
+    };
+    const { error } = await client.from("join_requests").insert(normalizedRequest);
+    if (error?.code === "23505") {
+      throw new Error("An application with this email or mobile number already exists. Each student may apply once.");
+    }
     if (error) throw error;
   }
 

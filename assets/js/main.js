@@ -1507,15 +1507,18 @@ function renderAlumni() {
  */
 function initStudentJoinForm() {
   const form = document.getElementById('student-join-form');
-  const resultCard = document.getElementById('membership-pass-result');
+  const resultMessage = document.getElementById('join-submit-result');
+  const formStatus = document.getElementById('join-form-status');
+  const submitButton = form?.querySelector('button[type="submit"]');
 
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitButton?.disabled) return;
 
       const name = document.getElementById('student-name').value.trim();
-      const email = document.getElementById('student-email').value.trim();
-      const phone = document.getElementById('student-phone').value.trim();
+      const email = document.getElementById('student-email').value.trim().toLowerCase();
+      const phone = document.getElementById('student-phone').value.replace(/\D/g, '');
       const roll = document.getElementById('student-roll').value.trim();
       const dept = document.getElementById('student-dept').value;
       const year = document.getElementById('student-year').value;
@@ -1525,9 +1528,12 @@ function initStudentJoinForm() {
       const idea = document.getElementById('student-idea').value.trim();
 
       if (!name || !roll) {
-        showToast('Please enter your name and college roll number.', 'error');
+        setJoinFormStatus(formStatus, 'Please enter your name and college roll number.', true);
         return;
       }
+
+      setJoinFormStatus(formStatus, 'Submitting your application…');
+      if (submitButton) submitButton.disabled = true;
 
       const passId = 'EDC-PASS-' + Math.floor(100000 + Math.random() * 900000);
       const appData = {
@@ -1550,32 +1556,21 @@ function initStudentJoinForm() {
         await window.EDCBackend.submitJoinRequest(requestRecord);
       } catch (error) {
         console.error('Could not submit the student application:', error);
-        showToast(error.message || 'Could not submit your application. Please try again.', 'error');
+        setJoinFormStatus(formStatus, error.message || 'Could not submit your application. Please try again.', true);
+        if (submitButton) submitButton.disabled = false;
         return;
       }
       state.studentApplications = [...state.studentApplications, appData];
 
-      if (resultCard) {
-        resultCard.hidden = false;
-        resultCard.innerHTML = `
-          <section class="membership-pass-card membership-pass-confirmation" role="status" aria-labelledby="membership-pass-title">
-            <span class="membership-confirmation-icon" aria-hidden="true">✓</span>
-            <div class="membership-confirmation-copy">
-              <h3 id="membership-pass-title">Your application to join EDC BBIT was submitted successfully.</h3>
-              <p>Your membership request is pending review.</p>
-              <p class="membership-email-status" aria-live="polite">Sending your ID pass to your email…</p>
-            </div>
-            <span class="pass-badge">Pending review</span>
-            <div hidden aria-hidden="true"><span id="pass-id"></span><span id="pass-name"></span><span id="pass-roll"></span><span id="pass-dept"></span><span id="pass-interest"></span><span id="pass-date"></span></div>
-          </section>
+      if (resultMessage) {
+        resultMessage.hidden = false;
+        resultMessage.innerHTML = `
+          <p class="join-submit-confirmation" role="status">
+            <strong>Your application to join EDC BBIT was submitted successfully.</strong>
+            <span>Your membership request is pending review.</span>
+            <span class="membership-email-status" aria-live="polite">Sending your ID pass to your email...</span>
+          </p>
         `;
-
-        document.getElementById('pass-id').textContent = appData.pass_id;
-        document.getElementById('pass-name').textContent = appData.name;
-        document.getElementById('pass-roll').textContent = appData.roll;
-        document.getElementById('pass-dept').textContent = `${appData.dept} • ${appData.year}`;
-        document.getElementById('pass-interest').textContent = appData.interests.join(', ') || 'Not specified';
-        document.getElementById('pass-date').textContent = appData.date;
       }
 
       // Send the generated pass ID to the student's email via EmailJS
@@ -1583,7 +1578,7 @@ function initStudentJoinForm() {
 
       form.reset();
       form.hidden = true;
-      if (resultCard) resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (resultMessage) resultMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
 }
@@ -1626,10 +1621,17 @@ function sendPassEmail(appData) {
 }
 
 function setMembershipEmailStatus(text, isError = false) {
-  const status = document.querySelector('#membership-pass-result .membership-email-status');
+  const status = document.querySelector('#join-submit-result .membership-email-status');
   if (!status) return;
   status.textContent = text;
   status.classList.toggle('is-error', isError);
+}
+
+function setJoinFormStatus(node, text, isError = false) {
+  if (!node) return;
+  node.textContent = text;
+  node.classList.toggle('is-error', isError);
+  node.classList.toggle('is-pending', Boolean(text) && !isError);
 }
 
 /**
