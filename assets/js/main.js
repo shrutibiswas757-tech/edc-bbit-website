@@ -1195,10 +1195,45 @@ function initStudentJoinForm() {
         document.getElementById('pass-date').textContent = appData.date;
       }
 
+      // Send the generated pass ID to the student's email via EmailJS
+      sendPassEmail(appData);
+
       form.reset();
-      showToast('Your membership pass is ready. This browser saved the application.', 'success');
+      showToast('Your membership pass is ready. A copy has been sent to your email.', 'success');
     });
   }
+}
+
+/**
+ * Send the generated EDC pass ID to the student's email using EmailJS.
+ * Configure with your own service ID / template ID / public key.
+ */
+function sendPassEmail(appData) {
+  if (typeof emailjs === 'undefined') {
+    console.warn('EmailJS not loaded — pass ID email not sent.');
+    return;
+  }
+
+  const SERVICE_ID = 'service_edc_bbit';
+  const TEMPLATE_ID = 'template_edc_pass';
+  const PUBLIC_KEY = 'YOUR_EMAILJS_PUBLIC_KEY';
+
+  emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+    to_email: appData.email,
+    to_name: appData.name,
+    pass_id: appData.id,
+    pass_date: appData.date,
+    roll_number: appData.roll,
+    dept_year: `${appData.dept} • ${appData.year}`
+  }, PUBLIC_KEY)
+    .then(() => {
+      console.log('Pass ID email sent successfully to', appData.email);
+      showToast(`Membership Pass ${appData.id} sent to your email.`, 'success');
+    })
+    .catch((error) => {
+      console.error('Failed to send pass ID email:', error);
+      showToast('Pass generated, but the email could not be sent right now. Please contact the EDC team.', 'error');
+    });
 }
 
 /**
