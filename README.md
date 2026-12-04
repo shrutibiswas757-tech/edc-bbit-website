@@ -17,7 +17,10 @@ Welcome to the official repository for the **EDC BBIT** website. Designed and de
 - **Student Onboarding Portal**:
   - Educates students across all departments (CSE, CSE-AI, IT, EE, ME, CE, ECE, MBA) on what EDC does, its incubation initiatives, and hackathons.
   - Interactive "Join the Cell" registration form.
-  - Generates an instant **Digital EDC BBIT Membership Pass** with unique Member ID and QR code badge.
+  - Sends join applications to the shared Supabase database for administrator review. Requests have Pending / Approved / Rejected states; approved applicants appear in the member directory.
+- **Event Notice Board**: Upcoming, ongoing, and archived events, managed in the admin portal with publish controls.
+- **Speakers directory**: `/speakers/` derives speaker profiles from the existing event records.
+- **Contact inbox**: Website contact form submissions are saved in Supabase and can be reviewed from the admin portal.
 - **Flagship Events Showcase**:
   - Highlights milestones like **INNOV8 3.0** (32-hour hackathon), **Innovation Ignite 5.0**, and upcoming **E-Summit 2026**.
 - **Social Connectivity**:
@@ -50,7 +53,7 @@ python -m http.server 8000
 ### Configure the admin portal and shared content
 
 1. Create a Supabase project and open its SQL Editor.
-2. Run [`supabase/setup.sql`](./supabase/setup.sql) to create the content table and row-level security policies. Re-running it on an existing project also removes Past Volunteer records from the stored member roster.
+2. Run [`supabase/setup.sql`](./supabase/setup.sql) to create the content, calendar, membership-request, and contact tables with row-level security policies. Re-running it on an existing project also removes Past Volunteer records from the stored member roster.
 3. Keep the local placeholders in `supabase-config.js` for development. For deployment, add the Supabase project URL and publishable/anon key as GitHub repository **Actions secrets** named `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The deploy workflow injects them into the generated site without committing them. Never use a service-role key.
 4. In Supabase Authentication, disable public sign-ups and create or invite the administrator account. Use its email as the admin ID.
 5. In the Supabase SQL Editor, assign the admin role to that existing account (replace the email):
@@ -61,6 +64,7 @@ python -m http.server 8000
    ```
    This is server-managed app metadata; never set the role in user-editable metadata. Sign out and back in after changing it.
 6. In GitHub, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Push to `main` or run the “Deploy EDC BBIT website” workflow manually. The workflow fails clearly if either Supabase secret is missing. The admin portal is at `/admin.html`; website content is stored in Supabase and appears to all visitors.
+7. For Vercel, import this repository and configure `SUPABASE_URL` and `SUPABASE_ANON_KEY` as Project Environment Variables for the Production deployment. `vercel.json` runs the static preparation script and publishes `dist/`. The same build script is used for GitHub Pages and Vercel.
 
 For local development with Supabase, replace the placeholders in `supabase-config.js` with the project's URL and publishable/anon key; do not commit real credentials. Until a real project is configured, the public site uses its bundled content and the admin portal shows a setup notice. Add the deployed site URL to Supabase Auth's allowed redirect URLs.
 

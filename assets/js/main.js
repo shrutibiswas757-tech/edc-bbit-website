@@ -70,6 +70,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       ...state.teamMembers.filter(isFormerMember)
     ];
   }
+  async function refreshApprovedMembers() {
+    const approved = await window.EDCBackend.loadApprovedMembers();
+    const approvedCards = approved.map((member) => ({
+      id: member.id, name: member.name, role: "EDC Student Member", designation: "EDC Student Member",
+      department: member.dept, year: member.year, category: "approved member", skills: member.interests || [], bio: "Approved EDC BBIT student member."
+    }));
+    state.teamMembers = deduplicateMembers([...state.teamMembers.filter((member) => member.category !== "approved member"), ...approvedCards]);
+    renderTeam();
+  }
+  try { await refreshApprovedMembers(); } catch (error) { console.warn("Could not load approved student members:", error); }
   initNavigation();
   renderStats();
   renderInitiatives();
@@ -82,8 +92,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   initAlumniFilters();
   initEcosystemUniverse();
   initStudentJoinForm();
+  initContactForm();
+  initCursorSpotlight();
   initFaqAccordion();
   initScrollReveals();
+  window.setInterval(() => { if (!document.hidden) refreshApprovedMembers().catch((error) => console.warn("Could not refresh approved members:", error)); }, 60000);
 });
 
 function applyHomepageContent(content) {
@@ -110,6 +123,33 @@ function applyHomepageContent(content) {
       highlights.appendChild(item);
     });
   }
+}
+
+function initContactForm() {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = form.querySelector("button[type=submit]");
+    const message = document.getElementById("contact-form-message");
+    button.disabled = true;
+    try {
+      await window.EDCBackend.submitContactMessage({ id: crypto.randomUUID ? crypto.randomUUID() : `message-${Date.now()}`, name: form.querySelector('[name="name"]').value.trim(), email: form.querySelector('[name="email"]').value.trim(), subject: form.querySelector('[name="subject"]').value.trim(), message: form.querySelector('[name="message"]').value.trim() });
+      form.reset(); message.textContent = "Thanks — your message has been sent to the EDC team.";
+    } catch (error) { message.textContent = error.message || "Message could not be sent. Please email edc.bbit.official@gmail.com."; }
+    button.disabled = false;
+  });
+}
+
+function initCursorSpotlight() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const spotlight = document.createElement("div"); spotlight.className = "cursor-spotlight"; spotlight.setAttribute("aria-hidden", "true"); document.body.appendChild(spotlight);
+  let frame = 0;
+  window.addEventListener("pointermove", (event) => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { spotlight.style.setProperty("--cursor-x", `${event.clientX}px`); spotlight.style.setProperty("--cursor-y", `${event.clientY}px`); spotlight.classList.add("is-visible"); frame = 0; });
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => spotlight.classList.remove("is-visible"));
 }
 
 /**
@@ -1124,7 +1164,7 @@ function initStudentJoinForm() {
   const resultCard = document.getElementById('membership-pass-result');
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const name = document.getElementById('student-name').value.trim();
@@ -1143,8 +1183,10 @@ function initStudentJoinForm() {
         return;
       }
 
+      const passId = 'EDC-PASS-' + Math.floor(100000 + Math.random() * 900000);
       const appData = {
-        id: 'EDC-PASS-' + Math.floor(100000 + Math.random() * 900000),
+        id: crypto.randomUUID ? crypto.randomUUID() : `application-${Date.now()}`,
+        pass_id: passId,
         name,
         email,
         phone,
@@ -1154,26 +1196,26 @@ function initStudentJoinForm() {
         interests,
         reason,
         idea,
-        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+        status: 'Pending'
       };
-
-      const applications = [...state.studentApplications, appData];
       try {
-        localStorage.setItem(STORAGE_KEYS.APPLICATIONS, JSON.stringify(applications));
+        const { date: submittedDate, ...requestRecord } = appData;
+        await window.EDCBackend.submitJoinRequest(requestRecord);
       } catch (error) {
-        console.error('Could not save the student application:', error);
-        showToast('Could not save your application in this browser. Check storage settings and try again.', 'error');
+        console.error('Could not submit the student application:', error);
+        showToast(error.message || 'Could not submit your application. Please try again.', 'error');
         return;
       }
-      state.studentApplications = applications;
+      state.studentApplications = [...state.studentApplications, appData];
 
       if (resultCard) {
         resultCard.hidden = false;
         resultCard.innerHTML = `
           <section class="membership-pass-card" aria-labelledby="membership-pass-title">
             <div class="pass-header">
-              <h3 id="membership-pass-title">EDC BBIT Membership Pass</h3>
-              <span class="pass-badge">Pass generated</span>
+              <h3 id="membership-pass-title">EDC BBIT Membership Request</h3>
+              <span class="pass-badge">Pending review</span>
             </div>
             <div class="pass-body">
               <p><strong>Pass ID:</strong> <span id="pass-id"></span></p>
@@ -1187,7 +1229,7 @@ function initStudentJoinForm() {
         `;
         resultCard.scrollIntoView({ behavior: 'smooth' });
 
-        document.getElementById('pass-id').textContent = appData.id;
+        document.getElementById('pass-id').textContent = appData.pass_id;
         document.getElementById('pass-name').textContent = appData.name;
         document.getElementById('pass-roll').textContent = appData.roll;
         document.getElementById('pass-dept').textContent = `${appData.dept} • ${appData.year}`;
@@ -1199,7 +1241,7 @@ function initStudentJoinForm() {
       sendPassEmail(appData);
 
       form.reset();
-      showToast('Your membership pass is ready. A copy has been sent to your email.', 'success');
+      showToast('Application submitted. EDC administration will review it.', 'success');
     });
   }
 }
@@ -1225,14 +1267,14 @@ function sendPassEmail(appData) {
     from_email: OFFICIAL_EMAIL,
     from_name: 'EDC BBIT',
     reply_to: OFFICIAL_EMAIL,
-    pass_id: appData.id,
+    pass_id: appData.pass_id,
     pass_date: appData.date,
     roll_number: appData.roll,
     dept_year: `${appData.dept} • ${appData.year}`
   }, PUBLIC_KEY)
     .then(() => {
       console.log('Pass ID email sent successfully to', appData.email);
-      showToast(`Membership Pass ${appData.id} sent to your email.`, 'success');
+      showToast(`Membership Pass ${appData.pass_id} sent to your email.`, 'success');
     })
     .catch((error) => {
       console.error('Failed to send pass ID email:', error);

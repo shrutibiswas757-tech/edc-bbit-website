@@ -40,6 +40,9 @@
       <nav class="admin-tabs" role="tablist" aria-label="Content sections">
         <button class="admin-tab" type="button" role="tab" data-panel="members-panel" aria-selected="true">Core members</button>
         <button class="admin-tab" type="button" role="tab" data-panel="events-panel" aria-selected="false">Events</button>
+        <button class="admin-tab" type="button" role="tab" data-panel="calendar-panel" aria-selected="false">Event calendar</button>
+        <button class="admin-tab" type="button" role="tab" data-panel="applications-panel" aria-selected="false">Join requests</button>
+        <button class="admin-tab" type="button" role="tab" data-panel="messages-panel" aria-selected="false">Messages</button>
         <button class="admin-tab" type="button" role="tab" data-panel="stats-panel" aria-selected="false">Homepage stats</button>
         <button class="admin-tab" type="button" role="tab" data-panel="initiatives-panel" aria-selected="false">Initiatives</button>
         <button class="admin-tab" type="button" role="tab" data-panel="homepage-panel" aria-selected="false">Homepage text</button>
@@ -78,6 +81,25 @@
         <p id="members-message" class="admin-message" role="status"></p>
       </section>
 
+      <section id="calendar-panel" class="admin-panel admin-content-panel" role="tabpanel" hidden>
+        <h2>Event calendar</h2><p class="admin-help">Add, edit, publish, or remove notice board events. Past entries are archived automatically by date.</p>
+        <form id="calendar-form" class="admin-member-form"><input id="calendar-edit-id" type="hidden">
+          <label>Title <input id="calendar-title" required maxlength="160"></label><label>Start date <input id="calendar-start-date" type="date" required></label>
+          <label>Start time <input id="calendar-start-time" type="time" required></label><label>End date <input id="calendar-end-date" type="date"></label>
+          <label>End time <input id="calendar-end-time" type="time"></label><label>Venue <input id="calendar-venue" required maxlength="160"></label>
+          <label class="full-width">Short description <textarea id="calendar-description" required maxlength="500"></textarea></label>
+          <label><input id="calendar-published" type="checkbox" checked> Published</label>
+          <div class="full-width"><button class="btn btn-primary btn-sm" type="submit">Save event</button><button id="calendar-cancel" type="button" class="admin-secondary-button" hidden>Cancel edit</button></div>
+          <p id="calendar-message" class="admin-message full-width" role="status"></p></form>
+        <div id="calendar-admin-list" class="admin-member-list"></div>
+      </section>
+      <section id="applications-panel" class="admin-panel admin-content-panel" role="tabpanel" hidden>
+        <h2>Student join requests</h2><p class="admin-help">Review applications. Only approved students appear in the public member directory.</p>
+        <div id="join-request-list" class="admin-member-list" aria-live="polite"></div><p id="join-request-message" class="admin-message" role="status"></p>
+      </section>
+      <section id="messages-panel" class="admin-panel admin-content-panel" role="tabpanel" hidden>
+        <h2>Contact messages</h2><p class="admin-help">Messages submitted through the website contact form.</p><div id="contact-message-list" class="admin-member-list" aria-live="polite"></div><p id="contact-message-status" class="admin-message" role="status"></p>
+      </section>
       <section id="events-panel" class="admin-panel admin-content-panel" role="tabpanel" hidden>
         <h2>Events</h2>
         <p class="admin-help">Add or update event details using the form. Use one image URL per line for the gallery and one highlight per line. Save the event list to publish changes.</p>
@@ -158,8 +180,9 @@
 
   <script src="supabase-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/cms.js?v=20261202-4"></script>
+  <script src="assets/js/cms.js?v=20261204-1"></script>
   <script src="assets/js/data.js?v=20261202-5"></script>
-  <script src="assets/js/admin.js?v=20261202-6"></script>
+  <script src="assets/js/admin.js?v=20261204-1"></script>
+  <script src="assets/js/admin-workflows.js?v=20261204-1"></script>
 </body>
 </html>

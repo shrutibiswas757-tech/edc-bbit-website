@@ -31,6 +31,8 @@ for (const file of ["index.html", "admin.html", "alumni.html", ".nojekyll"]) {
   await cp(file, `${outputDirectory}/${file}`);
 }
 
+await cp("speakers", `${outputDirectory}/speakers`, { recursive: true });
+
 await cp("assets", `${outputDirectory}/assets`, { recursive: true });
 await writeFile(
   `${outputDirectory}/supabase-config.js`,

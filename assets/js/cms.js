@@ -70,11 +70,71 @@
     if (error) throw error;
   }
 
+  async function submitJoinRequest(request) {
+    if (!client) throw new Error("Applications require the shared EDC database. Please try again later.");
+    const { error } = await client.from("join_requests").insert(request);
+    if (error) throw error;
+  }
+
+  async function loadJoinRequests(admin = false) {
+    if (!client) return [];
+    let query = client.from("join_requests").select("*").order("created_at", { ascending: false });
+    if (!admin) query = query.eq("status", "Approved");
+    const { data, error } = await query;
+    if (error) throw error;
+    return data || [];
+  }
+
+  async function updateJoinRequestStatus(id, status) {
+    if (!client) throw new Error("Supabase is not configured.");
+    const { error } = await client.from("join_requests").update({ status, reviewed_at: new Date().toISOString() }).eq("id", id);
+    if (error) throw error;
+  }
+
+  async function loadApprovedMembers() {
+    if (!client) return [];
+    const { data, error } = await client.rpc("get_approved_members");
+    if (error) throw error;
+    return data || [];
+  }
+
+  async function submitContactMessage(message) {
+    if (!client) throw new Error("Contact messages require the shared EDC database. Please email the cell directly.");
+    const { error } = await client.from("contact_messages").insert(message);
+    if (error) throw error;
+  }
+
+  async function loadCalendarEvents(includeUnpublished = false) {
+    if (!client) return [];
+    let query = client.from("calendar_events").select("*").order("start_date", { ascending: true });
+    if (!includeUnpublished) query = query.eq("published", true);
+    const { data, error } = await query;
+    if (error) throw error;
+    return (data || []).map((event) => ({ id: event.id, title: event.title, startDate: event.start_date, startTime: event.start_time, endDate: event.end_date, endTime: event.end_time, venue: event.venue, description: event.description, published: event.published }));
+  }
+
+  async function saveCalendarEvents(events) {
+    if (!client) throw new Error("Supabase is not configured.");
+    const existing = await client.from("calendar_events").select("id");
+    if (existing.error) throw existing.error;
+    const rows = events.map((event) => ({ id: event.id, title: event.title, start_date: event.startDate, start_time: event.startTime, end_date: event.endDate, end_time: event.endTime, venue: event.venue, description: event.description, published: event.published !== false }));
+    if (rows.length) { const saved = await client.from("calendar_events").upsert(rows, { onConflict: "id" }); if (saved.error) throw saved.error; }
+    const keep = new Set(rows.map((row) => row.id));
+    for (const row of existing.data || []) if (!keep.has(row.id)) { const removed = await client.from("calendar_events").delete().eq("id", row.id); if (removed.error) throw removed.error; }
+  }
+
   window.EDCBackend = {
     client,
     configured,
     loadContent,
     saveContent,
+    submitJoinRequest,
+    loadJoinRequests,
+    updateJoinRequestStatus,
+    loadApprovedMembers,
+    submitContactMessage,
+    loadCalendarEvents,
+    saveCalendarEvents,
     isPastVolunteerMember
   };
 })();

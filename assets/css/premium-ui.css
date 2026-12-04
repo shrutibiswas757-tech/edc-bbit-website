@@ -35,6 +35,20 @@ body:not(.alumni-page) {
   -webkit-backdrop-filter: blur(24px) saturate(165%);
 }
 
+/* Compact, editorial calendar and lightweight pointer treatment */
+.strip-hero{background-image:linear-gradient(100deg,rgba(19,31,62,.76),rgba(27,48,99,.38)),url("../images/hero-community-bg.jpg");background-size:cover;background-position:center 43%;border-radius:28px;color:#fff;padding:clamp(42px,7vw,88px) clamp(22px,6vw,76px);box-shadow:0 24px 70px rgba(28,46,88,.16)}
+.strip-hero .strip-description,.strip-hero .strip-label{color:rgba(255,255,255,.88)}
+.universe-section{padding-block:clamp(34px,5vw,64px)}
+.universe-section .section-header{margin-bottom:22px}
+.universe-shell{padding:18px 22px;border-radius:24px}
+.universe-stage{max-width:780px;transform:scale(.84);transform-origin:top center;margin-bottom:-70px}
+.calendar-section{padding:clamp(54px,7vw,88px) 0;background:linear-gradient(180deg,rgba(236,241,252,.7),rgba(255,255,255,.92))}
+.calendar-now{margin:26px 0 22px}.calendar-feature{display:grid;grid-template-columns:145px 1fr;gap:24px;align-items:start;padding:26px 30px;border-radius:22px;background:linear-gradient(120deg,#223b87,#4164c7);color:#fff;box-shadow:0 22px 55px rgba(38,62,132,.18)}
+.calendar-feature>span{display:inline-flex;justify-content:center;padding:8px 12px;border-radius:999px;background:#ffffff25;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.calendar-feature h3{margin:0 0 8px;font-size:1.45rem}.calendar-feature p{margin:7px 0;color:#ffffffd9;line-height:1.6}.calendar-tabs{display:flex;gap:8px;margin:0 0 14px}.calendar-tabs button{border:1px solid #dce3f0;border-radius:999px;padding:10px 16px;background:white;color:#44526c;font:inherit;font-weight:700;cursor:pointer}.calendar-tabs button[aria-pressed="true"]{border-color:#2948a7;background:#2948a7;color:white}.calendar-list{display:grid;gap:12px}.calendar-card{display:grid;grid-template-columns:140px 1fr auto;gap:20px;align-items:center;padding:20px 22px;border:1px solid #e4e9f2;border-radius:18px;background:rgba(255,255,255,.85);box-shadow:0 10px 28px rgba(32,51,90,.045)}.calendar-card time{font-weight:800;color:#2c4aab}.calendar-card time span{display:block;margin-top:5px;font-size:.85rem;color:#718098}.calendar-card h3{margin:0 0 5px;color:#1f2d46}.calendar-card p{margin:5px 0;color:#65728b;line-height:1.5}.calendar-card .calendar-venue{font-size:.88rem;font-weight:700;color:#44536e}.calendar-state{padding:7px 10px;border-radius:999px;background:#edf1fb;color:#3854ae;font-size:.77rem;font-weight:800}.calendar-empty{padding:20px;color:#6b7890}.cursor-spotlight{position:fixed;z-index:15;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--cursor-x,50vw) var(--cursor-y,40vh),rgba(98,139,255,.075),transparent 72%);opacity:0;transition:opacity .25s ease}.cursor-spotlight.is-visible{opacity:1}.admin-request-card{display:grid;gap:10px;padding:18px;margin:12px 0;border:1px solid #e1e7f1;border-radius:16px;background:#fff}.admin-request-card>div:first-child{display:grid;gap:5px}.admin-request-card>div:first-child span,.admin-request-card p{margin:0;color:#68758a;font-size:.9rem}.admin-status-badge{justify-self:start;padding:6px 10px;border-radius:999px;background:#fff3db;color:#805c12;font-weight:800;font-size:.78rem}.admin-status-badge.status-approved{background:#e2f6ec;color:#207145}.admin-status-badge.status-rejected{background:#ffebeb;color:#a83c3c}.admin-row-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-row-actions button{border:1px solid #dce3ee;border-radius:9px;padding:8px 12px;background:#f8faff;color:#344666;font:inherit;cursor:pointer}.admin-row-actions button:disabled{opacity:.55;cursor:default}.admin-row-actions button.danger{color:#a23d3d}
+@media(max-width:700px){.cursor-spotlight{display:none}.strip-hero{border-radius:18px}.universe-stage{transform:scale(.66);margin-bottom:-105px}.calendar-feature{grid-template-columns:1fr;gap:12px;padding:20px}.calendar-feature>span{justify-self:start}.calendar-card{grid-template-columns:1fr;gap:8px}.calendar-state{justify-self:start}.admin-request-card{padding:14px}}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-spotlight{display:none}}
+.contact-form{display:grid;gap:12px;margin:22px 0}.contact-form label{display:grid;gap:6px;color:#3c4c68;font-size:.9rem;font-weight:700}.contact-form input,.contact-form textarea{width:100%;padding:12px 13px;border:1px solid #dce3ee;border-radius:11px;background:#fff;color:#24324b;font:inherit;resize:vertical}.contact-form p{min-height:1.4em;margin:0;color:#4962b7;font-size:.9rem}
+
 .site-header .nav-container {
   min-height: 74px;
 }
@@ -1936,3 +1950,13 @@ html[data-scroll-reveals="enabled"] [data-scroll-reveal][data-scroll-visible="tr
     animation: none;
   }
 }
+
+/* Final overrides for the compact notice board refresh. */
+.strip-hero{background-image:linear-gradient(100deg,rgba(19,31,62,.76),rgba(27,48,99,.38)),url("../images/hero-community-bg.jpg");background-size:cover;background-position:center 43%;border-radius:28px;color:#fff}
+.strip-hero .strip-description,.strip-hero .strip-label{color:rgba(255,255,255,.9)}
+.universe-section{padding-block:clamp(34px,5vw,64px)}
+.universe-section .section-header{margin-bottom:22px}
+.universe-shell{padding:18px 22px;border-radius:24px}
+.universe-stage{max-width:780px;transform:scale(.84);transform-origin:top center;margin-bottom:-70px}
+@media(max-width:700px){.cursor-spotlight{display:none}.strip-hero{border-radius:18px}.universe-stage{transform:scale(.66);margin-bottom:-105px}.calendar-feature{grid-template-columns:1fr;gap:12px;padding:20px}.calendar-feature>span{justify-self:start}.calendar-card{grid-template-columns:1fr;gap:8px}.calendar-state{justify-self:start}.admin-request-card{padding:14px}}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-spotlight{display:none}}
