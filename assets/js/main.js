@@ -84,6 +84,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderStats();
   renderInitiatives();
   renderEvents('all');
+  renderEventPhotoStrip();
   initEventFilters();
   initEventModal();
   renderTeam();
@@ -94,10 +95,42 @@ document.addEventListener('DOMContentLoaded', async () => {
   initStudentJoinForm();
   initContactForm();
   initCursorSpotlight();
+  initHeroScrollCue();
   initFaqAccordion();
   initScrollReveals();
   window.setInterval(() => { if (!document.hidden) refreshApprovedMembers().catch((error) => console.warn("Could not refresh approved members:", error)); }, 60000);
 });
+
+function initHeroScrollCue() {
+  const cue = document.querySelector(".hero-scroll-cue");
+  if (!cue) return;
+  cue.addEventListener("click", (event) => {
+    const target = document.querySelector(cue.getAttribute("href"));
+    if (!target) return;
+    event.preventDefault();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  });
+  let frame = 0;
+  const updateVisibility = () => {
+    frame = 0;
+    const hidden = window.scrollY > 80;
+    document.documentElement.classList.toggle("hero-cue-hidden", hidden);
+    if (hidden) {
+      cue.setAttribute("aria-hidden", "true");
+      cue.setAttribute("tabindex", "-1");
+    } else {
+      cue.removeAttribute("aria-hidden");
+      cue.removeAttribute("tabindex");
+    }
+  };
+  updateVisibility();
+  window.addEventListener("scroll", () => {
+    if (!frame) frame = window.requestAnimationFrame(updateVisibility);
+  }, { passive: true });
+}
 
 function applyHomepageContent(content) {
   const textTargets = {
@@ -287,6 +320,7 @@ function initScrollReveals() {
   const revealSelector = [
     ".strip-hero-copy > *",
     ".strip-hero-mark",
+    "main > section > .container > *",
     ".universe-shell",
     ".universe-detail",
     ".section-header",
@@ -298,7 +332,8 @@ function initScrollReveals() {
     "#alumni-grid > *",
     ".join-grid > *",
     ".faq-item",
-    ".contact-card-box"
+    ".contact-card-box",
+    ".site-footer > *"
   ].join(", ");
   const revealItems = document.querySelectorAll(revealSelector);
 
@@ -506,6 +541,84 @@ function renderEvents(category = 'all') {
   });
 }
 
+function renderEventPhotoStrip() {
+  const strip = document.getElementById('event-photo-strip');
+  const track = document.getElementById('event-photo-strip-track');
+  if (!strip || !track) return;
+
+  const photoUrl = (value) => {
+    const safeUrl = getSafeMemberUrl(value, true);
+    if (!safeUrl) return '';
+    const pathname = safeUrl.split(/[?#]/, 1)[0];
+    const filename = pathname.slice(pathname.lastIndexOf('/') + 1);
+    if (/(?:poster|flyer|logo|bbit-campus|sales_marketing_img2|school_outreach_img2)/i.test(filename)) return '';
+    return safeUrl;
+  };
+
+  const photos = [];
+  const seen = new Set();
+  for (const event of INITIAL_EDC_DATA.events || []) {
+    const candidates = [event.coverImage, ...(Array.isArray(event.gallery) ? event.gallery : [])];
+    const src = candidates.map(photoUrl).find((url) => url && !seen.has(url));
+    if (!src) continue;
+    seen.add(src);
+    photos.push({ src, title: event.title || 'EDC BBIT event' });
+    if (photos.length >= 12) break;
+  }
+
+  track.replaceChildren();
+  strip.hidden = photos.length === 0;
+  if (!photos.length) return;
+
+  const filledPhotos = Array.from({ length: Math.max(5, photos.length) }, (_, index) => photos[index % photos.length]);
+  const group = document.createElement('div');
+  group.className = 'event-photo-strip-group';
+  group.setAttribute('role', 'list');
+  filledPhotos.forEach(({ src, title }) => {
+    const card = document.createElement('div');
+    card.className = 'event-photo-strip-card';
+    card.setAttribute('role', 'listitem');
+    const image = document.createElement('img');
+    image.src = src;
+    image.alt = title;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.draggable = false;
+    card.append(image);
+    group.append(card);
+  });
+
+  const setSpeed = () => {
+    const firstGroup = track.querySelector('.event-photo-strip-group');
+    const width = firstGroup?.scrollWidth || 0;
+    if (width) track.style.setProperty('--event-photo-strip-duration', `${width / 45}s`);
+  };
+
+  if (!track.dataset.imageErrorsBound) {
+    track.addEventListener('pointerdown', () => track.classList.add('is-held'), { passive: true });
+    window.addEventListener('pointerup', () => track.classList.remove('is-held'), { passive: true });
+    window.addEventListener('pointercancel', () => track.classList.remove('is-held'), { passive: true });
+    track.addEventListener('error', (event) => {
+      if (!(event.target instanceof HTMLImageElement)) return;
+      const failedSrc = event.target.src;
+      track.querySelectorAll('.event-photo-strip-card img').forEach((image) => {
+        if (image.src === failedSrc) image.closest('.event-photo-strip-card')?.remove();
+      });
+      const firstGroup = track.querySelector('.event-photo-strip-group');
+      strip.hidden = !firstGroup?.querySelector('.event-photo-strip-card');
+      if (firstGroup?.scrollWidth) track.style.setProperty('--event-photo-strip-duration', `${firstGroup.scrollWidth / 45}s`);
+    }, true);
+    track.dataset.imageErrorsBound = 'true';
+  }
+
+  const duplicateGroup = group.cloneNode(true);
+  duplicateGroup.setAttribute('aria-hidden', 'true');
+  duplicateGroup.setAttribute('role', 'presentation');
+  track.append(group, duplicateGroup);
+  setSpeed();
+  window.addEventListener('resize', setSpeed, { passive: true });
+}
+
 /**
  * Event Filter Pills Initialization
  */
@@ -702,32 +815,255 @@ function initEcosystemUniverse() {
   const planetModal = document.getElementById('planet-detail-modal');
   const closePlanetModalBtn = document.getElementById('close-planet-modal-btn');
   const openDossierBtn = document.getElementById('open-planet-modal-btn');
-  const externalPortalLink = document.getElementById('universe-detail-url');
+  const canvas = stage?.querySelector('.universe-starfield');
+  const context = canvas?.getContext('2d');
+  const planets = stage ? [...stage.querySelectorAll('.universe-node')] : [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frameId = 0;
+  let visible = true;
+  let rotation = 0;
+  let dragPointer = null;
+  let dragged = false;
+  let suppressClick = false;
+  let lastTouchNode = '';
+  let lastTouchAt = 0;
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+
+  const random = (min, max) => min + Math.random() * (max - min);
+  const particles = Array.from({ length: 255 }, () => ({
+    arm: Math.floor(Math.random() * 3),
+    progress: Math.random(),
+    scatter: random(-0.07, 0.07),
+    size: random(0.45, 1.45),
+    phase: random(0, Math.PI * 2),
+    speed: random(0.55, 1.5),
+    tint: Math.random()
+  }));
+
+  function placePlanets() {
+    if (!stage) return;
+    const small = stage.clientWidth <= 520;
+    const desktopPositions = [
+      [18, 31], [34, 16], [66, 16], [84, 35], [79, 70], [50, 84], [18, 68]
+    ];
+    const mobilePositions = [
+      [30, 5], [70, 17], [30, 29], [70, 36], [30, 64], [70, 76], [30, 88]
+    ];
+    planets.forEach((planet, index) => {
+      const [x, y] = (small ? mobilePositions : desktopPositions)[index] || [50, 50];
+      planet.style.setProperty('--planet-x', `${x}%`);
+      planet.style.setProperty('--planet-y', `${y}%`);
+    });
+  }
+
+  function orbitPlanets(now) {
+    if (!stage) return;
+    const small = stage.clientWidth <= 520;
+    const phases = planets.map((_, index) => -Math.PI / 2 + index * (Math.PI * 2 / planets.length));
+    const period = 72000;
+    const rx = stage.clientWidth * (small ? .34 : .39);
+    const ry = stage.clientHeight * (small ? .35 : .39);
+    planets.forEach((planet, index) => {
+      const angle = phases[index] + now * Math.PI * 2 / period + rotation;
+      const x = stage.clientWidth / 2 + Math.cos(angle) * rx;
+      const y = stage.clientHeight / 2 + Math.sin(angle) * ry;
+      planet.style.setProperty('--planet-x', `${x / stage.clientWidth * 100}%`);
+      planet.style.setProperty('--planet-y', `${y / stage.clientHeight * 100}%`);
+    });
+  }
+
+  function resizeCanvas() {
+    if (!canvas || !context || !stage) return;
+    const rect = stage.getBoundingClientRect();
+    width = rect.width;
+    height = rect.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    placePlanets();
+    drawGalaxy(performance.now());
+  }
+
+  function drawGalaxy(now) {
+    if (!context || !width || !height) return;
+    context.clearRect(0, 0, width, height);
+    const cx = width / 2;
+    const cy = height / 2;
+    const radiusX = width * 0.48;
+    const radiusY = height * 0.46;
+    const spin = rotation + (reducedMotion.matches ? 0 : now * 0.000025);
+
+    // Subtle elliptical tracks line up with the planets' three orbital bands.
+    const small = width <= 520;
+    const orbitBands = small
+      ? [[.34,.35],[.42,.43],[.48,.49]]
+      : [[.30,.29],[.39,.39],[.48,.48]];
+    orbitBands.forEach(([orbitX, orbitY], index) => {
+      context.beginPath();
+      context.ellipse(cx, cy, width * orbitX, height * orbitY, 0, 0, Math.PI * 2);
+      context.strokeStyle = 'rgba(4, 18, 45, .88)';
+      context.lineWidth = 2.15;
+      context.shadowColor = 'rgba(2, 10, 28, .4)';
+      context.shadowBlur = 3;
+      context.stroke();
+      context.beginPath();
+      context.ellipse(cx, cy, width * orbitX, height * orbitY, 0, 0, Math.PI * 2);
+      context.strokeStyle = ['rgba(73, 157, 225, .9)', 'rgba(162, 111, 226, .86)', 'rgba(246, 189, 88, .94)'][index];
+      context.lineWidth = .75;
+      context.shadowBlur = 0;
+      context.stroke();
+    });
+    context.shadowBlur = 0;
+
+    // Faint spiral curves form the arms behind the interactive HTML planets.
+    for (let arm = 0; arm < 3; arm += 1) {
+      context.beginPath();
+      for (let step = 0; step <= 120; step += 1) {
+        const progress = step / 120;
+        const theta = progress * Math.PI * 2.35 + arm * (Math.PI * 2 / 3) + spin;
+        const r = 0.08 + progress * 0.88;
+        const x = cx + Math.cos(theta) * radiusX * r;
+        const y = cy + Math.sin(theta) * radiusY * r;
+        if (step === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      }
+      context.strokeStyle = 'rgba(72, 119, 193, 0.36)';
+      context.lineWidth = 1.35;
+      context.stroke();
+    }
+
+    particles.forEach((particle) => {
+      const progress = particle.progress;
+      const theta = progress * Math.PI * 2.35 + particle.arm * (Math.PI * 2 / 3) + spin;
+      const r = (0.08 + progress * 0.88) * (1 + particle.scatter);
+      const x = cx + Math.cos(theta) * radiusX * r;
+      const y = cy + Math.sin(theta) * radiusY * r;
+      const shimmer = reducedMotion.matches ? 0.72 : 0.48 + (Math.sin(now * 0.001 * particle.speed + particle.phase) + 1) * 0.26;
+      const color = particle.tint > 0.82 ? `rgba(255, 215, 133, ${shimmer})` : `rgba(177, 204, 255, ${shimmer})`;
+      context.beginPath();
+      context.arc(x, y, particle.size, 0, Math.PI * 2);
+      context.fillStyle = color;
+      context.fill();
+    });
+    orbitPlanets(reducedMotion.matches ? 0 : now);
+  }
+
+  function shouldAnimate() {
+    return Boolean(context) && visible && !planetModal?.open && !reducedMotion.matches;
+  }
+
+  function animate(now) {
+    frameId = 0;
+    if (!shouldAnimate()) return;
+    drawGalaxy(now);
+    frameId = window.requestAnimationFrame(animate);
+  }
+
+  function syncAnimation() {
+    const paused = !shouldAnimate();
+    stage?.classList.toggle('universe-galaxy-paused', paused);
+    if (!paused && !frameId) frameId = window.requestAnimationFrame(animate);
+    if (paused && frameId) {
+      window.cancelAnimationFrame(frameId);
+      frameId = 0;
+      drawGalaxy(performance.now());
+    }
+  }
+
+  function handleMotionPreference() {
+    syncAnimation();
+  }
+
+  if (context && stage) {
+    if ('ResizeObserver' in window) new ResizeObserver(resizeCanvas).observe(stage);
+    else window.addEventListener('resize', resizeCanvas, { passive: true });
+    resizeCanvas();
+    reducedMotion.addEventListener?.('change', handleMotionPreference);
+    stage.addEventListener('pointerdown', (event) => {
+      if (event.button !== undefined && event.button !== 0) return;
+      dragPointer = { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX };
+      dragged = false;
+    });
+    document.addEventListener('pointermove', (event) => {
+      if (!dragPointer || dragPointer.id !== event.pointerId) return;
+      const dx = event.clientX - dragPointer.lastX;
+      const total = Math.hypot(event.clientX - dragPointer.x, event.clientY - dragPointer.y);
+      if (total > 7) {
+        dragged = true;
+        stage.classList.add('is-dragging');
+      }
+      if (dragged) {
+        rotation += dx * 0.006;
+        drawGalaxy(performance.now());
+      }
+      dragPointer.lastX = event.clientX;
+    });
+    const finishDrag = (event) => {
+      if (!dragPointer || dragPointer.id !== event.pointerId) return;
+      if (dragged) {
+        suppressClick = true;
+        window.setTimeout(() => { suppressClick = false; }, 450);
+      }
+      dragPointer = null;
+      stage.classList.remove('is-dragging');
+      syncAnimation();
+    };
+    document.addEventListener('pointerup', finishDrag);
+    document.addEventListener('pointercancel', finishDrag);
+  }
 
   if (closePlanetModalBtn && planetModal) {
     closePlanetModalBtn.addEventListener('click', () => planetModal.close());
     planetModal.addEventListener('click', (e) => {
       if (e.target === planetModal) planetModal.close();
     });
+    planetModal.addEventListener('close', syncAnimation);
+    planetModal.addEventListener('cancel', syncAnimation);
+    planetModal.addEventListener('close', () => stage?.classList.remove('is-dossier-open'));
   }
 
   if (openDossierBtn) {
     openDossierBtn.addEventListener('click', () => {
       openPlanetModal(state.selectedPlanetId);
+      stage?.classList.add('is-dossier-open');
+      syncAnimation();
     });
   }
 
   if (!stage) return;
 
-  // Single Click: updates the overview card below
+  // A click selects a planet; a second tap on mobile opens its dossier.
   stage.addEventListener('click', (event) => {
+    if (suppressClick) {
+      suppressClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
     const planet = event.target.closest('.universe-node');
     if (!planet) return;
 
-    selectPlanet(planet.dataset.nodeId || 'bbit-campus');
+    const nodeId = planet.dataset.nodeId || 'bbit-campus';
+    selectPlanet(nodeId);
+    const now = performance.now();
+    if (event.detail > 0 && nodeId === lastTouchNode && now - lastTouchAt < 420) {
+      openPlanetModal(nodeId);
+      stage.classList.add('is-dossier-open');
+      syncAnimation();
+      lastTouchNode = '';
+      lastTouchAt = 0;
+      return;
+    }
+    lastTouchNode = event.detail > 0 ? nodeId : '';
+    lastTouchAt = event.detail > 0 ? now : 0;
   });
 
-  // Double Click: opens full modal dossier!
+  // Desktop double-click keeps the existing direct-to-dossier interaction.
   stage.addEventListener('dblclick', (event) => {
     const planet = event.target.closest('.universe-node');
     if (!planet) return;
@@ -735,10 +1071,20 @@ function initEcosystemUniverse() {
     const nodeId = planet.dataset.nodeId || 'bbit-campus';
     selectPlanet(nodeId);
     openPlanetModal(nodeId);
+    stage.classList.add('is-dossier-open');
+    syncAnimation();
   });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncAnimation();
+    }, { threshold: 0.08 }).observe(stage);
+  }
 
   // Select initial planet
   selectPlanet('bbit-campus');
+  syncAnimation();
 }
 
 function selectPlanet(nodeId) {
@@ -809,7 +1155,7 @@ function openPlanetModal(nodeId) {
     actionBtn.querySelector('span').textContent = node.urlLabel || 'Visit Resource Portal';
   }
 
-  modal.showModal();
+  if (!modal.open) modal.showModal();
 }
 
 /**

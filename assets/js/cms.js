@@ -110,14 +110,14 @@
     if (!includeUnpublished) query = query.eq("published", true);
     const { data, error } = await query;
     if (error) throw error;
-    return (data || []).map((event) => ({ id: event.id, title: event.title, startDate: event.start_date, startTime: event.start_time, endDate: event.end_date, endTime: event.end_time, venue: event.venue, description: event.description, published: event.published }));
+    return (data || []).map((event) => ({ id: event.id, title: event.title, startDate: event.start_date, startTime: event.start_time, endDate: event.end_date, endTime: event.end_time, venue: event.venue, description: event.description, category: event.category || "general", published: event.published }));
   }
 
   async function saveCalendarEvents(events) {
     if (!client) throw new Error("Supabase is not configured.");
     const existing = await client.from("calendar_events").select("id");
     if (existing.error) throw existing.error;
-    const rows = events.map((event) => ({ id: event.id, title: event.title, start_date: event.startDate, start_time: event.startTime, end_date: event.endDate, end_time: event.endTime, venue: event.venue, description: event.description, published: event.published !== false }));
+    const rows = events.map((event) => ({ id: event.id, title: event.title, start_date: event.startDate, start_time: event.startTime, end_date: event.endDate, end_time: event.endTime, venue: event.venue, description: event.description, category: event.category || "general", published: event.published !== false }));
     if (rows.length) { const saved = await client.from("calendar_events").upsert(rows, { onConflict: "id" }); if (saved.error) throw saved.error; }
     const keep = new Set(rows.map((row) => row.id));
     for (const row of existing.data || []) if (!keep.has(row.id)) { const removed = await client.from("calendar_events").delete().eq("id", row.id); if (removed.error) throw removed.error; }

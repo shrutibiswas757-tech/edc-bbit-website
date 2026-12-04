@@ -87,6 +87,7 @@
           <label>Title <input id="calendar-title" required maxlength="160"></label><label>Start date <input id="calendar-start-date" type="date" required></label>
           <label>Start time <input id="calendar-start-time" type="time" required></label><label>End date <input id="calendar-end-date" type="date"></label>
           <label>End time <input id="calendar-end-time" type="time"></label><label>Venue <input id="calendar-venue" required maxlength="160"></label>
+          <label>Category<select id="calendar-category"><option value="competitions">Competitions &amp; Hackathons</option><option value="workshops">Workshops &amp; Masterclasses</option><option value="outreach">Outreach &amp; STEM</option><option value="general">General</option></select></label>
           <label class="full-width">Short description <textarea id="calendar-description" required maxlength="500"></textarea></label>
           <label><input id="calendar-published" type="checkbox" checked> Published</label>
           <div class="full-width"><button class="btn btn-primary btn-sm" type="submit">Save event</button><button id="calendar-cancel" type="button" class="admin-secondary-button" hidden>Cancel edit</button></div>
@@ -180,9 +181,9 @@
 
   <script src="supabase-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/cms.js?v=20261204-1"></script>
+  <script src="assets/js/cms.js?v=20261205-2"></script>
   <script src="assets/js/data.js?v=20261202-5"></script>
   <script src="assets/js/admin.js?v=20261204-1"></script>
-  <script src="assets/js/admin-workflows.js?v=20261204-1"></script>
+  <script src="assets/js/admin-workflows.js?v=20261205-2"></script>
 </body>
 </html>

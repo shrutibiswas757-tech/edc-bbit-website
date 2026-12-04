@@ -88,8 +88,10 @@ grant execute on function public.get_approved_members() to anon, authenticated;
 create table if not exists public.calendar_events (
   id text primary key, title text not null, start_date date not null, start_time time not null,
   end_date date not null, end_time time not null, venue text not null, description text not null,
+  category text not null default 'general',
   published boolean not null default true, updated_at timestamptz not null default now()
 );
+alter table public.calendar_events add column if not exists category text not null default 'general';
 alter table public.calendar_events enable row level security;
 grant select on public.calendar_events to anon, authenticated;
 grant insert, update, delete on public.calendar_events to authenticated;

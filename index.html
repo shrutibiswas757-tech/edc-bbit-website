@@ -41,11 +41,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="assets/images/edc-logo-hero.jpg" fetchpriority="high">
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet">
   </noscript>
 
@@ -54,7 +54,7 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/premium-ui.css?v=20261204-8">
+  <link rel="stylesheet" href="assets/css/premium-ui.css?v=20261205-34">
 </head>
 
 <body>
@@ -95,9 +95,18 @@
             </ul>
           </li>
           <li><a href="#faculty" class="nav-link">Faculty</a></li>
-          <li><a href="#event-calendar" class="nav-link">Calendar</a></li>
-          <li><a href="#events" class="nav-link">Events</a></li>
-          <li><a href="speakers/" class="nav-link">Speakers</a></li>
+          <li class="nav-event-menu">
+            <a href="#events" class="nav-link nav-event-trigger" aria-haspopup="true" aria-controls="events-submenu">
+              Events
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+            <ul class="nav-submenu" id="events-submenu">
+              <li><a href="#event-calendar">Event Calendar</a></li>
+              <li><a href="#events">Events &amp; Reports</a></li>
+            </ul>
+          </li>
           <li><a href="#team" class="nav-link">Team</a></li>
           <li><a href="admin.html" class="nav-link">Admin</a></li>
         </ul>
@@ -130,9 +139,13 @@
           </ul>
         </li>
         <li><a href="#faculty" class="mobile-nav-link">Faculty Leadership</a></li>
-        <li><a href="#event-calendar" class="mobile-nav-link">Event Calendar</a></li>
-        <li><a href="#events" class="mobile-nav-link">Events &amp; Reports Gallery</a></li>
-        <li><a href="speakers/" class="mobile-nav-link">Speakers</a></li>
+        <li class="mobile-nav-group">
+          <a href="#events" class="mobile-nav-link">Events</a>
+          <ul class="mobile-nav-sub-links">
+            <li><a href="#event-calendar" class="mobile-nav-link">Event Calendar</a></li>
+            <li><a href="#events" class="mobile-nav-link">Events &amp; Reports Gallery</a></li>
+          </ul>
+        </li>
         <li><a href="#team" class="mobile-nav-link">Core Team &amp; Organizers</a></li>
         <li><a href="admin.html" class="mobile-nav-link">Admin Portal</a></li>
         <li><a href="#join" class="mobile-nav-link">Join EDC BBIT</a></li>
@@ -152,6 +165,9 @@
     </div>
   </header>
   <main>
+    <div id="event-photo-strip" class="event-photo-strip" role="region" aria-label="EDC BBIT event photographs" tabindex="0" hidden>
+      <div id="event-photo-strip-track" class="event-photo-strip-track"></div>
+    </div>
     <!-- ==========================================================================
          Hero Section
          ========================================================================== -->
@@ -175,10 +191,10 @@
   </div>
   <div class="strip-hero-mark" aria-label="EDC BBIT identity">
     <div class="edc-mark-copy">
-      <img class="edc-mark-logo" src="assets/images/edc-logo-hero.jpg" alt="Official Entrepreneurship Development Cell logo, BBIT" width="400" height="400" decoding="async" fetchpriority="high">
+      <img class="edc-mark-logo" src="assets/images/edc-logo-bold.png" alt="Official Entrepreneurship Development Cell logo, BBIT" width="400" height="400" decoding="async" fetchpriority="high">
     </div>
   </div>
-  <a class="hero-scroll-cue" href="#about" aria-label="Scroll down to discover EDC BBIT"><span>SCROLL DOWN</span><i aria-hidden="true">↓</i></a>
+  <a class="hero-scroll-cue" href="#edc-universe" aria-label="Scroll down to explore the EDC BBIT ecosystem"><span class="scroll-cue-label">SCROLL DOWN</span><span class="scroll-cue-track" aria-hidden="true"></span></a>
 </section>
 <!-- ==========================================================================
          Ecosystem / Universe Section
@@ -202,6 +218,7 @@
         <span class="universe-hint">💡 Click circle for overview • <strong>Double-click for full dossier</strong></span>
       </div>
       <div class="universe-stage">
+        <canvas class="universe-starfield" aria-hidden="true"></canvas>
         <div class="universe-core" aria-label="EDC BBIT Core">
           <strong>EDC</strong>
           <span>BBIT</span>
@@ -439,6 +456,24 @@
                 forces to build high-impact products.</p>
             </div>
           </div>
+          <div class="about-campus-gallery" aria-label="BBIT student activities">
+            <figure class="about-campus-photo about-campus-photo-gate">
+              <img src="assets/images/about-campus-gate.jpg.jpeg" alt="Main entrance gate of Budge Budge Institute of Technology" loading="lazy" decoding="async">
+              <figcaption>BBIT Main Entrance</figcaption>
+            </figure>
+            <figure class="about-campus-photo about-campus-photo-event">
+              <img src="assets/images/about-event-lab.jpg.jpg" alt="Students working in the BBIT computer laboratory" loading="lazy" decoding="async">
+              <figcaption>Computer Laboratory</figcaption>
+            </figure>
+            <figure class="about-campus-photo about-campus-photo-community">
+              <img src="assets/images/about-event-audience.jpg.jpg" alt="Students attending a campus event at BBIT" loading="lazy" decoding="async">
+              <figcaption>Campus Event</figcaption>
+            </figure>
+            <figure class="about-campus-photo about-campus-photo-aerial">
+              <img src="assets/images/about-campus-aerial.jpg.jpeg" alt="Aerial view of the BBIT campus grounds and academic buildings" loading="lazy" decoding="async">
+              <figcaption>Campus Grounds</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -569,11 +604,21 @@
     <section id="event-calendar" class="calendar-section">
       <div class="container">
         <div class="section-header announcement-heading"><span class="section-tag">EDC BBIT · CAMPUS</span><h2 class="section-title">Latest <span class="text-gradient">Announcements</span></h2><p class="section-desc">What's happening across our campus innovation community.</p></div>
-        <div id="calendar-now" class="calendar-now" aria-live="polite"></div>
-        <div class="calendar-tabs"><button type="button" data-calendar-view="upcoming" aria-pressed="true">Upcoming</button><button type="button" data-calendar-view="past" aria-pressed="false">Past events</button></div>
-        <div id="calendar-list" class="calendar-list" aria-live="polite"></div>
+        <div class="calendar-tabs"><button type="button" data-calendar-view="upcoming" aria-pressed="false">Upcoming</button><button type="button" data-calendar-view="past" aria-pressed="true">Past events</button></div>
+        <div id="calendar-categories" class="calendar-categories" aria-label="Event Categories"></div>
+        <div class="calendar-carousel" aria-label="Event announcements">
+          <button id="calendar-prev" class="calendar-arrow calendar-arrow-prev" type="button" aria-label="Previous event">&lt;</button>
+          <div id="calendar-stack" class="calendar-stack" role="region" aria-label="Event carousel" tabindex="0" aria-live="polite"></div>
+          <button id="calendar-next" class="calendar-arrow calendar-arrow-next" type="button" aria-label="Next event">&gt;</button>
+        </div>
+        <div id="calendar-dots" class="calendar-dots" aria-label="Choose event"></div>
       </div>
     </section>
+    <dialog id="calendar-detail-dialog" class="calendar-detail-dialog" aria-labelledby="calendar-detail-title">
+      <button class="calendar-dialog-close" type="button" aria-label="Close event details">×</button>
+      <p id="calendar-detail-date" class="calendar-dialog-date"></p><h2 id="calendar-detail-title"></h2>
+      <p id="calendar-detail-venue" class="calendar-dialog-venue"></p><div id="calendar-detail-description"></div>
+    </dialog>
     <section id="events" class="events-section">
       <div class="container">
         <div class="section-header">
@@ -1794,11 +1839,11 @@
   <!-- Application Scripts (Zero external build dependencies, runs seamlessly offline & online) -->
   <script src="supabase-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/cms.js?v=20261204-1"></script>
+  <script src="assets/js/cms.js?v=20261205-2"></script>
   <script src="assets/js/data.js?v=20261202-6"></script>
   <!-- EmailJS for sending generated membership pass IDs to student emails -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="assets/js/main.js?v=20261204-5"></script>
-  <script src="assets/js/calendar.js?v=20261205-1"></script>
+  <script src="assets/js/main.js?v=20261205-9"></script>
+  <script src="assets/js/calendar.js?v=20261205-3"></script>
 </body>
 </html>

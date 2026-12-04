@@ -38,7 +38,7 @@
   calendarForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const editId = $("calendar-edit-id").value;
-    const record = { id: editId || `cal-${crypto.randomUUID ? crypto.randomUUID() : Date.now()}`, title: $("calendar-title").value.trim(), startDate: $("calendar-start-date").value, startTime: $("calendar-start-time").value, endDate: $("calendar-end-date").value || $("calendar-start-date").value, endTime: $("calendar-end-time").value || "23:59", venue: $("calendar-venue").value.trim(), description: $("calendar-description").value.trim(), published: $("calendar-published").checked };
+    const record = { id: editId || `cal-${crypto.randomUUID ? crypto.randomUUID() : Date.now()}`, title: $("calendar-title").value.trim(), startDate: $("calendar-start-date").value, startTime: $("calendar-start-time").value, endDate: $("calendar-end-date").value || $("calendar-start-date").value, endTime: $("calendar-end-time").value || "23:59", venue: $("calendar-venue").value.trim(), description: $("calendar-description").value.trim(), category: $("calendar-category").value, published: $("calendar-published").checked };
     calendarEvents = editId ? calendarEvents.map((item) => item.id === editId ? record : item) : [...calendarEvents, record];
     try { await backend.saveCalendarEvents(calendarEvents); drawCalendar(); clearCalendar(); message($("calendar-message"), "Calendar saved and published.", "success"); }
     catch (error) { message($("calendar-message"), error.message, "error"); }
@@ -46,7 +46,7 @@
   $("calendar-cancel").addEventListener("click", clearCalendar);
   $("calendar-admin-list").addEventListener("click", async (event) => {
     const edit = event.target.closest("[data-edit-cal]"), pub = event.target.closest("[data-publish-cal]"), del = event.target.closest("[data-delete-cal]");
-    if (edit) { const record = calendarEvents.find((item) => item.id === edit.dataset.editCal); if (!record) return; $("calendar-edit-id").value = record.id; $("calendar-title").value = record.title; $("calendar-start-date").value = record.startDate; $("calendar-start-time").value = record.startTime; $("calendar-end-date").value = record.endDate; $("calendar-end-time").value = record.endTime; $("calendar-venue").value = record.venue; $("calendar-description").value = record.description; $("calendar-published").checked = record.published !== false; $("calendar-cancel").hidden = false; calendarForm.scrollIntoView({ behavior: "smooth" }); return; }
+    if (edit) { const record = calendarEvents.find((item) => item.id === edit.dataset.editCal); if (!record) return; $("calendar-edit-id").value = record.id; $("calendar-title").value = record.title; $("calendar-start-date").value = record.startDate; $("calendar-start-time").value = record.startTime; $("calendar-end-date").value = record.endDate; $("calendar-end-time").value = record.endTime; $("calendar-venue").value = record.venue; $("calendar-category").value = record.category || "general"; $("calendar-description").value = record.description; $("calendar-published").checked = record.published !== false; $("calendar-cancel").hidden = false; calendarForm.scrollIntoView({ behavior: "smooth" }); return; }
     if (!pub && !del) return;
     const id = (pub || del).dataset[pub ? "publishCal" : "deleteCal"];
     calendarEvents = del ? calendarEvents.filter((item) => item.id !== id) : calendarEvents.map((item) => item.id === id ? { ...item, published: item.published === false } : item);
