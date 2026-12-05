@@ -77,7 +77,19 @@
       email: String(request.email || "").trim().toLowerCase(),
       phone: String(request.phone || "").replace(/\D/g, "")
     };
-    const { error } = await client.from("join_requests").insert(normalizedRequest);
+    const { error } = await client.rpc("submit_join_request", {
+      p_id: normalizedRequest.id,
+      p_pass_id: normalizedRequest.pass_id,
+      p_name: normalizedRequest.name,
+      p_email: normalizedRequest.email,
+      p_phone: normalizedRequest.phone,
+      p_roll: normalizedRequest.roll,
+      p_dept: normalizedRequest.dept,
+      p_year: normalizedRequest.year,
+      p_interests: normalizedRequest.interests || [],
+      p_reason: normalizedRequest.reason || "",
+      p_idea: normalizedRequest.idea || ""
+    });
     if (error?.code === "23505") {
       throw new Error("An application with this email or mobile number already exists. Each student may apply once.");
     }

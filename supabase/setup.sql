@@ -69,35 +69,85 @@ create table if not exists public.join_requests (
   created_at timestamptz not null default now(),
   reviewed_at timestamptz
 );
--- Enforce one application per normalized email and mobile number when existing rows permit it.
--- If older duplicate submissions exist, preserve them and report a warning instead of deleting data.
-do $$
-begin
-  if exists (
-    select 1 from public.join_requests
-    group by lower(btrim(email))
-    having count(*) > 1
-  ) or exists (
-    select 1 from public.join_requests
-    group by regexp_replace(phone, '[^0-9]', '', 'g')
-    having count(*) > 1
-  ) then
-    raise warning 'Join request uniqueness indexes were not installed because existing duplicate emails or mobile numbers were found. Review and resolve duplicates, then run supabase/migrations/20261205_join_request_unique_identity.sql.';
-  else
-    execute 'create unique index if not exists join_requests_email_normalized_uidx on public.join_requests ((lower(btrim(email))))';
-    execute $index$create unique index if not exists join_requests_phone_normalized_uidx on public.join_requests ((regexp_replace(phone, '[^0-9]', '', 'g')))$index$;
-  end if;
-end
-$$;
-alter table public.join_requests enable row level security;
-grant insert on public.join_requests to anon, authenticated;
-grant select, update on public.join_requests to authenticated;
+-- Identity claims reserve all historical emails and mobile numbers, including repeated legacy records.
+-- Duplicate requests are preserved; one claim per normalized identifier blocks future reuse.
+create table if not exists public.join_request_identity_claims (
+  identity_kind text not null check (identity_kind in ('email', 'phone')),
+  identity_value text not null,
+  request_id text not null,
+  claimed_at timestamptz not null default now(),
+  primary key (identity_kind, identity_value)
+);
+alter table public.join_request_identity_claims enable row level security;
+revoke all on public.join_request_identity_claims from public, anon, authenticated;
+revoke insert on public.join_requests from anon, authenticated;
 drop policy if exists "Anyone can submit pending applications" on public.join_requests;
-create policy "Anyone can submit pending applications" on public.join_requests for insert to anon, authenticated with check (status = 'Pending');
+insert into public.join_request_identity_claims (identity_kind, identity_value, request_id)
+select 'email', normalized_email, request_id
+from (
+  select distinct on (lower(btrim(email)))
+    lower(btrim(email)) as normalized_email, id as request_id
+  from public.join_requests
+  where btrim(email) <> ''
+  order by lower(btrim(email)), created_at, id
+) as legacy_emails
+on conflict (identity_kind, identity_value) do nothing;
+insert into public.join_request_identity_claims (identity_kind, identity_value, request_id)
+select 'phone', normalized_phone, request_id
+from (
+  select distinct on (regexp_replace(phone, '[^0-9]', '', 'g'))
+    regexp_replace(phone, '[^0-9]', '', 'g') as normalized_phone, id as request_id
+  from public.join_requests
+  where regexp_replace(phone, '[^0-9]', '', 'g') <> ''
+  order by regexp_replace(phone, '[^0-9]', '', 'g'), created_at, id
+) as legacy_phones
+on conflict (identity_kind, identity_value) do nothing;
+alter table public.join_requests enable row level security;
+grant select, update on public.join_requests to authenticated;
 drop policy if exists "Admins can manage applications" on public.join_requests;
 create policy "Admins can manage applications" on public.join_requests for all to authenticated
   using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
   with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+create or replace function public.submit_join_request(
+  p_id text,
+  p_pass_id text,
+  p_name text,
+  p_email text,
+  p_phone text,
+  p_roll text,
+  p_dept text,
+  p_year text,
+  p_interests jsonb,
+  p_reason text,
+  p_idea text
+)
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_email text := lower(btrim(coalesce(p_email, '')));
+  v_phone text := regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g');
+begin
+  if v_email = '' or v_phone = '' then
+    raise exception using errcode = '22023', message = 'A valid email and mobile number are required.';
+  end if;
+
+  insert into public.join_request_identity_claims (identity_kind, identity_value, request_id)
+  values ('email', v_email, p_id), ('phone', v_phone, p_id);
+
+  insert into public.join_requests (
+    id, pass_id, name, email, phone, roll, dept, year, interests, reason, idea, status
+  ) values (
+    p_id, p_pass_id, p_name, v_email, v_phone, p_roll, p_dept, p_year,
+    coalesce(p_interests, '[]'::jsonb), coalesce(p_reason, ''), coalesce(p_idea, ''), 'Pending'
+  );
+end
+$$;
+revoke all on function public.submit_join_request(text, text, text, text, text, text, text, text, jsonb, text, text) from public;
+grant execute on function public.submit_join_request(text, text, text, text, text, text, text, text, jsonb, text, text) to anon, authenticated;
+notify pgrst, 'reload schema';
 create or replace function public.get_approved_members()
 returns table (id text, name text, dept text, year text, interests jsonb, approved_at timestamptz)
 language sql stable security definer set search_path = public as $$
