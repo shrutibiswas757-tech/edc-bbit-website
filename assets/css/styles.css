@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    EDC BBIT - Official Website Stylesheet
    Theme: Clean High-Contrast Light Monochrome (White Background & Black Text)
    College: Budge Budge Institute of Technology (BBIT), Kolkata
@@ -4940,4 +4940,459 @@ summary:focus-visible {
     0 24px 55px rgba(31, 56, 78, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 1),
     inset 0 -1px 0 rgba(120, 150, 175, 0.16);
+}
+
+
+
+/* ==========================================================================
+   Vibrance boost — richer color drift, glows and hover effects site-wide
+   ========================================================================== */
+:root {
+  --vibrant-orange: #ea580c;
+  --vibrant-amber: #f59e0b;
+  --vibrant-pink: #ec4899;
+  --vibrant-violet: #8b5cf6;
+  --vibrant-blue: #3b82f6;
+  --vibrant-teal: #14b8a6;
+}
+
+/* Colorful animated conic border sheen on section headers */
+.section-tag {
+  background: linear-gradient(115deg, #f97316, #ec4899 45%, #8b5cf6 78%, #3b82f6);
+  box-shadow: 0 6px 18px rgba(236, 72, 153, 0.28);
+  transition: filter 0.24s ease;
+}
+.section-header:hover .section-tag {
+  filter: brightness(1.12) saturate(1.25);
+}
+
+/* Rainbow gradient text accent */
+.text-gradient {
+  background: linear-gradient(92deg, #f97316, #ec4899 38%, #8b5cf6 68%, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-gradient-shift 8s ease-in-out infinite alternate;
+  background-size: 200% 100%;
+}
+@keyframes text-gradient-shift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* Gentle color wash behind sections */
+main > section:not(.strip-hero) {
+  position: relative;
+}
+main > section:not(.strip-hero)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.35), rgba(236, 72, 153, 0.35), rgba(139, 92, 246, 0.35), rgba(59, 130, 246, 0.35), transparent);
+  pointer-events: none;
+}
+
+/* Buttons get a vivid gradient + glow on hover */
+.btn-primary {
+  background: linear-gradient(120deg, #f97316, #ec4899 60%, #8b5cf6);
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(236, 72, 153, 0.3);
+}
+.btn-primary:hover {
+  background: linear-gradient(120deg, #ea580c, #db2777 60%, #7c3aed);
+  box-shadow: 0 12px 28px rgba(236, 72, 153, 0.42);
+  transform: translateY(-2px) scale(1.02);
+}
+.btn-outline:hover {
+  background: linear-gradient(120deg, #f97316, #8b5cf6);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Cards lift with a colorful glow */
+.team-card:hover,
+.event-card:hover,
+.initiative-card:hover,
+.feature-box:hover,
+.faculty-card:hover {
+  box-shadow:
+    0 20px 44px rgba(139, 92, 246, 0.16),
+    0 0 26px rgba(249, 115, 22, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Skill and tag chips glow subtly on hover */
+.skill-tag:hover,
+.spec-tag:hover,
+.init-tag:hover {
+  border-color: #ec4899;
+  color: #ec4899;
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.18);
+}
+
+/* Avatar ring glow */
+.member-avatar,
+.faculty-avatar {
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.team-card:hover .member-avatar,
+.faculty-card:hover .faculty-avatar {
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.35), 0 0 18px rgba(139, 92, 246, 0.25);
+  transform: scale(1.05);
+}
+
+/* Footer link hover color sweep */
+.site-footer a:hover {
+  color: #ec4899;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Event calendar — moving & coming-in effect
+   Cards continuously float, and incoming cards slide up with a spring ease
+   ========================================================================== */
+.calendar-section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft animated color blobs behind the calendar */
+.calendar-section::before,
+.calendar-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: calendar-blob-drift 16s ease-in-out infinite alternate;
+}
+.calendar-section::before {
+  width: 420px;
+  height: 420px;
+  top: -140px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.35), rgba(236, 72, 153, 0.22) 55%, transparent 75%);
+}
+.calendar-section::after {
+  width: 380px;
+  height: 380px;
+  bottom: -120px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.32), rgba(139, 92, 246, 0.22) 55%, transparent 75%);
+  animation-delay: -8s;
+}
+@keyframes calendar-blob-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(60px, 40px, 0) scale(1.15); }
+}
+.calendar-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Continuous idle float of the top card */
+.calendar-stack-card {
+  animation: calendar-card-float 6s ease-in-out infinite;
+}
+@keyframes calendar-card-float {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -6px; }
+}
+
+/* Incoming card rises up from below with a spring pop */
+.calendar-stack.is-next .stack-layer-1 {
+  transform: translate(0, 26px) scale(1.01);
+}
+.calendar-stack.is-prev .stack-layer-1 {
+  transform: translate(0, 26px) scale(1.01);
+}
+
+/* Card entrance when freshly rendered (view switch / advance) */
+.calendar-stack-card.stack-layer-0 {
+  animation:
+    calendar-card-float 6s ease-in-out infinite,
+    calendar-card-enter 0.55s cubic-bezier(0.22, 1.35, 0.4, 1) both;
+}
+@keyframes calendar-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(38px) scale(0.94) rotate(-1.2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Category cards pulse gently when hovered */
+.calendar-category-card:hover .calendar-category-icon {
+  animation: category-icon-pop 0.5s ease;
+}
+@keyframes category-icon-pop {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.25) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Read-more button color shimmer */
+.calendar-read-more {
+  background: linear-gradient(120deg, #ea580c, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Arrows pick up the vibrant palette */
+.calendar-arrow-next {
+  background: linear-gradient(120deg, #f97316, #ec4899) !important;
+  border-color: transparent !important;
+  box-shadow: 0 10px 24px rgba(236, 72, 153, 0.32) !important;
+}
+.calendar-arrow-next:hover {
+  box-shadow: 0 14px 30px rgba(236, 72, 153, 0.45) !important;
+}
+.calendar-arrow-prev:hover {
+  border-color: #ec4899;
+  color: #ec4899;
+}
+
+/* Active dot becomes a gradient pill */
+.calendar-dot.is-active {
+  background: linear-gradient(90deg, #f97316, #ec4899) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-section::before,
+  .calendar-section::after,
+  .calendar-stack-card,
+  .calendar-stack-card.stack-layer-0 {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================================
+   Full-website vibrance — aurora background, rainbow links, glowing surfaces
+   ========================================================================== */
+
+/* Animated aurora wash over the whole page background */
+body:not(.alumni-page) {
+  position: relative;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 12% -5%, rgba(249, 115, 22, 0.13), transparent 60%),
+    radial-gradient(ellipse 800px 600px at 88% 8%, rgba(236, 72, 153, 0.11), transparent 60%),
+    radial-gradient(ellipse 900px 550px at 5% 45%, rgba(139, 92, 246, 0.11), transparent 62%),
+    radial-gradient(ellipse 850px 550px at 95% 60%, rgba(59, 130, 246, 0.12), transparent 60%),
+    radial-gradient(ellipse 900px 600px at 50% 100%, rgba(20, 184, 166, 0.12), transparent 62%),
+    radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  background-attachment: fixed;
+}
+
+/* Floating colorful blobs that drift slowly behind all content */
+.aurora-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora-blobs i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.28;
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+.aurora-blobs i:nth-child(1) {
+  width: 420px;
+  height: 420px;
+  top: 6%;
+  left: -100px;
+  background: radial-gradient(circle, #f97316, transparent 70%);
+  animation-duration: 26s;
+}
+.aurora-blobs i:nth-child(2) {
+  width: 360px;
+  height: 360px;
+  top: 38%;
+  right: -120px;
+  background: radial-gradient(circle, #ec4899, transparent 70%);
+  animation-duration: 21s;
+  animation-delay: -7s;
+}
+.aurora-blobs i:nth-child(3) {
+  width: 460px;
+  height: 460px;
+  bottom: 4%;
+  left: 16%;
+  background: radial-gradient(circle, #8b5cf6, transparent 70%);
+  animation-duration: 24s;
+  animation-delay: -13s;
+}
+.aurora-blobs i:nth-child(4) {
+  width: 320px;
+  height: 320px;
+  top: 12%;
+  left: 42%;
+  background: radial-gradient(circle, #3b82f6, transparent 70%);
+  animation-duration: 19s;
+  animation-delay: -4s;
+}
+.aurora-blobs i:nth-child(5) {
+  width: 300px;
+  height: 300px;
+  bottom: 26%;
+  right: 22%;
+  background: radial-gradient(circle, #14b8a6, transparent 70%);
+  animation-duration: 27s;
+  animation-delay: -17s;
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(70px, -50px, 0) scale(1.22); }
+}
+
+/* Nav bar picks up a subtle rainbow edge */
+.site-header {
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, #f97316, #ec4899 30%, #8b5cf6 55%, #3b82f6 78%, #14b8a6) 1;
+  border-image-slice: 1;
+  border-bottom-width: 2px;
+}
+
+/* Nav links color-shuffle on hover */
+.desktop-nav .nav-link:hover,
+.mobile-nav-link:hover {
+  color: #ec4899;
+}
+
+/* Every interactive card gets a moving rainbow border sheen on hover */
+.team-card,
+.event-card,
+.initiative-card,
+.feature-box,
+.faculty-card,
+.join-benefits-card,
+.join-form-wrapper,
+.contact-card-box,
+.faq-item,
+.calendar-category-card {
+  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+}
+.team-card:hover,
+.event-card:hover,
+.initiative-card:hover,
+.feature-box:hover,
+.faculty-card:hover,
+.join-benefits-card:hover,
+.join-form-wrapper:hover,
+.contact-card-box:hover,
+.faq-item:hover,
+.calendar-category-card:hover {
+  border-image: linear-gradient(120deg, #f97316, #ec4899 35%, #8b5cf6 65%, #3b82f6) 1;
+  border-image-slice: 1;
+  box-shadow:
+    0 20px 46px rgba(139, 92, 246, 0.18),
+    0 0 30px rgba(249, 115, 22, 0.12);
+}
+
+/* Stats cards get a per-card accent hue */
+.stat-card:nth-child(4n + 1) { border-top: 3px solid #f97316; }
+.stat-card:nth-child(4n + 2) { border-top: 3px solid #ec4899; }
+.stat-card:nth-child(4n + 3) { border-top: 3px solid #8b5cf6; }
+.stat-card:nth-child(4n) { border-top: 3px solid #14b8a6; }
+.stat-card:hover .stat-number {
+  background: linear-gradient(90deg, #f97316, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Motto banner and feature boxes get colored accents */
+.motto-banner {
+  border-left: 4px solid #ec4899;
+  box-shadow: -4px 0 18px rgba(236, 72, 153, 0.08);
+}
+.feature-box:nth-child(1)::before { background: linear-gradient(180deg, #f97316, #ec4899); }
+.feature-box:nth-child(2)::before { background: linear-gradient(180deg, #8b5cf6, #3b82f6); }
+.feature-box:nth-child(3)::before { background: linear-gradient(180deg, #14b8a6, #3b82f6); }
+
+/* Faculty cards: gradient borders */
+.faculty-card.president-card { border: 2px solid transparent; border-image: linear-gradient(135deg, #f97316, #ec4899) 1; }
+.faculty-card.convener-card { border: 2px solid transparent; border-image: linear-gradient(135deg, #8b5cf6, #3b82f6) 1; }
+
+/* Join section and benefits: warm glow */
+.check-circle {
+  background: linear-gradient(135deg, #f97316, #ec4899) !important;
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
+}
+
+/* FAQ open state accent */
+.faq-item[open] {
+  border-color: rgba(236, 72, 153, 0.4);
+  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.1);
+}
+.faq-item summary:hover {
+  color: #ec4899;
+}
+
+/* Social icon buttons hover rainbow */
+.social-icon-btn:hover {
+  background: linear-gradient(135deg, #f97316, #ec4899, #8b5cf6);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Search input focus glow */
+.search-input-wrapper input:focus {
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+}
+
+/* Footer top gradient strip */
+.site-footer {
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, #f97316, #ec4899 25%, #8b5cf6 50%, #3b82f6 75%, #14b8a6) 1;
+  border-image-slice: 1;
+  border-top-width: 3px;
+}
+
+/* Scrollbar: colorful */
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f97316, #ec4899 40%, #8b5cf6 75%, #3b82f6);
+  border-radius: 8px;
+  border: 2px solid #f1f5f9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ea580c, #db2777 40%, #7c3aed 75%, #2563eb);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(236, 72, 153, 0.25);
+  color: #111827;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blobs i {
+    animation: none;
+  }
 }
