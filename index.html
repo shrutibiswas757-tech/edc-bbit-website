@@ -54,7 +54,7 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/styles.css?v=20261205-3">
-  <link rel="stylesheet" href="assets/css/premium-ui.css?v=20261205-37">
+  <link rel="stylesheet" href="assets/css/premium-ui.css?v=20261205-41">
 </head>
 
 <body>
@@ -66,15 +66,33 @@
        Header & Navigation
        ========================================================================== -->
   <header class="site-header">
+    <div class="institution-masthead">
+      <div class="institution-identity">
+        <a class="institution-logo-link" href="https://www.bbit.edu.in/" aria-label="Budge Budge Institute of Technology official website">
+          <img class="institution-logo" src="assets/images/bbit-logo.png" alt="Budge Budge Institute of Technology emblem" width="76" height="76">
+        </a>
+        <div class="institution-copy">
+          <strong class="institution-name">Budge Budge Institute of Technology</strong>
+          <span class="institution-affiliation">Approved by AICTE, Govt. of India and affiliated to MAKAUT &amp; WBSCVTESD</span>
+          <span class="institution-location">Nishchintapur, Budge Budge, Kolkata, West Bengal - 700138</span>
+          <span class="institution-contact">Contact: 033-24820676 / 8420123333 / 9007118943 / 9836888444 / 9230977199</span>
+        </div>
+      </div>
+      <div class="institution-marks" aria-label="Institutional university, council and accreditation marks">
+        <div class="institution-mark"><img src="assets/images/MAKAUAT_LOGO-vykHIc64.webp" alt="Maulana Abul Kalam Azad University of Technology" width="72" height="64"></div>
+        <div class="institution-mark"><img src="assets/images/goverment.webp" alt="West Bengal State Council of Technical and Vocational Education and Skill Development" width="72" height="64"></div>
+        <div class="institution-mark"><img src="assets/images/NBA_LOGO-BY-rDZVZ.png" alt="National Board of Accreditation" width="72" height="64"></div>
+        <div class="institution-mark"><img src="assets/images/NAAC_LOGO-BslajgpV.png" alt="National Assessment and Accreditation Council" width="72" height="64"></div>
+      </div>
+    </div>
     <div class="container nav-container">
       <a href="#home" class="brand-wrapper" aria-label="EDC BBIT Homepage">
-        <div class="brand-logos-group">
-          <img src="assets/images/bbit-logo.png" alt="BBIT College Logo" class="brand-logo college-logo"
-            title="Budge Budge Institute of Technology">
-        </div>
+        <span class="brand-logos-group">
+          <img src="assets/images/edc-cell-logo.jpg" alt="EDC logo" class="brand-logo cell-logo" width="68" height="42">
+        </span>
         <div class="brand-title-wrap">
           <span class="brand-name">EDC <span>BBIT</span></span>
-          <span class="brand-sub">Budge Budge Institute of Technology</span>
+          <span class="brand-sub">Entrepreneurship Development Cell</span>
         </div>
       </a>
 
@@ -1822,6 +1840,12 @@
 
   <!-- Toast Notification Container -->
   <div id="toast-container" aria-live="polite"></div>
+
+  <a class="scroll-top-indicator" href="#home" aria-label="Back to the top of the homepage" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </a>
 
   <!-- Application Scripts (Zero external build dependencies, runs seamlessly offline & online) -->
   <script src="supabase-config.js"></script>

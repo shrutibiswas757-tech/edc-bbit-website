@@ -2405,3 +2405,31 @@ main>section .section-header::after{margin-top:10px;margin-bottom:8px}
 .join-section .join-submit-confirmation strong{color:#fff;font-size:.98rem}
 .join-section .join-submit-confirmation .membership-email-status{color:#fed7aa;font-weight:700}
 .join-section .join-submit-confirmation .membership-email-status.is-error{color:#fecaca}
+
+/* BBIT institutional masthead above the EDC navigation. */
+.site-header{top:0;width:100%;margin:0;border:0;border-bottom:1px solid #d9e2e8;border-radius:0;background:rgba(247,252,253,.97);box-shadow:0 5px 18px rgba(20,42,70,.08);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.institution-masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1500px,calc(100% - 40px));min-height:78px;margin:0 auto;padding:4px 0;border-bottom:1px solid #dce5ea}
+.institution-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.institution-logo-link{display:grid;width:60px;height:60px;flex:0 0 60px;place-items:center;overflow:hidden;border-radius:4px;background:#fff}
+.institution-logo{display:block;width:100%;height:100%;object-fit:contain}
+.institution-copy{display:grid;gap:1px;min-width:0;color:#101820;line-height:1.18}
+.institution-name{color:#174c9d;font-size:clamp(16px,1.6vw,22px);font-weight:900;line-height:1.05;letter-spacing:.015em;text-transform:uppercase}
+.institution-affiliation,.institution-location,.institution-contact{font-size:clamp(10px,.88vw,12px);font-weight:550}
+.institution-marks{display:grid;grid-template-columns:repeat(4,minmax(68px,82px));gap:8px;flex:0 0 auto}
+.institution-mark{display:grid;min-height:58px;place-items:center;overflow:hidden;padding:4px;border:1px solid #dce4eb;border-radius:12px;background:rgba(255,255,255,.9);box-shadow:0 5px 14px rgba(26,50,78,.05)}
+.institution-mark img{display:block;width:100%;height:48px;object-fit:contain}
+.site-header .nav-container{display:flex;width:min(1500px,calc(100% - 40px));max-width:none;height:52px;min-height:52px;margin:0 auto;padding-inline:0;}
+html{scroll-padding-top:132px}
+@media(max-width:1200px){.institution-masthead{gap:12px}.institution-marks{grid-template-columns:repeat(4,minmax(56px,68px));gap:6px}.institution-mark{min-height:54px}.institution-mark img{height:44px}.institution-name{font-size:clamp(15px,1.7vw,20px)}}
+@media(max-width:960px){.institution-marks{display:none}.institution-masthead{justify-content:flex-start}.institution-copy{flex:1}}
+@media(max-width:1080px){html{scroll-padding-top:132px}.mobile-nav-drawer{top:132px;height:calc(100vh - 132px);height:calc(100dvh - 132px)}}
+@media(max-width:760px){.site-header{top:0;width:100%;margin:0}.institution-masthead{width:calc(100% - 24px);min-height:60px;padding:4px 0;gap:10px}.institution-logo-link{width:52px;height:52px;flex-basis:52px}.institution-copy{gap:1px}.institution-name{font-size:clamp(14px,3.3vw,18px)}.institution-affiliation,.institution-location{font-size:10px}.institution-contact{display:none}.site-header .nav-container{width:calc(100% - 24px);height:50px;min-height:50px;padding-inline:.45rem}html{scroll-padding-top:112px}.mobile-nav-drawer{top:112px;height:calc(100vh - 112px);height:calc(100dvh - 112px)}}
+@media(max-width:480px){.institution-masthead{width:calc(100% - 18px);min-height:54px;padding:3px 0;gap:8px}.institution-logo-link{width:44px;height:44px;flex-basis:44px}.institution-name{font-size:12px;letter-spacing:0}.institution-affiliation{font-size:9px;line-height:1.15}.institution-location{display:none}.site-header .nav-container{width:calc(100% - 18px);height:50px;min-height:50px;padding-inline:.3rem}html{scroll-padding-top:106px}.mobile-nav-drawer{top:106px;height:calc(100vh - 106px);height:calc(100dvh - 106px)}}
+.scroll-top-indicator{position:fixed;right:clamp(14px,2vw,26px);bottom:calc(16px + env(safe-area-inset-bottom));z-index:19;display:grid;width:48px;height:48px;place-items:center;border:1px solid rgba(255,255,255,.88);border-radius:50%;background:linear-gradient(140deg,#3159d8,#8746be);color:#fff;box-shadow:0 10px 28px rgba(31,56,133,.28),0 0 22px rgba(95,87,217,.22);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.scroll-top-indicator svg{width:21px;height:21px}
+.scroll-top-indicator:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(31,56,133,.34),0 0 26px rgba(95,87,217,.28)}
+.scroll-top-indicator:focus-visible{outline:3px solid #f59e0b;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.scroll-top-indicator{transition:none}}
+.site-header .brand-logos-group{width:68px;height:42px;flex:0 0 68px;overflow:hidden;border-radius:7px;background:transparent}
+.site-header .brand-logo.cell-logo{display:block;width:68px;height:42px;object-fit:cover;object-position:center;mix-blend-mode:multiply}
+@media(max-width:480px){.site-header .brand-logos-group{width:54px;height:36px;flex-basis:54px}.site-header .brand-logo.cell-logo{width:54px;height:36px}}
