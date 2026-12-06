@@ -1,4 +1,4 @@
-* Pushes the photo and name slightly down so they sit cleanly below the badge */
+/* Pushes the photo and name slightly down so they sit cleanly below the badge */
 .team-card {
   position: relative;
 }
@@ -13,40 +13,48 @@
 .member-header {
   margin-top: 18px;
 }
-/* 3D Alternating Entrance & Hover — Events Section Only */
+
+/* Keep EDC Footer Logo Still */
+.footer-edc-logo {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* 3D Alternating Left-Right Entrance & Hover — Events Section Only */
 .events-grid {
   perspective: 1200px;
 }
 
 .event-card.event-3d-left {
-  opacity: 0;
-  transform: translate3d(-60px, 25px, -40px) rotateY(10deg) scale(0.96);
+  opacity: 0 !important;
+  transform: translate3d(-90px, 35px, -60px) rotateY(16deg) scale(0.92) !important;
   transform-style: preserve-3d;
   transition:
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
-    opacity 0.7s ease var(--delay, 0ms),
-    box-shadow 0.35s ease;
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+    opacity 0.8s ease var(--delay, 0ms),
+    box-shadow 0.35s ease !important;
   will-change: transform, opacity;
 }
 
 .event-card.event-3d-right {
-  opacity: 0;
-  transform: translate3d(60px, 25px, -40px) rotateY(-10deg) scale(0.96);
+  opacity: 0 !important;
+  transform: translate3d(90px, 35px, -60px) rotateY(-16deg) scale(0.92) !important;
   transform-style: preserve-3d;
   transition:
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
-    opacity 0.7s ease var(--delay, 0ms),
-    box-shadow 0.35s ease;
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+    opacity 0.8s ease var(--delay, 0ms),
+    box-shadow 0.35s ease !important;
   will-change: transform, opacity;
 }
 
 .event-card.event-3d-left.animate-in,
 .event-card.event-3d-right.animate-in {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) rotateY(0deg) scale(1) !important;
 }
 
 .event-card.animate-in:hover {
-  transform: translate3d(0, -8px, 20px) rotateX(2deg);
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
+  transform: translate3d(0, -10px, 25px) rotateX(3deg) !important;
+  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.16) !important;
 }

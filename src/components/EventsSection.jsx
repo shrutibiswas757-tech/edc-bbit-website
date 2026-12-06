@@ -28,8 +28,10 @@ const counts = useMemo(() => {
     return events.filter((e) => e.category === activeCategory);
   }, [events, activeCategory]);
 
-  // IntersectionObserver for scroll-triggered animations
+  // IntersectionObserver for scroll-triggered 3D animations
   useEffect(() => {
+    setVisibleCards(new Set());
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -39,15 +41,20 @@ const counts = useMemo(() => {
           }
         });
       },
-      { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
+      { threshold: 0.25, rootMargin: '0px 0px -60px 0px' }
     );
 
-    cardsRef.current.forEach((card) => {
-      if (card) observer.observe(card);
-    });
+    const timer = setTimeout(() => {
+      cardsRef.current.forEach((card) => {
+        if (card) observer.observe(card);
+      });
+    }, 80);
 
-    return () => observer.disconnect();
-  }, [filteredEvents.length]);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [activeCategory, filteredEvents.length]);
 
 
   const openModal = (evt) => {
