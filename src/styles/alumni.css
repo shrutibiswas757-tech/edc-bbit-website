@@ -1,0 +1,213 @@
+/* Scoped styles for Alumni & Former Members page */
+.alumni-page {
+  color-scheme: light;
+  --ink: #111827;
+  --muted: #596273;
+  --line: #e5e7eb;
+  --surface: #fff;
+  --soft: #f7f8fa;
+  --accent: #111827;
+  --radius: 18px;
+  margin: 0;
+  color: var(--ink);
+  background: var(--soft);
+  font: 16px/1.6 Inter, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.alumni-page a {
+  color: inherit;
+}
+
+.alumni-page .topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.alumni-page .topbar-inner,
+.alumni-page main,
+.alumni-page footer {
+  width: min(1120px, calc(100% - 40px));
+  margin: auto;
+}
+
+.alumni-page .topbar-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.alumni-page .brand {
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.03em;
+}
+
+.alumni-page .back-link {
+  font-size: 0.92rem;
+  color: #374151;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.alumni-page .hero {
+  padding: 68px 0 42px;
+  text-align: center;
+}
+
+.alumni-page .eyebrow {
+  display: inline-block;
+  border-radius: 999px;
+  background: #111827;
+  color: #fff;
+  padding: 6px 13px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.alumni-page h1,
+.alumni-page h2,
+.alumni-page h3 {
+  font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.alumni-page h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  margin: 18px 0 12px;
+}
+
+.alumni-page .hero p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.alumni-page section {
+  padding: 30px 0 56px;
+}
+
+.alumni-page .section-heading {
+  text-align: center;
+  margin: 0 auto 28px;
+  max-width: 720px;
+}
+
+.alumni-page .section-heading h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  margin: 0 0 10px;
+}
+
+.alumni-page .section-heading p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.alumni-page .member-grid,
+.alumni-page .activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.alumni-page .member-card,
+.alumni-page .activity-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: 0 8px 26px rgba(17, 24, 39, 0.045);
+}
+
+.alumni-page .member-card {
+  min-height: 178px;
+  display: flex;
+  flex-direction: column;
+}
+
+.alumni-page .avatar {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(145deg, #111827, #4b5563);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.alumni-page .avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.alumni-page .member-card h3,
+.alumni-page .activity-card h3 {
+  font-size: 1.12rem;
+  margin: 0 0 7px;
+}
+
+.alumni-page .role {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.alumni-page .former-member-role {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.alumni-page .term {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.alumni-page .activity-card p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.alumni-page .note {
+  margin: 22px 0 0;
+  padding: 15px 18px;
+  border-left: 3px solid #111827;
+  background: #fff;
+  color: #4b5563;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.alumni-page footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 36px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 600px) {
+  .alumni-page .topbar-inner,
+  .alumni-page main,
+  .alumni-page footer {
+    width: min(100% - 28px, 1120px);
+  }
+  .alumni-page .hero {
+    padding-top: 48px;
+  }
+  .alumni-page .topbar-inner {
+    min-height: 62px;
+  }
+}

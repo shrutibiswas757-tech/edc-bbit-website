@@ -25,3 +25,9 @@ dist/
 # Local Supabase CLI state
 supabase/.temp
 supabase-login-*.txt
+
+# Environment files
+.env
+.env.local
+.env.*.local
+

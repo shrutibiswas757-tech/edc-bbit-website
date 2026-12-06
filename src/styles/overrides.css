@@ -1,0 +1,15 @@
+/* Pushes the photo and name slightly down so they sit cleanly below the badge */
+.team-card {
+  position: relative;
+}
+
+.member-role-badge {
+  position: absolute;
+  top: 0 !important;
+  right: auto !important;
+  left: 0 !important;
+}
+
+.member-header {
+  margin-top: 18px;
+}
