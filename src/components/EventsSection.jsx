@@ -15,7 +15,19 @@ export default function EventsSection({ events = [] }) {
   const [visibleCards, setVisibleCards] = useState(new Set());
   const modalRef = useRef(null);
   const cardsRef = useRef([]);
+const counts = useMemo(() => {
+    const map = { all: events.length };
+    EVENT_FILTERS.slice(1).forEach(({ key }) => {
+      map[key] = events.filter((e) => e.category === key).length;
+    });
+    return map;
+  }, [events]);
 
+  const filteredEvents = useMemo(() => {
+    if (activeCategory === 'all') return events;
+    return events.filter((e) => e.category === activeCategory);
+  }, [events, activeCategory]);
+  
   // IntersectionObserver for scroll-triggered animations
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -37,18 +49,6 @@ export default function EventsSection({ events = [] }) {
     return () => observer.disconnect();
   }, [filteredEvents.length]);
 
-  const counts = useMemo(() => {
-    const map = { all: events.length };
-    EVENT_FILTERS.slice(1).forEach(({ key }) => {
-      map[key] = events.filter((e) => e.category === key).length;
-    });
-    return map;
-  }, [events]);
-
-  const filteredEvents = useMemo(() => {
-    if (activeCategory === 'all') return events;
-    return events.filter((e) => e.category === activeCategory);
-  }, [events, activeCategory]);
 
   const openModal = (evt) => {
     const gallery = (evt.gallery || [])

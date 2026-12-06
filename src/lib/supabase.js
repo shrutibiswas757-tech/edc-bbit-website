@@ -1,10 +1,18 @@
 import { createClient } from '@supabase/supabase-js';
 
-const url = (
-  import.meta.env.VITE_SUPABASE_URL ||
-  import.meta.env.SUPABASE_URL ||
-  ''
-).trim();
+function normalizeSupabaseUrl(raw) {
+  // The client needs the project origin. A REST path (/rest/v1) makes Auth
+  // call /rest/v1/auth/v1, which Supabase rejects as an invalid path.
+  return String(raw || '')
+    .trim()
+    .replace(/^['"]|['"]$/g, '')
+    .replace(/\/+$/, '')
+    .replace(/\/rest\/v1$/i, '');
+}
+
+const url = normalizeSupabaseUrl(
+  import.meta.env.VITE_SUPABASE_URL || import.meta.env.SUPABASE_URL || ''
+);
 
 const anonKey = (
   import.meta.env.VITE_SUPABASE_ANON_KEY ||
