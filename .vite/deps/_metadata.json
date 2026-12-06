@@ -1,0 +1,49 @@
+{
+  "hash": "9042971a",
+  "configHash": "a1a386ff",
+  "lockfileHash": "76a1cc5a",
+  "browserHash": "bf6324e0",
+  "optimized": {
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "b57b512a",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "240a262a",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../node_modules/react-router-dom/dist/index.mjs",
+      "file": "react-router-dom.js",
+      "fileHash": "96dc0e98",
+      "needsInterop": false
+    },
+    "@supabase/supabase-js": {
+      "src": "../../node_modules/@supabase/supabase-js/dist/index.mjs",
+      "file": "@supabase_supabase-js.js",
+      "fileHash": "64b21dfc",
+      "needsInterop": false
+    },
+    "@emailjs/browser": {
+      "src": "../../node_modules/@emailjs/browser/es/index.js",
+      "file": "@emailjs_browser.js",
+      "fileHash": "e352d87c",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-GOBB56EI": {
+      "file": "chunk-GOBB56EI.js"
+    },
+    "chunk-ZDXYSYSB": {
+      "file": "chunk-ZDXYSYSB.js"
+    },
+    "chunk-5WRI5ZAA": {
+      "file": "chunk-5WRI5ZAA.js"
+    }
+  }
+}
