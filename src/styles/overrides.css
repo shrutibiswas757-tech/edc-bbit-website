@@ -1,4 +1,4 @@
-/* Pushes the photo and name slightly down so they sit cleanly below the badge */
+* Pushes the photo and name slightly down so they sit cleanly below the badge */
 .team-card {
   position: relative;
 }
