@@ -121,13 +121,13 @@ const counts = useMemo(() => {
 
                 return (
                   <article
-                   key={evt.id}
-                      ref={(el) => { cardsRef.current[idx] = el; }}
-                        data-index={idx}
-                       className={`event-card glass-panel${isVisible ? ' animate-in' : ''}`}
-                           onClick={() => openModal(evt)}
-                               style={{ '--delay': `${idx * 100}ms` }}
-                               >
+                  key={evt.id}
+                 ref={(el) => { cardsRef.current[idx] = el; }}
+                 data-index={idx}
+                  className={`event-card glass-panel ${idx % 2 === 0 ? 'event-3d-left' : 'event-3d-right'}${isVisible ? ' animate-in' : ''}`}
+                    onClick={() => openModal(evt)}
+                      style={{ '--delay': `${idx * 120}ms` }}
+                    >
                     <div className="event-image-wrap">
                       <img
                         src={coverImage}
