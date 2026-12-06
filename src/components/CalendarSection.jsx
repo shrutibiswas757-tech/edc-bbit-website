@@ -102,6 +102,31 @@ export default function CalendarSection({ baseEvents = [] }) {
   const busyRef = useRef(false);
   const pointerStartXRef = useRef(null);
   const dialogRef = useRef(null);
+  const [revealIn, setRevealIn] = useState(false);
+  const carouselRef = useRef(null);
+
+  // Scroll-triggered reveal for the carousel: cards sweep in left / right
+  useEffect(() => {
+    const node = carouselRef.current;
+    if (!node) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setRevealIn(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setRevealIn(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -60px 0px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const refresh = useCallback(async () => {
     try {
@@ -237,7 +262,11 @@ export default function CalendarSection({ baseEvents = [] }) {
               <>
                 <button
                   type="button"
-                  className={`calendar-category-card${activeCategory === 'all' ? ' is-active' : ''}`}
+                  data-index={0}
+                  style={{ '--delay': '0ms' }}
+                  className={`calendar-category-card calendar-3d-left${activeCategory === 'all' ? ' is-active' : ''}${
+                    revealIn ? ' animate-in' : ''
+                  }`}
                   aria-pressed={activeCategory === 'all'}
                   onClick={() => {
                     setCategoryByView((prev) => ({ ...prev, [view]: 'all' }));
@@ -250,11 +279,15 @@ export default function CalendarSection({ baseEvents = [] }) {
                   <span className="calendar-category-name">All Events</span>
                   <span className="calendar-category-count">{viewEvents.length} events</span>
                 </button>
-                {categoryCounts.map(([key, count]) => (
+                {categoryCounts.map(([key, count], idx) => (
                   <button
                     key={key}
                     type="button"
-                    className={`calendar-category-card${activeCategory === key ? ' is-active' : ''}`}
+                    data-index={idx + 1}
+                    style={{ '--delay': `${(idx + 1) * 100}ms` }}
+                    className={`calendar-category-card ${idx % 2 === 0 ? 'calendar-3d-left' : 'calendar-3d-right'}${
+                      activeCategory === key ? ' is-active' : ''
+                    }${revealIn ? ' animate-in' : ''}`}
                     aria-pressed={activeCategory === key}
                     onClick={() => {
                       setCategoryByView((prev) => ({ ...prev, [view]: key }));
@@ -274,7 +307,7 @@ export default function CalendarSection({ baseEvents = [] }) {
             )}
           </div>
 
-          <div className="calendar-carousel" aria-label="Event announcements">
+          <div className="calendar-carousel" aria-label="Event announcements" ref={carouselRef}>
             <button
               id="calendar-prev"
               className="calendar-arrow calendar-arrow-prev"
@@ -288,9 +321,9 @@ export default function CalendarSection({ baseEvents = [] }) {
 
             <div
               id="calendar-stack"
-              className={`calendar-stack${animDirection === 'next' ? ' is-next' : ''}${
-                animDirection === 'prev' ? ' is-prev' : ''
-              }`}
+              className={`calendar-stack${revealIn ? ' is-revealed' : ''}${
+                animDirection === 'next' ? ' is-next' : ''
+              }${animDirection === 'prev' ? ' is-prev' : ''}`}
               role="region"
               aria-label="Event carousel"
               tabIndex={0}

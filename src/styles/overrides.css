@@ -99,3 +99,123 @@
   transform: translate3d(0, -10px, 25px) rotateX(3deg) !important;
   box-shadow: 0 22px 45px rgba(15, 23, 42, 0.16) !important;
 }
+
+/* Mobile: simpler fade-slide, no 3D rotation */
+@media (max-width: 768px) {
+  .event-card.event-3d-left,
+  .event-card.event-3d-right,
+  .initiative-card.initiative-3d-left,
+  .initiative-card.initiative-3d-right {
+    transform: translate3d(0, 40px, 0) scale(0.96) !important;
+  }
+
+  .event-card.event-3d-left.animate-in,
+  .event-card.event-3d-right.animate-in,
+  .initiative-card.initiative-3d-left.animate-in,
+  .initiative-card.initiative-3d-right.animate-in {
+    transform: translate3d(0, 0, 0) scale(1) !important;
+  }
+
+  .event-card.animate-in:hover,
+  .initiative-card.animate-in:hover {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Calendar / Announcements — alternating 3D entrance (left / right sweep)
+   ========================================================================== */
+.calendar-carousel {
+  perspective: 1400px;
+}
+
+/* The stacked carousel sweeps in from the left, tilting into place */
+.calendar-stack {
+  opacity: 0;
+  transform: translate3d(-80px, 34px, -70px) rotateY(14deg) scale(0.93);
+  transform-style: preserve-3d;
+  transform-origin: 50% 60%;
+  transition:
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.85s ease;
+  will-change: transform, opacity;
+}
+
+.calendar-stack.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  will-change: auto;
+}
+
+/* Category cards alternate left / right as they come into view */
+.calendar-category-card.calendar-3d-left,
+.calendar-category-card.calendar-3d-right {
+  opacity: 0;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+    opacity 0.7s ease var(--delay, 0ms),
+    border-color 0.18s ease,
+    box-shadow 0.18s ease !important;
+  will-change: transform, opacity;
+}
+
+.calendar-category-card.calendar-3d-left {
+  transform: translate3d(-70px, 24px, -50px) rotateY(14deg) scale(0.94);
+}
+
+.calendar-category-card.calendar-3d-right {
+  transform: translate3d(70px, 24px, -50px) rotateY(-14deg) scale(0.94);
+}
+
+.calendar-category-card.calendar-3d-left.animate-in,
+.calendar-category-card.calendar-3d-right.animate-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  will-change: auto;
+}
+
+/* Keep the existing hover lift, but in 3D */
+.calendar-category-card.calendar-3d-left.animate-in:hover,
+.calendar-category-card.calendar-3d-right.animate-in:hover {
+  transform: translate3d(0, -4px, 18px) rotateX(2deg) !important;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.12) !important;
+}
+
+@media (max-width: 768px) {
+  .calendar-stack {
+    transform: translate3d(0, 40px, 0) scale(0.96);
+  }
+
+  .calendar-stack.is-revealed {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .calendar-category-card.calendar-3d-left,
+  .calendar-category-card.calendar-3d-right {
+    transform: translate3d(0, 26px, 0) scale(0.97);
+  }
+
+  .calendar-category-card.calendar-3d-left.animate-in,
+  .calendar-category-card.calendar-3d-right.animate-in {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .calendar-category-card.calendar-3d-left.animate-in:hover,
+  .calendar-category-card.calendar-3d-right.animate-in:hover {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-stack,
+  .calendar-stack.is-revealed,
+  .calendar-category-card.calendar-3d-left,
+  .calendar-category-card.calendar-3d-right,
+  .calendar-category-card.calendar-3d-left.animate-in,
+  .calendar-category-card.calendar-3d-right.animate-in {
+    opacity: 1;
+    transform: none !important;
+    transition: none !important;
+  }
+}
