@@ -1,37 +1,6 @@
-import { useState } from 'react';
-import { submitContactMessage } from '../lib/supabase';
 import { LinkedInIcon, MailIcon } from './Icons';
 
 export default function ContactSection() {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [sending, setSending] = useState(false);
-  const [feedback, setFeedback] = useState('');
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (sending) return;
-    setSending(true);
-    setFeedback('');
-
-    try {
-      await submitContactMessage({
-        id: crypto.randomUUID ? crypto.randomUUID() : `message-${Date.now()}`,
-        name: form.name.trim(),
-        email: form.email.trim(),
-        subject: form.subject.trim(),
-        message: form.message.trim(),
-      });
-      setForm({ name: '', email: '', subject: '', message: '' });
-      setFeedback('Thanks — your message has been sent to the EDC team.');
-    } catch (error) {
-      setFeedback(
-        error.message || 'Message could not be sent. Please email edc.bbit.official@gmail.com.'
-      );
-    } finally {
-      setSending(false);
-    }
-  };
-
   return (
     <section id="contact" className="contact-section">
       <div className="container">
@@ -100,68 +69,34 @@ export default function ContactSection() {
           </div>
 
           <div className="contact-action-box">
-            <h4>Send a Message</h4>
-            <p>
-              Send an inquiry directly to our admin inbox, or follow our LinkedIn for announcements.
-            </p>
+            <div
+              style={{
+                width: '60px',
+                height: '60px',
+                borderRadius: '16px',
+                background: 'linear-gradient(135deg, #2563eb, #0a66c2)',
+                color: '#fff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 1.2rem',
+                boxShadow: '0 10px 25px rgba(37, 99, 235, 0.25)',
+              }}
+            >
+              <LinkedInIcon size={28} />
+            </div>
 
-            <form id="contact-form" className="contact-form" onSubmit={handleSubmit}>
-              <label>
-                Your Name
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  placeholder="Full name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                />
-              </label>
-              <label>
-                Email Address
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  placeholder="you@example.com"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                />
-              </label>
-              <label>
-                Subject
-                <input
-                  type="text"
-                  name="subject"
-                  placeholder="Partnership, event, or inquiry"
-                  value={form.subject}
-                  onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                />
-              </label>
-              <label>
-                Message
-                <textarea
-                  name="message"
-                  rows={3}
-                  required
-                  placeholder="How can EDC BBIT help?"
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                />
-              </label>
-              <button type="submit" className="btn btn-primary" disabled={sending}>
-                {sending ? 'Sending…' : 'Send Message'}
-              </button>
-              <p id="contact-form-message" role="status" aria-live="polite">
-                {feedback}
-              </p>
-            </form>
+            <h4>Follow Us on LinkedIn</h4>
+            <p>
+              Stay updated with our latest hackathon announcements, speaker sessions, competition
+              results, and workshop schedules.
+            </p>
 
             <a
               href="https://www.linkedin.com/company/ed-cell-bbit/"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline"
+              className="btn btn-primary"
               style={{ width: '100%', marginBottom: '0.8rem' }}
             >
               <LinkedInIcon size={18} />
