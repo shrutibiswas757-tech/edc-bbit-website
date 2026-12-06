@@ -58,3 +58,44 @@
   transform: translate3d(0, -10px, 25px) rotateX(3deg) !important;
   box-shadow: 0 22px 45px rgba(15, 23, 42, 0.16) !important;
 }
+   
+
+
+
+
+.initiatives-grid {
+  perspective: 1200px;
+}
+
+.initiative-card.initiative-3d-left {
+  opacity: 0 !important;
+  transform: translate3d(-90px, 35px, -60px) rotateY(16deg) scale(0.92) !important;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+    opacity 0.8s ease var(--delay, 0ms),
+    box-shadow 0.35s ease !important;
+  will-change: transform, opacity;
+}
+
+.initiative-card.initiative-3d-right {
+  opacity: 0 !important;
+  transform: translate3d(90px, 35px, -60px) rotateY(-16deg) scale(0.92) !important;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+    opacity 0.8s ease var(--delay, 0ms),
+    box-shadow 0.35s ease !important;
+  will-change: transform, opacity;
+}
+
+.initiative-card.initiative-3d-left.animate-in,
+.initiative-card.initiative-3d-right.animate-in {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) rotateY(0deg) scale(1) !important;
+}
+
+.initiative-card.animate-in:hover {
+  transform: translate3d(0, -10px, 25px) rotateX(3deg) !important;
+  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.16) !important;
+}

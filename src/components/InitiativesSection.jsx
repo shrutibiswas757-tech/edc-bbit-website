@@ -1,5 +1,6 @@
 import { InitiativeIcon } from './Icons';
 
+
 export default function InitiativesSection({ initiatives = [] }) {
   return (
     <section id="initiatives" className="initiatives-section">
