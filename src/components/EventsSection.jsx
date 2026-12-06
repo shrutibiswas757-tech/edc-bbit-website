@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, useEffect } from 'react';
 import { assetUrl, getSafeUrl } from '../lib/url';
 
 const EVENT_FILTERS = [
@@ -12,7 +12,30 @@ export default function EventsSection({ events = [] }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [modalEvent, setModalEvent] = useState(null);
   const [activeImage, setActiveImage] = useState('');
+  const [visibleCards, setVisibleCards] = useState(new Set());
   const modalRef = useRef(null);
+  const cardsRef = useRef([]);
+
+  // IntersectionObserver for scroll-triggered animations
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setVisibleCards((prev) => new Set([...prev, entry.target.dataset.index]));
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    cardsRef.current.forEach((card) => {
+      if (card) observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, [filteredEvents.length]);
 
   const counts = useMemo(() => {
     const map = { all: events.length };
@@ -76,7 +99,7 @@ export default function EventsSection({ events = [] }) {
             </div>
           </div>
 
-          <div id="events-grid" className="events-grid">
+          <div id="events-grid" className="events-grid alternating-layout">
             {filteredEvents.length === 0 ? (
               <div
                 className="glass-panel"
@@ -94,14 +117,18 @@ export default function EventsSection({ events = [] }) {
                 const mediaLink = getSafeUrl(evt.links?.media);
                 const docsLink = attendanceLink || feedbackLink || mediaLink;
                 const coverImage = getSafeUrl(evt.coverImage, true);
+                const isEven = idx % 2 === 0;
+                const isVisible = visibleCards.has(idx.toString());
+                const isFeatured = idx === 0 && activeCategory === 'all';
 
                 return (
                   <article
                     key={evt.id}
-                    className={`event-card glass-panel${
-                      idx === 0 && activeCategory === 'all' ? ' featured-event' : ''
-                    }`}
+                    ref={(el) => { cardsRef.current[idx] = el; }}
+                    data-index={idx}
+                    className={`event-card glass-panel${isVisible ? ' animate-in' : ''} ${isFeatured ? ' featured-event' : ''} ${isEven ? ' card-left' : ' card-right'}`}
                     onClick={() => openModal(evt)}
+                    style={{ '--delay': `${idx * 100}ms` }}
                   >
                     <div className="event-image-wrap">
                       <img

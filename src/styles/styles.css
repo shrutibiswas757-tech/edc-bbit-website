@@ -981,6 +981,300 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
+   Alternating Left/Right Event Cards with Scroll Animations
+   ========================================================================== */
+
+.events-grid.alternating-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+.events-grid.alternating-layout .event-card {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+}
+
+.events-grid.alternating-layout .event-card.card-left {
+  flex-direction: row;
+}
+
+.events-grid.alternating-layout .event-card.card-right {
+  flex-direction: row-reverse;
+}
+
+.events-grid.alternating-layout .event-image-wrap {
+  flex: 0 0 48%;
+  min-width: 320px;
+  max-width: 48%;
+  position: relative;
+  overflow: hidden;
+}
+
+.events-grid.alternating-layout .event-cover-img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.events-grid.alternating-layout .event-card:hover .event-cover-img {
+  transform: scale(1.05);
+}
+
+.events-grid.alternating-layout .event-content-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem;
+  min-width: 0;
+}
+
+.events-grid.alternating-layout .card-left .event-content-body {
+  padding-left: 2.5rem;
+  padding-right: 3rem;
+  text-align: left;
+}
+
+.events-grid.alternating-layout .card-right .event-content-body {
+  padding-left: 3rem;
+  padding-right: 2.5rem;
+  text-align: left;
+}
+
+.events-grid.alternating-layout .event-date-venue {
+  flex-direction: row;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.events-grid.alternating-layout .event-badge-floating {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  right: auto;
+  z-index: 2;
+}
+
+.events-grid.alternating-layout .card-right .event-badge-floating {
+  left: auto;
+  right: 1.5rem;
+}
+
+/* Entrance Animations */
+.event-card {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.event-card.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-left .event-card:not(.animate-in) {
+  transform: translateX(-60px) translateY(40px);
+}
+
+.card-left .event-card.animate-in {
+  transform: translateX(0) translateY(0);
+}
+
+.card-right .event-card:not(.animate-in) {
+  transform: translateX(60px) translateY(40px);
+}
+
+.card-right .event-card.animate-in {
+  transform: translateX(0) translateY(0);
+}
+
+/* Staggered animation for content inside cards */
+.card-left.animate-in .event-image-wrap,
+.card-right.animate-in .event-image-wrap {
+  animation: slideInImage 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.card-left.animate-in .event-content-body > *,
+.card-right.animate-in .event-content-body > * {
+  animation: slideInContent 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.card-left.animate-in .event-content-body > *:nth-child(1),
+.card-right.animate-in .event-content-body > *:nth-child(1) { animation-delay: 100ms; }
+.card-left.animate-in .event-content-body > *:nth-child(2),
+.card-right.animate-in .event-content-body > *:nth-child(2) { animation-delay: 200ms; }
+.card-left.animate-in .event-content-body > *:nth-child(3),
+.card-right.animate-in .event-content-body > *:nth-child(3) { animation-delay: 300ms; }
+.card-left.animate-in .event-content-body > *:nth-child(4),
+.card-right.animate-in .event-content-body > *:nth-child(4) { animation-delay: 400ms; }
+.card-left.animate-in .event-content-body > *:nth-child(5),
+.card-right.animate-in .event-content-body > *:nth-child(5) { animation-delay: 500ms; }
+.card-left.animate-in .event-content-body > *:nth-child(6),
+.card-right.animate-in .event-content-body > *:nth-child(6) { animation-delay: 600ms; }
+
+@keyframes slideInImage {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInContent {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating decorative elements for cards */
+.event-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.03), transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.event-card:hover::before {
+  opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .events-grid.alternating-layout .event-card {
+    flex-direction: column !important;
+  }
+
+  .events-grid.alternating-layout .event-image-wrap {
+    flex: none;
+    min-width: 100%;
+    max-width: 100%;
+    min-height: 280px;
+  }
+
+  .events-grid.alternating-layout .event-content-body {
+    padding: 2rem;
+  }
+
+  .events-grid.alternating-layout .card-left .event-content-body,
+  .events-grid.alternating-layout .card-right .event-content-body {
+    padding: 2rem;
+    text-align: left;
+  }
+
+  .events-grid.alternating-layout .event-date-venue {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .card-left .event-card:not(.animate-in),
+  .card-right .event-card:not(.animate-in) {
+    transform: translateY(40px);
+  }
+
+  .card-left .event-card.animate-in,
+  .card-right .event-card.animate-in {
+    transform: translateY(0);
+  }
+}
+
+/* Featured event in alternating layout - full width highlight */
+.events-grid.alternating-layout .event-card.featured-event {
+  flex-direction: row !important;
+  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+  border: 2px solid #000000;
+  box-shadow: var(--shadow-lg);
+}
+
+.events-grid.alternating-layout .event-card.featured-event .event-image-wrap {
+  flex: 0 0 50%;
+  min-height: 380px;
+}
+
+.events-grid.alternating-layout .event-card.featured-event .event-content-body {
+  padding: 3rem;
+}
+
+.events-grid.alternating-layout .event-card.featured-event::after {
+  content: '★ Featured';
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: #000000;
+  color: #ffffff;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  z-index: 3;
+}
+
+@media (max-width: 768px) {
+  .events-grid.alternating-layout {
+    gap: 1.5rem;
+  }
+
+  .events-grid.alternating-layout .event-image-wrap {
+    min-height: 220px;
+  }
+
+  .events-grid.alternating-layout .event-content-body {
+    padding: 1.5rem;
+  }
+
+  .events-grid.alternating-layout .event-badge-floating {
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .event-card.animate-in,
+  .card-left .event-card,
+  .card-right .event-card,
+  .card-left.animate-in .event-image-wrap,
+  .card-right.animate-in .event-image-wrap,
+  .card-left.animate-in .event-content-body > *,
+  .card-right.animate-in .event-content-body > * {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
    Core Members & Organizers Showcase
    ========================================================================== */
 .team-section {
