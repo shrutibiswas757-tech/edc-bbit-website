@@ -27,7 +27,7 @@ const counts = useMemo(() => {
     if (activeCategory === 'all') return events;
     return events.filter((e) => e.category === activeCategory);
   }, [events, activeCategory]);
-  
+
   // IntersectionObserver for scroll-triggered animations
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -99,7 +99,7 @@ const counts = useMemo(() => {
             </div>
           </div>
 
-          <div id="events-grid" className="events-grid alternating-layout">
+         <div id="events-grid" className="events-grid">
             {filteredEvents.length === 0 ? (
               <div
                 className="glass-panel"
@@ -117,19 +117,17 @@ const counts = useMemo(() => {
                 const mediaLink = getSafeUrl(evt.links?.media);
                 const docsLink = attendanceLink || feedbackLink || mediaLink;
                 const coverImage = getSafeUrl(evt.coverImage, true);
-                const isEven = idx % 2 === 0;
                 const isVisible = visibleCards.has(idx.toString());
-                const isFeatured = idx === 0 && activeCategory === 'all';
 
                 return (
                   <article
-                    key={evt.id}
-                    ref={(el) => { cardsRef.current[idx] = el; }}
-                    data-index={idx}
-                    className={`event-card glass-panel${isVisible ? ' animate-in' : ''} ${isFeatured ? ' featured-event' : ''} ${isEven ? ' card-left' : ' card-right'}`}
-                    onClick={() => openModal(evt)}
-                    style={{ '--delay': `${idx * 100}ms` }}
-                  >
+                   key={evt.id}
+                      ref={(el) => { cardsRef.current[idx] = el; }}
+                        data-index={idx}
+                       className={`event-card glass-panel${isVisible ? ' animate-in' : ''}`}
+                           onClick={() => openModal(evt)}
+                               style={{ '--delay': `${idx * 100}ms` }}
+                               >
                     <div className="event-image-wrap">
                       <img
                         src={coverImage}
