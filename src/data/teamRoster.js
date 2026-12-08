@@ -6,7 +6,7 @@ const core = [
   ['Tirtha Shankar Khan', '4th', 'CSE'], ['Avinaba Mitra', '3rd', 'CSE'],
   ['Arva Jatin', '3rd', 'CSE'], ['Ankur Pal', '3rd', 'CSE'],
   ['Kuntal Mondal', '3rd', 'ME'], ['Khushi Kumari', '3rd', 'CSE'],
-  ['Abhinav S', '3rd', 'CSE'], ['Alka Jha', '3rd', 'CSE'],
+  ['Abhinav S', '3rd', 'CSE', 'assets/images/abhinav-s.jpg'], ['Alka Jha', '3rd', 'CSE'],
   ['Navneet Singh', '3rd', 'CSE'], ['Aritroy Kundu', '3rd', 'CSE'],
 ];
 const volunteers = [
@@ -26,10 +26,11 @@ const volunteers = [
 const nameKey = name => name?.trim().toLowerCase().replace(/^supravat pal$/, 'supravat paul');
 const profiles = new Map(INITIAL_EDC_DATA.coreMembers.map(member => [nameKey(member.name), member]));
 
-function rosterEntry([name, year, department], teamGroup) {
+function rosterEntry([name, year, department, photo], teamGroup) {
   const profile = profiles.get(nameKey(name));
   return {
     ...profile,
+    ...(photo && { photo }),
     id: profile?.id || `roster-${name.toLowerCase().replaceAll(' ', '-')}`,
     name,
     year: `${year} year`,
@@ -61,6 +62,7 @@ export function normalizeTeamRoster(stored) {
     return {
       ...fallback,
       ...member,
+      ...(fallback?.id === 'roster-abhinav-s' && !member.photo && { photo: fallback.photo }),
       teamGroup: member.teamGroup ||
         (isFormerMember(member) ? legacyGroup : fallback?.teamGroup || legacyGroup),
     };

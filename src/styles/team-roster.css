@@ -1,11 +1,15 @@
+#team,
+#team > .team-roster {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#team::before, #team::after { content: none; }
 #team .team-roster { min-width: 0; }
 .roster-panel {
   margin-top: 1rem;
-  padding: clamp(12px, 2.5vw, 28px);
-  border: 1px solid #afc0da;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #f1f5fc, #fbfcff);
-  box-shadow: 0 6px 18px rgb(27 56 104 / 6%);
 }
 .roster-panel h3 { margin: 0 0 .75rem; font-size: 1.3rem; color: #172b4d; }
 .roster-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 12px; }
@@ -24,9 +28,11 @@
 }
 .roster-card { position: relative; width: 158px; padding: 15px 8px; text-align: center; transition: transform .2s, opacity .2s; }
 .roster-card {
-  border-color: hsl(var(--member-hue) 59% 67%);
-  background: linear-gradient(155deg, hsl(var(--member-hue) 79% 93%), #fff 85%);
+  border-color: hsl(var(--member-hue) 54% 42%);
+  background: linear-gradient(155deg, hsl(var(--member-hue) 52% 29%), hsl(var(--member-hue) 49% 19%));
+  color: #fff;
 }
+.team-roster .roster-card small { color: #f3f5fa; }
 .roster-card .roster-initials {
   background: hsl(var(--member-hue) 69% 85%);
   color: hsl(var(--member-hue) 60% 27%);
