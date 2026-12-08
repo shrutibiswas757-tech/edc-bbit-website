@@ -1,0 +1,100 @@
+/* Use the same breakpoint as the existing navigation drawer. */
+@media (max-width: 1080px) {
+  #root :is(a, button, summary, select, textarea, input:not([type="checkbox"], [type="radio"])),
+  #root .checkbox-label { min-height: 44px; }
+  #root a:not([class]), #root :is(.brand, .back-link, .admin-eyebrow[href], .footer-links-list a, .mobile-nav-link) {
+    display: inline-flex;
+    align-items: center;
+  }
+  /* Allow for the perspective scale of gallery and calendar cards. */
+  #root :is(.calendar-read-more, .event-card .btn, .universe-node) { min-height: 48px; }
+  #root .hamburger-btn { min-width: 44px; }
+  #root :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    max-width: 100%;
+    font-size: max(16px, 1em);
+  }
+  #root .mobile-nav-drawer {
+    position: absolute;
+    top: 100%;
+    max-height: calc(100dvh - var(--masthead-height, 132px));
+    height: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  html:has(.site-header) { scroll-padding-top: calc(var(--masthead-height, 132px) + 8px); }
+  #root .calendar-dots { flex-wrap: wrap; gap: 4px; }
+  #root .calendar-dot {
+    box-sizing: border-box;
+    min-width: 44px;
+    height: 44px;
+    border: 18px solid transparent;
+    background-clip: content-box;
+    border-radius: 22px;
+  }
+  #root .calendar-dot.is-active { width: 64px; }
+}
+
+@media (max-width: 767px) {
+  #root main > section > .container, #root .site-footer > .container {
+    box-sizing: border-box;
+    width: 100%;
+    padding-inline: 16px;
+    min-width: 0;
+  }
+  body.alumni-page :is(.topbar-inner, main, footer) { width: calc(100% - 32px); }
+  #root main :is(.about-grid, .faculty-grid, .initiatives-grid, .events-grid, .alumni-grid, .join-grid, .form-grid,
+    .calendar-speaker-layout, .member-grid, .activity-grid, .contact-card-box) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #root .universe-section .universe-stage { width: 100%; max-width: 100%; margin-inline: 0; }
+  #root :is(.events-controls-bar, .alumni-controls-bar) { flex-wrap: wrap; }
+  #root .contact-card-box { flex-direction: column; }
+  #root .filter-pills-group { flex-wrap: wrap; max-width: 100%; gap: 6px; }
+  #root :is(.team-actions-right, .search-input-wrapper, .developer-links) { min-width: 0; max-width: 100%; }
+  #root .filter-pills-group button { white-space: normal; }
+  #root .roster-developer { flex-wrap: wrap; }
+  #root :is(main, footer) p { font-size: max(16px, 1em) !important; overflow-wrap: break-word; }
+  #root main :is(.section-desc, .form-label, .checkbox-label) { font-size: max(16px, 1em); overflow-wrap: break-word; }
+  #root main .section-title { font-size: clamp(1.5rem, 6vw, 2.25rem); text-wrap: balance; }
+  #root img { max-width: 100%; }
+  :where(#root img:not([height])) { height: auto; }
+  #root .scroll-top-indicator {
+    position: static;
+    margin: 8px 16px max(12px, env(safe-area-inset-bottom)) auto;
+  }
+  #root .ambient-background i { filter: blur(20px); }
+  #root main > section::before { animation-play-state: paused; }
+  #root:has(.ambient-background) :is(.site-header, .topbar, .feature-box, .faculty-card, .initiative-card,
+    .event-card, .team-card, .faq-item, .contact-card-box, .speaker-directory, .member-card,
+    .activity-card, .calendar-detail-dialog, .calendar-category-card:not(.is-active)) {
+    -webkit-backdrop-filter: blur(4px) saturate(140%);
+    backdrop-filter: blur(4px) saturate(140%);
+  }
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  #root :is(.event-card, .faculty-card, .initiative-card, .member-card):active { transform: translateY(-2px); }
+}
+@media (hover: none) {
+  #root :is(a,button)[title]:active::after {
+    content: attr(title);
+    position: absolute;
+    z-index: 3;
+    inset: auto 0 100% auto;
+    width: max-content;
+    max-width: min(15rem, 80vw);
+    padding: .3rem .6rem;
+    border-radius: .4rem;
+    background: #fff;
+    color: #172b4d;
+    font-size: 1rem;
+    white-space: normal;
+    pointer-events: none;
+  }
+  #root a[title]:not(.scroll-top-indicator) { position: relative; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  #root .mobile-nav-drawer { transition: none; }
+}

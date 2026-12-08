@@ -4,6 +4,7 @@ import App from './App';
 import './styles/styles.css';
 import './styles/premium-ui.css';
 import './styles/overrides.css';
+import './styles/responsive.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

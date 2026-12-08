@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Prasenjit Ray",
+    "role": "Enterprise Architect, Tata Consultancy Services",
+    "badge": "Speaker",
+    "image": "/assets/images/speakers/prasenjit-ray.webp",
+    "event": "AI & Innovation Sprints · 11 February 2026 · 2:00–4:00 PM · BBIT Auditorium",
+    "bio": "Specialises in data storage for AI workloads and hybrid-cloud infrastructure."
+  },
+  {
+    "name": "Dr. Subhabrata Bhattacharya",
+    "role": "Director of AI/ML, Adeia",
+    "badge": "Speaker",
+    "image": "/assets/images/speakers/dr-subhabrata-bhattacharya.webp",
+    "event": "AI & Innovation Sprints · 11 February 2026 · 2:00–4:00 PM · BBIT Auditorium"
+  },
+  {
+    "name": "Mr. Asif Ahmed",
+    "role": "Co-founder, Sanjha Chulha",
+    "badge": "Speaker",
+    "image": "/assets/images/speakers/mr-asif-ahmed.webp",
+    "event": "Startup Legal and Ethical Steps · 19 May 2026 · 2:00–3:00 PM · BBIT Seminar Hall"
+  },
+  {
+    "name": "Prof. (Dr.) S. P. Mukherjee",
+    "role": "Former Centenary Professor of Statistics, University of Calcutta",
+    "badge": "Speaker",
+    "event": "Research Methodology and Research Ethics · 25 November 2026 · 1:30–4:00 PM · BBIT Seminar Hall",
+    "bio": "Technical Session 1, 2:05–2:55 PM. His research spans statistics and operations research."
+  },
+  {
+    "name": "Prof. (Dr.) Asis Kumar Chattopadhyay",
+    "role": "Honorary Visiting Professor, Indian Statistical Institute, Kolkata",
+    "badge": "Speaker",
+    "event": "Research Methodology and Research Ethics · 25 November 2026 · 1:30–4:00 PM · BBIT Seminar Hall",
+    "bio": "Technical Session 2, 2:55–3:45 PM. His research includes astrostatistics."
+  },
+  {
+    "name": "Dr. Suvadeep Choudhury",
+    "role": "Assistant Professor, LNMIIT Jaipur",
+    "badge": "Speaker",
+    "image": "/assets/images/speakers/dr-suvadeep-choudhury.webp",
+    "bio": "Specialises in antenna engineering and RFID. Leads the Center for Research in Advanced Radionics Engineering."
+  },
+  {
+    "name": "Sayantan Ghosh",
+    "role": "Managing Director & Founding Member, RoboPleX Pvt. Ltd.",
+    "badge": "Judge",
+    "image": "/assets/images/speakers/sayantan-ghosh.webp",
+    "bio": "Works in robotics, STEM and artificial intelligence education."
+  },
+  {
+    "name": "Indranil Sarker",
+    "role": "Co-founder, CoGrowth Services Pvt. Ltd.",
+    "badge": "Judge",
+    "image": "/assets/images/speakers/indranil-sarker.webp",
+    "bio": "Startup investor and technical adviser with 28+ years at TCS."
+  },
+  {
+    "name": "Dr. Sukhendu Jana",
+    "role": "Assistant Professor (Sr. Grade) of Physics, Meghnad Saha Institute of Technology",
+    "badge": "Judge",
+    "image": "/assets/images/speakers/dr-sukhendu-jana.webp",
+    "bio": "Researches nanomaterials, optoelectronics and renewable energy."
+  },
+  {
+    "name": "Kumaresh Kar",
+    "role": "CEO & Founder, PAS Digital Technologies",
+    "badge": "Judge",
+    "image": "/assets/images/speakers/kumaresh-kar.webp",
+    "bio": "Mentors aspiring entrepreneurs and specialises in digital marketing."
+  },
+  {
+    "name": "Jaydeep Saha",
+    "role": "Founder & CEO, EMPWR.ED Private Limited, Singapore",
+    "badge": "Judge",
+    "image": "/assets/images/speakers/jaydeep-saha.webp",
+    "bio": "Founded four international startups and has over 20 years of international leadership experience."
+  },
+  {
+    "name": "Barun Kunkri",
+    "role": "Founder, Indian Public School",
+    "badge": "Judge",
+    "image": "/assets/images/speakers/barun-kunkri.webp",
+    "bio": "Holds postgraduate degrees in mathematics, physics, education and computer applications."
+  },
+  {
+    "name": "Tilak Basu",
+    "role": "Director, Dola Basu Foundation · Retired Scientist, CSIR-CGCRI",
+    "badge": "Director",
+    "image": "/assets/images/speakers/tilak-basu.webp",
+    "bio": "Worked for 32 years in CSIR laboratories and has run the Dola Basu Foundation since 2021."
+  }
+]

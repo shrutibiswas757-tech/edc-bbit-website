@@ -1,6 +1,6 @@
 create table if not exists public.site_content (
   key text primary key check (
-    key in ('events', 'members', 'stats', 'initiatives', 'homepage')
+    key in ('events', 'members', 'stats', 'initiatives', 'homepage', 'speakers')
   ),
   value jsonb not null,
   updated_at timestamptz not null default now()

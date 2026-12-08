@@ -219,3 +219,18 @@
     transition: none !important;
   }
 }
+
+/* Speakers beside the announcements, with a light campus palette. */
+.calendar-speaker-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,330px);align-items:start;gap:24px}
+.calendar-main-column{min-width:0}
+.calendar-main-column .calendar-tabs{margin-top:0}
+.calendar-main-column .calendar-categories{margin-top:20px}
+.calendar-main-column .calendar-carousel{width:100%;margin-top:18px}
+.calendar-main-column .calendar-dots{margin-bottom:12px}
+body:not(.alumni-page){background-color:#f8fbff;background-image:radial-gradient(ellipse 760px 540px at 5% 5%,rgba(113,202,255,.18),transparent 67%),radial-gradient(ellipse 720px 560px at 96% 22%,rgba(249,132,197,.15),transparent 66%),radial-gradient(ellipse 900px 540px at 58% 94%,rgba(131,182,255,.13),transparent 68%),linear-gradient(145deg,#fbfdff 0%,#f5faff 52%,#fff8fc 100%);background-attachment:fixed}
+@media(max-width:900px){.calendar-speaker-layout{grid-template-columns:minmax(0,1fr) minmax(235px,285px);gap:16px}.calendar-carousel{padding:0 50px}}
+@media(max-width:720px){.calendar-speaker-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){body:not(.alumni-page){background-attachment:scroll}}
+
+.calendar-speaker-layout { margin-top: 18px; }
+.calendar-speaker-layout .calendar-carousel { margin-top: 0; }

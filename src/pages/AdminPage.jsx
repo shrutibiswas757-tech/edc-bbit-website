@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HOMEPAGE_DEFAULTS, INITIAL_EDC_DATA } from '../data/edcData';
+import BASE_SPEAKER_PROFILES from '../data/speakerProfiles.json';
 import {
   configured,
   deleteContactMessage,
@@ -20,6 +21,7 @@ import '../styles/admin.css';
 
 const TABS = [
   { id: 'members-panel', label: 'Core members' },
+  { id: 'speakers-panel', label: 'Speakers' },
   { id: 'events-panel', label: 'Events' },
   { id: 'calendar-panel', label: 'Event calendar' },
   { id: 'applications-panel', label: 'Join requests' },
@@ -65,6 +67,18 @@ const EMPTY_EVENT_FORM = {
   speakerCredentials: '',
 };
 
+const EMPTY_SPEAKER_FORM = {
+  editId: '',
+  name: '',
+  role: '',
+  badge: 'Speaker',
+  image: '',
+  event: '',
+  bio: '',
+};
+
+const DEFAULT_SPEAKER_BADGE = 'Speaker';
+
 const EMPTY_CALENDAR_FORM = {
   editId: '',
   title: '',
@@ -80,6 +94,23 @@ const EMPTY_CALENDAR_FORM = {
 
 function isAdminUser(user) {
   return Boolean(user && user.app_metadata && user.app_metadata.role === 'admin');
+}
+
+// Speakers saved through the admin portal live in site_content under 'speakers'.
+// Before the first save, the curated data/speakerProfiles.json list is shown.
+function fromStoredSpeakers(stored) {
+  if (!Array.isArray(stored)) {
+    return BASE_SPEAKER_PROFILES.map((person, index) => ({
+      ...person,
+      id: `profile-${index}-${String(person.name || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')}`,
+    }));
+  }
+  return stored.map((person, index) => ({
+    ...person,
+    id: person.id || `speaker-${index}`,
+  }));
 }
 
 function isPermanentMember(member) {
@@ -101,6 +132,12 @@ export default function AdminPage() {
   const [memberForm, setMemberForm] = useState(EMPTY_MEMBER_FORM);
   const [membersMsg, setMembersMsg] = useState({ text: '', type: '' });
   const memberFormRef = useRef(null);
+
+  // Speakers state
+  const [speakers, setSpeakers] = useState([]);
+  const [speakerForm, setSpeakerForm] = useState(EMPTY_SPEAKER_FORM);
+  const [speakersMsg, setSpeakersMsg] = useState({ text: '', type: '' });
+  const speakerFormRef = useRef(null);
 
   // Events state
   const [events, setEvents] = useState([]);
@@ -193,6 +230,8 @@ export default function AdminPage() {
     setHomepageJson(
       JSON.stringify({ ...HOMEPAGE_DEFAULTS, ...(loaded.homepage || {}) }, null, 2)
     );
+
+    setSpeakers(fromStoredSpeakers(loaded.speakers));
 
     const storedMembers = Array.isArray(loaded.members) ? loaded.members : null;
     const cleanedMembers = storedMembers
@@ -432,6 +471,89 @@ export default function AdminPage() {
       setMembersMsg({ text: 'Team roster published successfully.', type: 'success' });
     } catch (err) {
       setMembersMsg({ text: `Could not publish roster: ${err.message}`, type: 'error' });
+    }
+  };
+
+  // --- Speakers Handlers ---
+  const handleSpeakerSubmit = (e) => {
+    e.preventDefault();
+    try {
+      const name = speakerForm.name.trim();
+      const image = speakerForm.image.trim();
+      validateWebUrl(image, 'Photo URL', true);
+
+      const existing = speakers.find((person) => person.id === speakerForm.editId);
+      const updated = {
+        ...(existing || {}),
+        id: speakerForm.editId || createSpeakerId(name),
+        name,
+        role: speakerForm.role.trim(),
+        badge: speakerForm.badge.trim() || DEFAULT_SPEAKER_BADGE,
+        image,
+        event: speakerForm.event.trim(),
+        bio: speakerForm.bio.trim(),
+      };
+
+      setSpeakers((prev) => {
+        const idx = prev.findIndex((person) => person.id === updated.id);
+        if (idx >= 0) {
+          const copy = [...prev];
+          copy[idx] = updated;
+          return copy;
+        }
+        return [...prev, updated];
+      });
+      setSpeakerForm(EMPTY_SPEAKER_FORM);
+      setSpeakersMsg({
+        text: 'Speaker updated in this draft. Save the speakers list to publish the changes.',
+        type: '',
+      });
+    } catch (err) {
+      setSpeakersMsg({ text: err.message, type: 'error' });
+    }
+  };
+
+  const beginSpeakerEdit = (person) => {
+    setSpeakerForm({
+      editId: person.id,
+      name: person.name || '',
+      role: person.role || '',
+      badge: person.badge || DEFAULT_SPEAKER_BADGE,
+      image: person.image || '',
+      event: person.event || '',
+      bio: person.bio || '',
+    });
+    speakerFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const createSpeakerId = (name) => {
+    const base = `speaker-${
+      name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'new'
+    }`;
+    let id = base;
+    let suffix = 2;
+    while (speakers.some((person) => person.id === id)) {
+      id = `${base}-${suffix++}`;
+    }
+    return id;
+  };
+
+  const saveSpeakersList = async () => {
+    if (!user || !isAdminUser(user)) {
+      setSpeakersMsg({
+        text: 'Administrator access is required to publish changes.',
+        type: 'error',
+      });
+      return;
+    }
+    try {
+      await saveContent('speakers', speakers);
+      setSpeakersMsg({ text: 'Speakers published successfully.', type: 'success' });
+    } catch (err) {
+      setSpeakersMsg({ text: `Could not publish speakers: ${err.message}`, type: 'error' });
     }
   };
 
@@ -1008,6 +1130,152 @@ export default function AdminPage() {
                   role="status"
                 >
                   {membersMsg.text}
+                </p>
+              )}
+            </section>
+          )}
+
+          {/* Speakers Panel */}
+          {activeTab === 'speakers-panel' && (
+            <section
+              id="speakers-panel"
+              className="admin-panel admin-content-panel"
+              role="tabpanel"
+            >
+              <h2>Speakers</h2>
+              <p className="admin-help">
+                Add or update the speakers and judges shown in the “Our Speakers” directory on
+                the website. Leave the photo URL blank to display initials. Save the speakers
+                list to publish changes.
+              </p>
+              <form
+                ref={speakerFormRef}
+                id="speaker-form"
+                className="admin-member-form"
+                onSubmit={handleSpeakerSubmit}
+              >
+                <label>
+                  Name{' '}
+                  <input
+                    required
+                    maxLength={120}
+                    value={speakerForm.name}
+                    onChange={(e) => setSpeakerForm({ ...speakerForm, name: e.target.value })}
+                  />
+                </label>
+                <label>
+                  Role / organisation{' '}
+                  <input
+                    maxLength={200}
+                    placeholder="e.g. Founder & CEO, Acme Labs"
+                    value={speakerForm.role}
+                    onChange={(e) => setSpeakerForm({ ...speakerForm, role: e.target.value })}
+                  />
+                </label>
+                <label>
+                  Label
+                  <input
+                    placeholder="Speaker, Judge, Director…"
+                    maxLength={60}
+                    value={speakerForm.badge}
+                    onChange={(e) => setSpeakerForm({ ...speakerForm, badge: e.target.value })}
+                  />
+                </label>
+                <label>
+                  Photo URL{' '}
+                  <input
+                    type="text"
+                    placeholder="https://... or assets/images/speakers/..."
+                    value={speakerForm.image}
+                    onChange={(e) => setSpeakerForm({ ...speakerForm, image: e.target.value })}
+                  />
+                </label>
+                <label className="full-width">
+                  Event / session details{' '}
+                  <input
+                    maxLength={220}
+                    placeholder="e.g. Startup Bootcamp · 12 March 2027 · 2:00 PM · BBIT Auditorium"
+                    value={speakerForm.event}
+                    onChange={(e) => setSpeakerForm({ ...speakerForm, event: e.target.value })}
+                  />
+                </label>
+                <label className="full-width">
+                  Short bio{' '}
+                  <textarea
+                    maxLength={600}
+                    value={speakerForm.bio}
+                    onChange={(e) => setSpeakerForm({ ...speakerForm, bio: e.target.value })}
+                  />
+                </label>
+                <div className="full-width" style={{ display: 'flex', gap: '0.6rem' }}>
+                  <button className="btn btn-primary btn-sm" type="submit">
+                    {speakerForm.editId ? 'Update speaker' : 'Add speaker'}
+                  </button>
+                  {speakerForm.editId && (
+                    <button
+                      className="admin-secondary-button"
+                      type="button"
+                      onClick={() => setSpeakerForm(EMPTY_SPEAKER_FORM)}
+                    >
+                      Cancel edit
+                    </button>
+                  )}
+                </div>
+              </form>
+
+              <div className="admin-toolbar">
+                <h3>Speaker directory</h3>
+                <button
+                  id="save-speakers"
+                  className="btn btn-primary btn-sm"
+                  type="button"
+                  onClick={saveSpeakersList}
+                >
+                  Save speakers to website
+                </button>
+              </div>
+              <div id="speaker-list" className="admin-member-list" aria-live="polite">
+                {speakers.length === 0 ? (
+                  <p className="admin-help">No speakers have been added yet.</p>
+                ) : (
+                  speakers.map((person) => (
+                    <div key={person.id} className="admin-member-row">
+                      <div>
+                        <strong>{person.name}</strong>
+                        <span>
+                          {person.badge || DEFAULT_SPEAKER_BADGE}
+                          {person.role ? ` · ${person.role}` : ''}
+                        </span>
+                      </div>
+                      <div className="admin-row-actions">
+                        <button type="button" onClick={() => beginSpeakerEdit(person)}>
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          className="danger"
+                          onClick={() => {
+                            setSpeakers((prev) => prev.filter((item) => item.id !== person.id));
+                            setSpeakersMsg({
+                              text: 'Speaker removed from this draft. Save the speakers list to publish the change.',
+                              type: '',
+                            });
+                          }}
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+              {speakersMsg.text && (
+                <p
+                  id="speakers-message"
+                  className={`admin-message${speakersMsg.type ? ` ${speakersMsg.type}` : ''}`}
+                  role="status"
+                >
+                  {speakersMsg.text}
                 </p>
               )}
             </section>

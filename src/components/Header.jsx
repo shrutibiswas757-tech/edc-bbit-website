@@ -7,6 +7,20 @@ export default function Header({ activeSection = 'home' }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const drawerRef = useRef(null);
   const hamburgerRef = useRef(null);
+  const headerRef = useRef(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    const root = document.documentElement;
+    const updateHeight = () => root.style.setProperty('--masthead-height', header.offsetHeight + 'px');
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    updateHeight();
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--masthead-height');
+    };
+  }, []);
 
   useEffect(() => {
     const drawer = drawerRef.current;
@@ -29,7 +43,7 @@ export default function Header({ activeSection = 'home' }) {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header">
       <div className="institution-masthead">
         <div className="institution-identity">
           <a
@@ -195,20 +209,33 @@ export default function Header({ activeSection = 'home' }) {
                 <li><a href="#events">Events &amp; Reports</a></li>
               </ul>
             </li>
-            <li>
+            <li className="nav-team-menu">
               <a
                 href="#team"
-                className={`nav-link${
+                className={`nav-link nav-team-trigger${
                   ['team', 'alumni-section'].includes(activeSection) ? ' active' : ''
                 }`}
+                aria-haspopup="true"
+                aria-controls="team-submenu"
               >
                 Team
+                <svg
+                  className="nav-chevron"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
               </a>
-            </li>
-            <li>
-              <Link to="/alumni" className="nav-link">
-                Alumni
-              </Link>
+              <ul className="nav-submenu" id="team-submenu">
+                <li><a href="#team">Team</a></li>
+                <li><Link to="/alumni">Alumni</Link></li>
+              </ul>
             </li>
             <li>
               <Link to="/admin" className="nav-link">
@@ -312,15 +339,17 @@ export default function Header({ activeSection = 'home' }) {
               </li>
             </ul>
           </li>
-          <li>
+          <li className="mobile-nav-group">
             <a href="#team" className="mobile-nav-link" onClick={closeMenu}>
               Core Team &amp; Organizers
             </a>
-          </li>
-          <li>
-            <Link to="/alumni" className="mobile-nav-link" onClick={closeMenu}>
-              Alumni &amp; Former Members
-            </Link>
+            <ul className="mobile-nav-sub-links">
+              <li>
+                <Link to="/alumni" className="mobile-nav-link" onClick={closeMenu}>
+                  Alumni &amp; Former Members
+                </Link>
+              </li>
+            </ul>
           </li>
           <li>
             <Link to="/admin" className="mobile-nav-link" onClick={closeMenu}>

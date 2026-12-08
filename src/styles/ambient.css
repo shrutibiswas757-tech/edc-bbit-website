@@ -1,0 +1,179 @@
+:root {
+  --ambient-base: #fdfeff;
+  --ambient-pink: #fbd5e8;
+  --ambient-blue: #cfe3ff;
+  --ambient-green: #cdf5da;
+  --ambient-orange: #fde0c2;
+  --ambient-dots: rgba(54, 74, 113, .36);
+  --ambient-blue-ink: 37, 99, 235;
+  --ambient-white-rgb: 255, 255, 255;
+  --pane-fill: rgba(255, 255, 255, .58);
+  --pane-fallback: rgba(255, 255, 255, .9);
+  --pane-edge: rgba(255, 255, 255, .9);
+  --pane-shadow: 0 8px 28px rgba(31, 38, 135, .09), inset 0 1px 0 #fff;
+}
+
+html body:has(.ambient-background) { background: var(--ambient-base); }
+body:has(.ambient-background)::before,
+body:has(.ambient-background)::after { content: none; }
+
+.ambient-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ambient-base);
+}
+
+.ambient-background > i {
+  position: absolute;
+  z-index: -2;
+  width: clamp(280px, 52vw, 850px);
+  height: clamp(260px, 56vh, 640px);
+  border-radius: 50%;
+  opacity: .85;
+  filter: blur(46px);
+  animation: ambient-drift var(--period) ease-in-out infinite alternate;
+}
+.ambient-background > i:nth-child(1) { top: -13%; left: -10%; background: var(--ambient-pink); --period: 21s; }
+.ambient-background > i:nth-child(2) { top: -12%; right: -8%; background: var(--ambient-blue); --period: 24s; animation-direction: alternate-reverse; }
+.ambient-background > i:nth-child(3) { bottom: -13%; left: -10%; background: var(--ambient-green); --period: 18s; }
+.ambient-background > i:nth-child(4) { bottom: -13%; right: -11%; background: var(--ambient-orange); --period: 23s; animation-direction: alternate-reverse; }
+.ambient-background[data-paused] i { animation-play-state: paused; }
+#root:has(> .ambient-background) { isolation: isolate; }
+.ambient-background > .aurora-blobs { z-index: -2; }
+.ambient-background[data-paused] .aurora-blobs i { animation-play-state: paused; }
+.ambient-background canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+@keyframes ambient-drift {
+  from { transform: translate(-3%, -4%); }
+  to { transform: translate(7%, 6%); }
+}
+@media (max-width: 767px) {
+  .ambient-background > i, .ambient-background .aurora-blobs i { filter: blur(36px); }
+  .ambient-background > i:nth-child(n+3), .ambient-background .aurora-blobs i:nth-child(n+3) { display: none; }
+  .ambient-background > i:nth-child(2) { top: auto; bottom: -10%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-background > i, .ambient-background .aurora-blobs i { animation: none; }
+}
+
+/* Preserve border widths, existing radii, and the selected calendar filter. */
+#root:has(.ambient-background) :is(
+  .site-header, .topbar, .feature-box, .faculty-card, .initiative-card,
+  .event-card, .team-card, .faq-item, .contact-card-box, .speaker-directory,
+  .member-card, .activity-card, .calendar-detail-dialog, .calendar-category-card:not(.is-active)
+) {
+  background: var(--pane-fallback);
+  border-color: var(--pane-edge);
+  box-shadow: var(--pane-shadow);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #root:has(.ambient-background) :is(
+    .site-header, .topbar, .feature-box, .faculty-card, .initiative-card,
+    .event-card, .team-card, .faq-item, .contact-card-box, .speaker-directory,
+    .member-card, .activity-card, .calendar-detail-dialog, .calendar-category-card:not(.is-active)
+  ) {
+    background: var(--pane-fill);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+}
+
+
+/* Keep the page scrollbar native so dragging and keyboard scrolling still work. */
+html:has(.ambient-background) {
+  --rail-orange: #f97316;
+  --rail-track: #fff;
+  --rail-pink: #e93d93;
+  --rail-blue: #5264e5;
+  scrollbar-gutter: stable;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  html:has(.ambient-background)::-webkit-scrollbar {
+    width: 12px;
+    background: var(--rail-track);
+  }
+  html:has(.ambient-background)::-webkit-scrollbar-track {
+    background: var(--rail-track);
+    box-shadow: none;
+  }
+  html:has(.ambient-background)::-webkit-scrollbar-thumb {
+    border: solid transparent;
+    border-width: 2px;
+    border-radius: 16px;
+    background: linear-gradient(var(--rail-orange), var(--rail-pink) 48%, var(--rail-blue)) padding-box;
+  }
+  html:has(.ambient-background)::-webkit-scrollbar-thumb:hover {
+    border-width: 1px;
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  html:has(.ambient-background) {
+    scrollbar-color: var(--rail-orange) var(--rail-track);
+  }
+}
+
+/* Enrich the existing aurora without putting a tint over text or photographs. */
+.ambient-background .aurora-blobs i {
+  opacity: .43;
+}
+.ambient-background {
+  background:
+    radial-gradient(ellipse at 12% 72%, rgb(106 195 255 / 14%), transparent 55%),
+    radial-gradient(ellipse at 91% 35%, rgb(244 128 203 / 16%), transparent 53%),
+    var(--ambient-base);
+}
+
+/* Show the shared canvas behind public section content, including the hero. */
+#root:has(> .ambient-background) > main:not(.admin-shell) > section:not(#join) {
+  background-color: transparent;
+}
+#root:has(> .ambient-background) > main > section:not(#join) > .container {
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#root:has(> .ambient-background) > main > #home.strip-hero {
+  background: linear-gradient(110deg, rgb(203 207 255 / 42%), rgb(210 244 255 / 36%) 60%, rgb(249 210 244 / 50%));
+}
+#root:has(> .ambient-background) > main > #join {
+  background-color: #101e39;
+}
+
+#root > .site-footer,
+body.alumni-page #root > footer {
+  color: #e2e9fa;
+  background:
+    radial-gradient(ellipse at 4% 0%, rgb(6 124 149 / 48%), transparent 45%),
+    radial-gradient(ellipse at 98% 95%, rgb(136 37 117 / 46%), transparent 53%),
+    linear-gradient(115deg, rgb(5 16 38 / 97%), rgb(20 16 53 / 96%));
+}
+#root > .site-footer::before { content: none; }
+#root > .site-footer :is(h4, h5) { color: #fff; }
+#root > .site-footer :is(p, .footer-bottom, .footer-links-list a) { color: #d6e1f5; }
+#root > .site-footer .footer-brand h4 span,
+body.alumni-page #root > footer a { color: #96e7ff; }
+#root > .site-footer :is(.btn-outline, .social-icon-btn) {
+  color: #f5f7ff;
+  border-color: #7688aa;
+  background: #202f4b;
+}
+#root > .site-footer a:hover,
+#root > .site-footer a:focus-visible { color: #ffbcdb; }
+
+
+/* Independent from OS scrollbar visibility; all pointer input passes through. */
+#root:has(> .ambient-background)::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: clamp(3px, .5vw, 9px);
+  background: var(--rail-orange, #f97316);
+  z-index: 9999;
+  pointer-events: none;
+}

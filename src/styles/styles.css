@@ -67,7 +67,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-body);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
   background-size: 24px 24px;
   min-height: 100vh;

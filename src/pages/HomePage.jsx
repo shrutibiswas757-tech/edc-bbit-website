@@ -1,3 +1,4 @@
+import AmbientBackground from '../components/AmbientBackground';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AboutSection from '../components/AboutSection';
 import AlumniSection from '../components/AlumniSection';
@@ -33,6 +34,7 @@ export default function HomePage() {
   const [homepage, setHomepage] = useState(HOMEPAGE_DEFAULTS);
   const [initiatives, setInitiatives] = useState(INITIAL_EDC_DATA.initiatives);
   const [events, setEvents] = useState(INITIAL_EDC_DATA.events);
+  const [speakers, setSpeakers] = useState(null);
   const [teamMembers, setTeamMembers] = useState(() =>
     deduplicateMembers(INITIAL_EDC_DATA.coreMembers)
   );
@@ -89,6 +91,7 @@ export default function HomePage() {
 
         if (Array.isArray(content.events)) setEvents(content.events);
         if (Array.isArray(content.initiatives)) setInitiatives(content.initiatives);
+        if (Array.isArray(content.speakers)) setSpeakers(content.speakers);
         if (content.homepage && typeof content.homepage === 'object' && !Array.isArray(content.homepage)) {
           setHomepage((prev) => ({ ...prev, ...content.homepage }));
         }
@@ -225,13 +228,7 @@ export default function HomePage() {
 
   return (
     <>
-      <div className="aurora-blobs" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
+      <AmbientBackground originalBlobs />
 
       <div ref={spotlightRef} className="cursor-spotlight" aria-hidden="true" />
 
@@ -244,12 +241,9 @@ export default function HomePage() {
         <AboutSection homepage={homepage} />
         <FacultySection />
         <InitiativesSection initiatives={initiatives} />
-        <CalendarSection baseEvents={events} />
+        <CalendarSection baseEvents={events} speakers={speakers} />
         <EventsSection events={events} />
-        <TeamSection
-          members={teamMembers}
-          onResetFilters={() => showToast('Team directory reset to defaults.', 'success')}
-        />
+        <TeamSection members={teamMembers} />
         <AlumniSection alumniMembers={alumniMembers} />
         <JoinSection />
         <FaqSection />

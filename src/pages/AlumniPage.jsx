@@ -1,3 +1,4 @@
+import AmbientBackground from '../components/AmbientBackground';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ALUMNI_ACTIVITIES, LEGACY_ALUMNI_ARCHIVE } from '../data/edcData';
@@ -56,6 +57,7 @@ export default function AlumniPage() {
 
   return (
     <>
+      <AmbientBackground />
       <header className="topbar">
         <div className="topbar-inner">
           <Link className="brand" to="/">

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preview:admin": "node scripts/preview.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

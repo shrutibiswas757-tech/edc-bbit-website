@@ -1,3 +1,4 @@
+import SpeakersPanel from './SpeakersPanel';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadCalendarEvents } from '../lib/supabase';
 
@@ -91,7 +92,7 @@ function seedPreviousEvents(baseEvents) {
   });
 }
 
-export default function CalendarSection({ baseEvents = [] }) {
+export default function CalendarSection({ baseEvents = [], speakers = null }) {
   const [managedEvents, setManagedEvents] = useState([]);
   const [view, setView] = useState('past');
   const [indexByView, setIndexByView] = useState({ upcoming: 0, past: 0 });
@@ -216,6 +217,7 @@ export default function CalendarSection({ baseEvents = [] }) {
 
   const hasCarousel = items.length > 1;
 
+
   return (
     <>
       <section id="event-calendar" className="calendar-section">
@@ -230,7 +232,7 @@ export default function CalendarSection({ baseEvents = [] }) {
             </p>
           </div>
 
-          <div className="calendar-tabs">
+              <div className="calendar-tabs">
             <button
               type="button"
               data-calendar-view="upcoming"
@@ -257,7 +259,7 @@ export default function CalendarSection({ baseEvents = [] }) {
             </button>
           </div>
 
-          <div id="calendar-categories" className="calendar-categories" aria-label="Event Categories">
+              <div id="calendar-categories" className="calendar-categories" aria-label="Event Categories">
             {viewEvents.length > 0 && (
               <>
                 <button
@@ -307,7 +309,9 @@ export default function CalendarSection({ baseEvents = [] }) {
             )}
           </div>
 
-          <div className="calendar-carousel" aria-label="Event announcements" ref={carouselRef}>
+          <div className="calendar-speaker-layout">
+            <div className="calendar-main-column">
+              <div className="calendar-carousel" aria-label="Event announcements" ref={carouselRef}>
             <button
               id="calendar-prev"
               className="calendar-arrow calendar-arrow-prev"
@@ -405,7 +409,7 @@ export default function CalendarSection({ baseEvents = [] }) {
             </button>
           </div>
 
-          <div id="calendar-dots" className="calendar-dots" aria-label="Choose event">
+              <div id="calendar-dots" className="calendar-dots" aria-label="Choose event">
             {hasCarousel &&
               items.map((_, index) => (
                 <button
@@ -417,6 +421,9 @@ export default function CalendarSection({ baseEvents = [] }) {
                   onClick={() => setIndexByView((prev) => ({ ...prev, [view]: index }))}
                 />
               ))}
+          </div>
+            </div>
+            <SpeakersPanel events={baseEvents} speakers={speakers} />
           </div>
         </div>
       </section>

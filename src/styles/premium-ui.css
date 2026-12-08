@@ -108,12 +108,14 @@ body:not(.alumni-page) {
 }
 
 .nav-about-menu,
-.nav-event-menu {
+.nav-event-menu,
+.nav-team-menu {
   position: relative;
 }
 
 .nav-about-trigger,
-.nav-event-trigger {
+.nav-event-trigger,
+.nav-team-trigger {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -126,7 +128,9 @@ body:not(.alumni-page) {
 .nav-about-menu:hover .nav-chevron,
 .nav-about-menu:focus-within .nav-chevron,
 .nav-event-menu:hover .nav-chevron,
-.nav-event-menu:focus-within .nav-chevron {
+.nav-event-menu:focus-within .nav-chevron,
+.nav-team-menu:hover .nav-chevron,
+.nav-team-menu:focus-within .nav-chevron {
   transform: rotate(180deg);
 }
 
@@ -154,7 +158,9 @@ body:not(.alumni-page) {
 .nav-about-menu:hover .nav-submenu,
 .nav-about-menu:focus-within .nav-submenu,
 .nav-event-menu:hover .nav-submenu,
-.nav-event-menu:focus-within .nav-submenu {
+.nav-event-menu:focus-within .nav-submenu,
+.nav-team-menu:hover .nav-submenu,
+.nav-team-menu:focus-within .nav-submenu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);

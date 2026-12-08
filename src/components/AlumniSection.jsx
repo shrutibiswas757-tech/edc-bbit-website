@@ -104,7 +104,7 @@ export default function AlumniSection({ alumniMembers = [] }) {
           <div className="team-actions-right">
             <div className="search-input-wrapper">
               <input
-                type="text"
+                type="search"
                 id="alumni-search-input"
                 placeholder="Search pioneer by name, role, dept..."
                 aria-label="Search alumni"
