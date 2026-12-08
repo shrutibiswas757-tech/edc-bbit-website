@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HOMEPAGE_DEFAULTS, INITIAL_EDC_DATA } from '../data/edcData';
+import { isFormerCoreMember, normalizeTeamRoster } from '../data/teamRoster';
 import BASE_SPEAKER_PROFILES from '../data/speakerProfiles.json';
 import {
   configured,
   deleteContactMessage,
   isFormerMember,
-  isPastVolunteerMember,
   loadCalendarEvents,
   loadContactMessages,
   loadContent,
@@ -21,6 +21,7 @@ import '../styles/admin.css';
 
 const TABS = [
   { id: 'members-panel', label: 'Core members' },
+  { id: 'volunteers-panel', label: 'Volunteers' },
   { id: 'speakers-panel', label: 'Speakers' },
   { id: 'events-panel', label: 'Events' },
   { id: 'calendar-panel', label: 'Event calendar' },
@@ -37,7 +38,6 @@ const EMPTY_MEMBER_FORM = {
   role: '',
   department: '',
   year: '',
-  category: '',
   photo: '',
   linkedin: '',
   github: '',
@@ -113,14 +113,11 @@ function fromStoredSpeakers(stored) {
   }));
 }
 
-function isPermanentMember(member) {
-  const roleText = `${member.role || ''} ${member.designation || ''} ${member.category || ''}`;
-  return /\b(core|permanent|lead developer)\b/i.test(roleText);
-}
-
 export default function AdminPage() {
   const [user, setUser] = useState(null);
   const [activeTab, setActiveTab] = useState('members-panel');
+  const isVolunteerTab = activeTab === 'volunteers-panel';
+  const rosterGroup = isVolunteerTab ? 'volunteer' : 'core';
 
   // Login state
   const [email, setEmail] = useState('');
@@ -233,22 +230,7 @@ export default function AdminPage() {
 
     setSpeakers(fromStoredSpeakers(loaded.speakers));
 
-    const storedMembers = Array.isArray(loaded.members) ? loaded.members : null;
-    const cleanedMembers = storedMembers
-      ? storedMembers.filter((m) => !isPastVolunteerMember(m))
-      : [...INITIAL_EDC_DATA.coreMembers];
-
-    const removedCount = storedMembers ? storedMembers.length - cleanedMembers.length : 0;
-    if (removedCount > 0) {
-      await saveContent('members', cleanedMembers);
-      setMembersMsg({
-        text: `Removed ${removedCount} Past Volunteer ${
-          removedCount === 1 ? 'member' : 'members'
-        } and saved the cleaned roster.`,
-        type: 'success',
-      });
-    }
-    setMembers(cleanedMembers);
+    setMembers(normalizeTeamRoster(loaded.members));
 
     await loadWorkflows();
   }, [loadWorkflows]);
@@ -334,7 +316,8 @@ export default function AdminPage() {
     e.preventDefault();
     try {
       const name = memberForm.name.trim();
-      const role = memberForm.role.trim();
+      const role = memberForm.role.trim() || (isVolunteerTab ? 'Volunteer' : 'Core Member');
+      if (!name) throw new Error('Enter a member name.');
       const photo = memberForm.photo.trim();
       const linkedin = memberForm.linkedin.trim();
       const github = memberForm.github.trim();
@@ -354,7 +337,8 @@ export default function AdminPage() {
         designation: role,
         department: memberForm.department.trim() || 'Engineering (BBIT)',
         year: memberForm.year.trim(),
-        category: memberForm.category.trim() || 'core',
+        teamGroup: rosterGroup,
+        category: isFormerMember(existing) ? 'core former' : rosterGroup,
         photo,
         linkedin,
         github,
@@ -392,7 +376,6 @@ export default function AdminPage() {
       role: member.role || member.designation || '',
       department: member.department || '',
       year: member.year || '',
-      category: member.category || '',
       photo: member.photo || '',
       linkedin: member.linkedin || '',
       github: member.github || '',
@@ -404,7 +387,7 @@ export default function AdminPage() {
   };
 
   const archiveMember = (member) => {
-    if (!isPermanentMember(member)) return;
+    if (member.teamGroup !== 'core' || isFormerMember(member)) return;
     if (
       !window.confirm(
         `Move ${member.name} to Former Members? Confirm they have passed out before continuing.`
@@ -418,10 +401,10 @@ export default function AdminPage() {
           ? {
               ...m,
               status: 'former',
-              category: `${m.category || 'core'} former`.trim(),
+              category: 'core former',
               formerMemberSince: new Date().getFullYear(),
               formerPreviousBadge: m.badge || null,
-              badge: m.name === 'Shruti Biswas' ? 'Former Lead Developer' : 'Former Core Member',
+              badge: m.leadDeveloper ? 'Former Lead Developer' : 'Former Core Member',
             }
           : m
       )
@@ -433,7 +416,7 @@ export default function AdminPage() {
   };
 
   const restoreFormerMember = (member) => {
-    if (!isFormerMember(member)) return;
+    if (!isFormerCoreMember(member)) return;
     setMembers((prev) =>
       prev.map((m) => {
         if (m.id !== member.id) return m;
@@ -802,8 +785,8 @@ export default function AdminPage() {
     }
   };
 
-  const currentMembersList = members.filter((m) => !isFormerMember(m));
-  const formerMembersList = members.filter(isFormerMember);
+  const currentMembersList = members.filter(m => m.teamGroup === rosterGroup && !isFormerMember(m));
+  const formerMembersList = members.filter(isFormerCoreMember);
 
   return (
     <main className="admin-shell">
@@ -892,7 +875,10 @@ export default function AdminPage() {
                 type="button"
                 role="tab"
                 aria-selected={activeTab === tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => {
+                  if (tab.id !== activeTab) setMemberForm(EMPTY_MEMBER_FORM);
+                  setActiveTab(tab.id);
+                }}
               >
                 {tab.label}
               </button>
@@ -900,9 +886,9 @@ export default function AdminPage() {
           </nav>
 
           {/* 1. Core Members Panel */}
-          {activeTab === 'members-panel' && (
-            <section id="members-panel" className="admin-panel admin-content-panel" role="tabpanel">
-              <h2>Core members</h2>
+          {(activeTab === 'members-panel' || isVolunteerTab) && (
+            <section id={activeTab} className="admin-panel admin-content-panel" role="tabpanel">
+              <h2>{isVolunteerTab ? 'Volunteers' : 'Core members'}</h2>
               <p className="admin-help">
                 Add or update the public team directory. Changes appear on the website after saving.
               </p>
@@ -924,7 +910,6 @@ export default function AdminPage() {
                 <label>
                   Role / designation{' '}
                   <input
-                    required
                     maxLength={100}
                     value={memberForm.role}
                     onChange={(e) => setMemberForm({ ...memberForm, role: e.target.value })}
@@ -945,15 +930,6 @@ export default function AdminPage() {
                     maxLength={40}
                     value={memberForm.year}
                     onChange={(e) => setMemberForm({ ...memberForm, year: e.target.value })}
-                  />
-                </label>
-                <label>
-                  Category{' '}
-                  <input
-                    placeholder="e.g. core 2nd"
-                    maxLength={60}
-                    value={memberForm.category}
-                    onChange={(e) => setMemberForm({ ...memberForm, category: e.target.value })}
                   />
                 </label>
                 <label>
@@ -1008,7 +984,7 @@ export default function AdminPage() {
                 </label>
                 <div className="full-width" style={{ display: 'flex', gap: '0.6rem' }}>
                   <button className="btn btn-primary btn-sm" type="submit">
-                    {memberForm.editId ? 'Update member' : 'Add member'}
+                    {memberForm.editId ? 'Update' : 'Add'} {isVolunteerTab ? 'volunteer' : 'core member'}
                   </button>
                   {memberForm.editId && (
                     <button
@@ -1034,7 +1010,7 @@ export default function AdminPage() {
                 </button>
               </div>
 
-              <h3>Current members</h3>
+              <h3>{isVolunteerTab ? 'Current volunteers' : 'Current core members'}</h3>
               <div id="member-list" className="admin-member-list" aria-live="polite">
                 {currentMembersList.length === 0 ? (
                   <p className="admin-help">No members in the roster yet.</p>
@@ -1052,7 +1028,7 @@ export default function AdminPage() {
                         <button type="button" onClick={() => beginMemberEdit(member)}>
                           Edit
                         </button>
-                        {isPermanentMember(member) && (
+                        {!isVolunteerTab && (
                           <button type="button" onClick={() => archiveMember(member)}>
                             Move to former
                           </button>
@@ -1062,6 +1038,7 @@ export default function AdminPage() {
                           className="danger"
                           onClick={() => {
                             setMembers((prev) => prev.filter((m) => m.id !== member.id));
+                            if (memberForm.editId === member.id) setMemberForm(EMPTY_MEMBER_FORM);
                             setMembersMsg({
                               text: 'Roster changed. Save the roster to publish these changes.',
                               type: '',
@@ -1076,52 +1053,56 @@ export default function AdminPage() {
                 )}
               </div>
 
-              <h3>Former members</h3>
-              <p className="admin-help">
-                After confirming a permanent member has passed out, move them here. Saving the
-                roster publishes them in the Former Members section.
-              </p>
-              <div id="former-member-list" className="admin-member-list" aria-live="polite">
-                {formerMembersList.length === 0 ? (
-                  <p className="admin-help">No former core members have been added yet.</p>
-                ) : (
-                  formerMembersList.map((member) => (
-                    <div key={member.id} className="admin-member-row">
-                      <div>
-                        <strong>{member.name}</strong>
-                        <span>
-                          {member.role || member.designation || 'Member'}
-                          {member.year ? ` · ${member.year}` : ''}
-                          {member.formerMemberSince
-                            ? ` · Former since ${member.formerMemberSince}`
-                            : ''}
-                        </span>
+              {!isVolunteerTab && <>
+                <h3>Former members</h3>
+                <p className="admin-help">
+                  After confirming a core member has passed out, move them here. Saving the
+                  roster publishes them in the Former Members section.
+                </p>
+                <div id="former-member-list" className="admin-member-list" aria-live="polite">
+                  {formerMembersList.length === 0 ? (
+                    <p className="admin-help">No former core members have been added yet.</p>
+                  ) : (
+                    formerMembersList.map((member) => (
+                      <div key={member.id} className="admin-member-row">
+                        <div>
+                          <strong>{member.name}</strong>
+                          <span>
+                            {member.role || member.designation || 'Member'}
+                            {member.year ? ` · ${member.year}` : ''}
+                            {member.formerMemberSince
+                              ? ` · Former since ${member.formerMemberSince}`
+                              : ''}
+                          </span>
+                        </div>
+                        <div className="admin-row-actions">
+                          <button type="button" onClick={() => beginMemberEdit(member)}>
+                            Edit
+                          </button>
+                          <button type="button" onClick={() => restoreFormerMember(member)}>
+                            Return to current
+                          </button>
+                          <button
+                            type="button"
+                            className="danger"
+                            onClick={() => {
+                              setMembers((prev) => prev.filter((m) => m.id !== member.id));
+                            if (memberForm.editId === member.id) setMemberForm(EMPTY_MEMBER_FORM);
+                              setMembersMsg({
+                                text: 'Roster changed. Save the roster to publish these changes.',
+                                type: '',
+                              });
+                            }}
+                          >
+                            Remove
+                          </button>
+                        </div>
                       </div>
-                      <div className="admin-row-actions">
-                        <button type="button" onClick={() => beginMemberEdit(member)}>
-                          Edit
-                        </button>
-                        <button type="button" onClick={() => restoreFormerMember(member)}>
-                          Return to current
-                        </button>
-                        <button
-                          type="button"
-                          className="danger"
-                          onClick={() => {
-                            setMembers((prev) => prev.filter((m) => m.id !== member.id));
-                            setMembersMsg({
-                              text: 'Roster changed. Save the roster to publish these changes.',
-                              type: '',
-                            });
-                          }}
-                        >
-                          Remove
-                        </button>
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
+                    ))
+                  )}
+                </div>
+
+              </>}
 
               {membersMsg.text && (
                 <p

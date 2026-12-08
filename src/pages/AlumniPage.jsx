@@ -2,7 +2,8 @@ import AmbientBackground from '../components/AmbientBackground';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ALUMNI_ACTIVITIES, LEGACY_ALUMNI_ARCHIVE } from '../data/edcData';
-import { isFormerMember, isPastVolunteerMember, loadContent } from '../lib/supabase';
+import { isFormerCoreMember, normalizeTeamRoster } from '../data/teamRoster';
+import { loadContent } from '../lib/supabase';
 import { getInitials, getSafeUrl } from '../lib/url';
 import '../styles/alumni.css';
 
@@ -41,7 +42,7 @@ export default function AlumniPage() {
         if (!active) return;
         const list = Array.isArray(content.members) ? content.members : [];
         setFormerMembers(
-          list.filter((member) => isFormerMember(member) && !isPastVolunteerMember(member))
+          normalizeTeamRoster(list).filter(isFormerCoreMember)
         );
       } catch (error) {
         console.error('Could not load former EDC members:', error);

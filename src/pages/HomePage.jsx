@@ -17,7 +17,8 @@ import PhotoStrip from '../components/PhotoStrip';
 import ScrollTopButton from '../components/ScrollTopButton';
 import TeamSection from '../components/TeamSection';
 import { HOMEPAGE_DEFAULTS, INITIAL_EDC_DATA } from '../data/edcData';
-import { isFormerMember, isPastVolunteerMember, loadApprovedMembers, loadContent } from '../lib/supabase';
+import { DEFAULT_TEAM_ROSTER, isFormerCoreMember, normalizeTeamRoster } from '../data/teamRoster';
+import { isPastVolunteerMember, loadApprovedMembers, loadContent } from '../lib/supabase';
 
 function deduplicateMembers(members) {
   const seen = new Set();
@@ -36,7 +37,7 @@ export default function HomePage() {
   const [events, setEvents] = useState(INITIAL_EDC_DATA.events);
   const [speakers, setSpeakers] = useState(null);
   const [teamMembers, setTeamMembers] = useState(() =>
-    deduplicateMembers(INITIAL_EDC_DATA.coreMembers)
+    deduplicateMembers(DEFAULT_TEAM_ROSTER)
   );
   const [alumniMembers, setAlumniMembers] = useState(INITIAL_EDC_DATA.alumniMembers);
   const [activeSection, setActiveSection] = useState('home');
@@ -96,10 +97,11 @@ export default function HomePage() {
           setHomepage((prev) => ({ ...prev, ...content.homepage }));
         }
         if (Array.isArray(content.members)) {
-          setTeamMembers(deduplicateMembers(content.members));
+          const roster = normalizeTeamRoster(content.members);
+          setTeamMembers(deduplicateMembers(roster));
           setAlumniMembers([
             ...(INITIAL_EDC_DATA.alumniMembers || []),
-            ...content.members.filter(isFormerMember),
+            ...roster.filter(isFormerCoreMember),
           ]);
         }
       } catch (error) {
