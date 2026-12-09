@@ -98,3 +98,57 @@
   html { scroll-behavior: auto !important; }
   #root .mobile-nav-drawer { transition: none; }
 }
+
+/* Keep the institutional identity and navigation in two compact rows. */
+.site-header .institution-masthead { min-height: 0; padding-block: 2px; }
+.site-header .institution-copy { gap: 0; line-height: 1.12; }
+.site-header .institution-logo-link { width: 46px; height: 46px; flex-basis: 46px; }
+.site-header .institution-mark { min-height: 42px; padding: 2px; }
+.site-header .institution-mark img { height: 36px; }
+.site-header .nav-container { height: 44px; min-height: 44px; }
+html:has(.site-header) { scroll-padding-top: calc(var(--masthead-height, 108px) + 8px); }
+#root .footer-brand h4 .footer-edc-logo {
+  display: inline-block;
+  background: white;
+  border-radius: 6px;
+  mix-blend-mode: normal;
+  opacity: 1;
+  filter: none;
+}
+
+#events .event-card { padding: 0; min-height: 0; gap: 0; }
+#events .event-image-wrap { height: clamp(90px, 9vw, 124px); }
+#events .event-content-body { padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+#events :is(.event-date-venue, .event-title, .event-description, .event-card-actions) { margin: 0; }
+#events .event-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.35;
+}
+#events .event-card-actions { flex-wrap: wrap; }
+#events .event-title { font-size: 1.05rem; line-height: 1.25; }
+
+#edc-universe .universe-shell { width: min(100%, 1200px); margin-inline: auto; }
+#edc-universe .universe-stage { width: 100%; max-width: 100%; margin: 0; height: 300px; }
+#edc-universe .universe-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+#edc-universe .universe-detail-actions .btn-outline { color: #fff; border-color: #9fafd4; }
+@media (min-width: 900px) {
+  #edc-universe .universe-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+    grid-template-areas: "hint hint" "orbit detail" "legend detail";
+    align-items: center;
+    gap: 8px 20px;
+  }
+  #edc-universe .universe-topline { grid-area: hint; }
+  #edc-universe .universe-stage { grid-area: orbit; }
+  #edc-universe .universe-detail { grid-area: detail; width: 100%; margin: 0; min-width: 0; }
+  #edc-universe .universe-legend { grid-area: legend; margin: 0; }
+}
+@media (max-width: 600px) {
+  #edc-universe .universe-stage { height: 400px; }
+  .site-header .institution-logo-link { width: 44px; height: 44px; flex-basis: 44px; }
+}

@@ -29,7 +29,10 @@
 .roster-card { position: relative; width: 158px; padding: 15px 8px; text-align: center; transition: transform .2s, opacity .2s; }
 .roster-card {
   border-color: hsl(var(--member-hue) 54% 42%);
-  background: linear-gradient(155deg, hsl(var(--member-hue) 52% 29%), hsl(var(--member-hue) 49% 19%));
+  background:
+    radial-gradient(ellipse at 15% 0%, hsl(calc(var(--member-hue) + 42) 74% 77% / 85%), transparent 57%),
+    radial-gradient(ellipse at 90% 30%, hsl(calc(var(--member-hue) - 28) 70% 68% / 70%), transparent 54%),
+    linear-gradient(155deg, hsl(var(--member-hue) 52% 47%), hsl(var(--member-hue) 52% 27%) 90%);
   color: #fff;
 }
 .team-roster .roster-card small { color: #f3f5fa; }
@@ -66,6 +69,8 @@
   margin-top: 1rem;
 }
 .roster-side-panels > .roster-panel { margin-top: 0; }
+.roster-side-panels .roster-developer { margin-inline: auto; }
+.roster-side-panels .roster-panel h3 { text-align: center; }
 .roster-side-panels[data-has-developer="false"] { grid-template-columns: minmax(0, 420px); }
 @media (max-width: 767px) {
   .roster-side-panels { grid-template-columns: minmax(0, 1fr); }
