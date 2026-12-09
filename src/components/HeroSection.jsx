@@ -60,7 +60,8 @@ export default function HeroSection({ homepage }) {
       </div>
 
       <div className="strip-hero-mark" aria-label="EDC BBIT identity">
-        <div className="edc-mark-copy">
+        <picture className="edc-mark-copy">
+          <source media="(max-width: 767px)" srcSet={assetUrl('assets/images/edc-logo-mobile.webp')} type="image/webp" />
           <img
             className="edc-mark-logo"
             src={assetUrl('assets/images/edc-logo-bold.png')}
@@ -70,7 +71,7 @@ export default function HeroSection({ homepage }) {
             decoding="async"
             fetchPriority="high"
           />
-        </div>
+        </picture>
       </div>
 
       <a

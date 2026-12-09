@@ -154,6 +154,40 @@ html:has(.site-header) { scroll-padding-top: calc(var(--masthead-height, 108px) 
 }
 
 .drawer-institution, .drawer-location, .drawer-contact { display: none; }
+@media (max-width: 900px) {
+  #root .calendar-speaker-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  #root .hero-scroll-cue { min-width: 44px; justify-content: center; }
+  #edc-universe .universe-stage .universe-node {
+    max-width: min(125px, 40%);
+    left: clamp(min(70px, 22%), var(--planet-x, 50%), calc(100% - min(70px, 22%))) !important;
+  }
+  #root .calendar-carousel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+    padding-inline: 0;
+  }
+  #root .calendar-stack {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    height: auto;
+    margin-inline-end: 12px;
+  }
+  #root .calendar-stack-card.stack-layer-0 { position: relative; height: auto; }
+  #root .calendar-stack-content { height: auto; }
+  #root .calendar-stack-footer { flex-wrap: wrap; gap: 4px 12px; }
+  #root .calendar-arrow {
+    position: static;
+    grid-row: 2;
+    transform: none;
+    width: 44px;
+    height: 44px;
+  }
+  #root .calendar-arrow-prev { justify-self: end; }
+  #root .calendar-arrow-next { justify-self: start; }
+}
 @media (max-width: 960px) {
   .drawer-institution {
     display: grid;
