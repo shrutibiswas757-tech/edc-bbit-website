@@ -1,6 +1,7 @@
 import SpeakersPanel from './SpeakersPanel';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadCalendarEvents } from '../lib/supabase';
+import { calendarToday, upcomingEvents } from '../lib/upcomingCalendar';
 
 const CATEGORY_NAMES = {
   competitions: 'Competitions & Hackathons',
@@ -16,8 +17,12 @@ const CATEGORY_ICONS = {
   general: '◇',
 };
 
-function startOf(event) {
-  return new Date(`${event.startDate}T${event.startTime || '00:00'}`);
+function occurrenceKey(event) {
+  return event.id + '/' + event.startDate;
+}
+
+function isAwarenessDay(event) {
+  return event.category === 'Awareness day' && /^00:00(?::00)?$/.test(event.startTime);
 }
 
 function endOf(event) {
@@ -94,6 +99,8 @@ function seedPreviousEvents(baseEvents) {
 
 export default function CalendarSection({ baseEvents = [], speakers = null }) {
   const [managedEvents, setManagedEvents] = useState([]);
+  const [today, setToday] = useState(calendarToday);
+  const [upcomingKey, setUpcomingKey] = useState(null);
   const [view, setView] = useState('past');
   const [indexByView, setIndexByView] = useState({ upcoming: 0, past: 0 });
   const [categoryByView, setCategoryByView] = useState({ upcoming: 'all', past: 'all' });
@@ -140,10 +147,17 @@ export default function CalendarSection({ baseEvents = [], speakers = null }) {
 
   useEffect(() => {
     refresh();
-    const intervalId = window.setInterval(() => {
+    const check = () => {
+      setToday(calendarToday());
       if (!document.hidden) refresh();
-    }, 60000);
-    return () => window.clearInterval(intervalId);
+    };
+    const onVisibility = () => { if (!document.hidden) check(); };
+    const intervalId = window.setInterval(check, 60000);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [refresh]);
 
   const allEvents = useMemo(() => {
@@ -157,8 +171,8 @@ export default function CalendarSection({ baseEvents = [], speakers = null }) {
     const published = allEvents.filter((event) => event.published !== false);
     return view === 'past'
       ? published.filter((event) => endOf(event) < now).sort((a, b) => endOf(b) - endOf(a))
-      : published.filter((event) => endOf(event) >= now).sort((a, b) => startOf(a) - startOf(b));
-  }, [allEvents, view]);
+      : upcomingEvents(published, today);
+  }, [allEvents, view, today]);
 
   const categoryCounts = useMemo(() => {
     const counts = new Map();
@@ -169,14 +183,23 @@ export default function CalendarSection({ baseEvents = [], speakers = null }) {
     return [...counts.entries()];
   }, [viewEvents]);
 
-  const activeCategory = categoryByView[view];
+  const requestedCategory = categoryByView[view];
+  const activeCategory = view === 'upcoming' && !categoryCounts.some(([key]) => key === requestedCategory)
+    ? 'all' : requestedCategory;
 
   const items = useMemo(() => {
     if (activeCategory === 'all') return viewEvents;
     return viewEvents.filter((event) => (event.category || 'general') === activeCategory);
   }, [viewEvents, activeCategory]);
 
-  const currentIndex = items.length ? Math.min(indexByView[view], items.length - 1) : 0;
+  const currentIndex = view === 'upcoming'
+    ? Math.max(0, items.findIndex(event => occurrenceKey(event) === upcomingKey))
+    : Math.max(0, Math.min(indexByView.past, items.length - 1));
+
+  const selectIndex = index => {
+    if (view === 'upcoming') setUpcomingKey(occurrenceKey(items[index]));
+    else setIndexByView(prev => ({ ...prev, past: index }));
+  };
 
   const move = (direction) => {
     if (items.length < 2 || busyRef.current) return;
@@ -185,10 +208,7 @@ export default function CalendarSection({ baseEvents = [], speakers = null }) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.setTimeout(
       () => {
-        setIndexByView((prev) => ({
-          ...prev,
-          [view]: (currentIndex + direction + items.length) % items.length,
-        }));
+        selectIndex((currentIndex + direction + items.length) % items.length);
         setAnimDirection(null);
         busyRef.current = false;
       },
@@ -272,6 +292,7 @@ export default function CalendarSection({ baseEvents = [], speakers = null }) {
                   aria-pressed={activeCategory === 'all'}
                   onClick={() => {
                     setCategoryByView((prev) => ({ ...prev, [view]: 'all' }));
+                    if (view === 'upcoming') setUpcomingKey(null);
                     setIndexByView((prev) => ({ ...prev, [view]: 0 }));
                   }}
                 >
@@ -293,6 +314,7 @@ export default function CalendarSection({ baseEvents = [], speakers = null }) {
                     aria-pressed={activeCategory === key}
                     onClick={() => {
                       setCategoryByView((prev) => ({ ...prev, [view]: key }));
+                      if (view === 'upcoming') setUpcomingKey(null);
                       setIndexByView((prev) => ({ ...prev, [view]: 0 }));
                     }}
                   >
@@ -352,11 +374,11 @@ export default function CalendarSection({ baseEvents = [], speakers = null }) {
               }}
             >
               {stackCards.length === 0 ? (
-                <div className="calendar-empty">No events yet</div>
+                <div className="calendar-empty">{view === 'upcoming' ? 'No upcoming events right now. Check back soon.' : 'No events yet'}</div>
               ) : (
                 stackCards.map(({ event, offset }) => {
                   const date = dateLabel(event.startDate);
-                  const time = event.startTime
+                  const time = event.startTime && !(view === 'upcoming' && isAwarenessDay(event))
                     ? new Intl.DateTimeFormat('en-US', {
                         hour: 'numeric',
                         minute: '2-digit',
@@ -418,7 +440,7 @@ export default function CalendarSection({ baseEvents = [], speakers = null }) {
                   className={`calendar-dot${index === currentIndex ? ' is-active' : ''}`}
                   aria-label={`Show event ${index + 1}`}
                   aria-current={index === currentIndex ? 'true' : 'false'}
-                  onClick={() => setIndexByView((prev) => ({ ...prev, [view]: index }))}
+                  onClick={() => selectIndex(index)}
                 />
               ))}
           </div>
@@ -449,10 +471,11 @@ export default function CalendarSection({ baseEvents = [], speakers = null }) {
         {selectedEvent && (
           <>
             <p id="calendar-detail-date" className="calendar-dialog-date">
-              {`${dateLabel(selectedEvent.startDate)} · ${selectedEvent.startTime || 'Time TBA'}`}
+              {view === 'upcoming' && isAwarenessDay(selectedEvent) ? dateLabel(selectedEvent.startDate)
+                : `${dateLabel(selectedEvent.startDate)} · ${selectedEvent.startTime || 'Time TBA'}`}
             </p>
             <h2 id="calendar-detail-title">{selectedEvent.title}</h2>
-            <p id="calendar-detail-venue" className="calendar-dialog-venue">
+            <p id="calendar-detail-venue" className="calendar-dialog-venue" hidden={view === 'upcoming' && isAwarenessDay(selectedEvent) && !selectedEvent.venue}>
               {selectedEvent.venue || 'BBIT Campus'}
             </p>
             <div id="calendar-detail-description">

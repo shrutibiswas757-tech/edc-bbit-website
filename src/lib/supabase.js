@@ -190,6 +190,7 @@ export async function loadCalendarEvents(includeUnpublished = false) {
     id: event.id,
     title: event.title,
     startDate: event.start_date,
+    repeatYearly: event.repeat_yearly === true,
     startTime: event.start_time,
     endDate: event.end_date,
     endTime: event.end_time,
