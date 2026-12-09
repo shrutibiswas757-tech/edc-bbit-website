@@ -28,14 +28,13 @@
 }
 .roster-card { position: relative; width: 158px; padding: 15px 8px; text-align: center; transition: transform .2s, opacity .2s; }
 .roster-card {
-  border-color: hsl(var(--member-hue) 54% 42%);
+  border-color: hsl(var(--member-hue) 50% 73%);
   background:
-    radial-gradient(ellipse at 15% 0%, hsl(calc(var(--member-hue) + 42) 74% 77% / 85%), transparent 57%),
-    radial-gradient(ellipse at 90% 30%, hsl(calc(var(--member-hue) - 28) 70% 68% / 70%), transparent 54%),
-    linear-gradient(155deg, hsl(var(--member-hue) 52% 47%), hsl(var(--member-hue) 52% 27%) 90%);
-  color: #fff;
+    radial-gradient(ellipse at 15% 0%, hsl(calc(var(--member-hue) + 42) 80% 90% / 85%), transparent 57%),
+    radial-gradient(ellipse at 90% 30%, hsl(calc(var(--member-hue) - 28) 76% 84% / 70%), transparent 54%),
+    linear-gradient(155deg, hsl(var(--member-hue) 72% 94%), hsl(var(--member-hue) 64% 84%) 90%);
 }
-.team-roster .roster-card small { color: #f3f5fa; }
+.team-roster .roster-card small { color: #34445d; }
 .roster-card .roster-initials {
   background: hsl(var(--member-hue) 69% 85%);
   color: hsl(var(--member-hue) 60% 27%);
