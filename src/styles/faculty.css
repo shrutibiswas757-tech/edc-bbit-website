@@ -1,7 +1,20 @@
 #faculty { padding-block: 48px !important; }
-#faculty > .container { padding-block: 0 !important; }
-#faculty .section-header { margin-bottom: 16px !important; }
-#faculty .faculty-duo { max-width: 570px; margin-inline: auto; }
+#faculty > .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding-block: 0 !important;
+}
+#faculty .section-header {
+  min-width: 0;
+  margin: 0 !important;
+  text-align: left;
+}
+#faculty .section-header::after { left: 0; transform: none; }
+#faculty .section-title { font-size: clamp(22px, 2.2vw, 26px); }
+#faculty .section-desc { margin-inline: 0; color: #475569; }
+#faculty .faculty-duo { min-width: 0; }
 #faculty .faculty-portraits {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -30,7 +43,7 @@
 }
 #faculty .faculty-caption {
   position: absolute;
-  inset: auto 8px 8px;
+  inset: auto 10px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -50,8 +63,8 @@
     backdrop-filter: blur(10px);
   }
 }
-#faculty .faculty-caption strong { display: block; font-size: 12px; font-weight: 500; }
-#faculty .faculty-caption small { display: block; font-size: 11px; color: #475569; }
+#faculty .faculty-caption strong { display: block; font-size: 14px; font-weight: 500; }
+#faculty .faculty-caption small { display: block; font-size: 12px; color: #475569; }
 #faculty .faculty-caption svg { flex: none; transition: transform 180ms ease; }
 #faculty .faculty-portrait[aria-expanded="true"] { box-shadow: 0 0 0 2px #2563eb; }
 #faculty .faculty-portrait[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -91,11 +104,14 @@
 #faculty .faculty-dept { color: #475569; }
 #faculty .faculty-bio { margin-block: 8px; }
 @media (min-width: 768px) {
-  #faculty .faculty-duo[data-many="true"] { max-width: 860px; }
+  #faculty > .container { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; }
+  #faculty .faculty-portraits { gap: 14px; }
   #faculty [data-many="true"] .faculty-portraits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
   #faculty { padding-block: 32px !important; }
+  #root #faculty > .container { width: 100%; padding-inline: 16px; }
+  #root #faculty .section-title { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #faculty .faculty-portrait, #faculty .faculty-caption svg, #faculty-details { transition: none; }
