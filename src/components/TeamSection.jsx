@@ -84,7 +84,7 @@ export default function TeamSection({ members = DEFAULT_TEAM_ROSTER }) {
             <article className="roster-developer">
               <Portrait member={developer} />
               <div>
-                <span className="developer-role">Developer Lead</span>
+                <span className="developer-role">Developer</span>
                 <h4>{developer.name}</h4><small>{memberStudy(developer)}</small>
                 <div className="developer-links">
                   {[[developer.linkedin, 'LinkedIn', LinkedInIcon], [developer.github, 'GitHub', GitHubIcon]].map(([url, label, Icon]) => {
