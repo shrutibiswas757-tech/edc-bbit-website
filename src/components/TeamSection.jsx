@@ -29,7 +29,13 @@ export default function TeamSection({ members = DEFAULT_TEAM_ROSTER }) {
   return (
     <section id="team" className="team-section">
       <div className="container team-roster">
-        <div className="section-header"><h2 className="section-title">Our <span className="text-gradient">Team</span></h2></div>
+        <div className="section-header">
+          <h2 className="section-title">Our <span className="text-gradient">Team</span></h2>
+          <p className="section-desc">
+            Meet the students who organize EDC BBIT’s events, build this website, and volunteer
+            at workshops and competitions across campus.
+          </p>
+        </div>
         {core.length > 0 && <section className="roster-panel" aria-labelledby="core-members-heading">
           <div className="roster-heading">
             <h3 id="core-members-heading">Core Members</h3>
