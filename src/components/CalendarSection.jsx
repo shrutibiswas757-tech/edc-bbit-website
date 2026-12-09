@@ -101,7 +101,7 @@ export default function CalendarSection({ baseEvents = [], speakers = null }) {
   const [managedEvents, setManagedEvents] = useState([]);
   const [today, setToday] = useState(calendarToday);
   const [upcomingKey, setUpcomingKey] = useState(null);
-  const [view, setView] = useState('past');
+  const [view, setView] = useState('upcoming');
   const [indexByView, setIndexByView] = useState({ upcoming: 0, past: 0 });
   const [categoryByView, setCategoryByView] = useState({ upcoming: 'all', past: 'all' });
   const [animDirection, setAnimDirection] = useState(null); // 'next' | 'prev' | null
