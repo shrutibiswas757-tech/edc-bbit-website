@@ -1,7 +1,7 @@
 import SpeakersPanel from './SpeakersPanel';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadCalendarEvents } from '../lib/supabase';
-import { calendarToday, upcomingEvents } from '../lib/upcomingCalendar';
+import { calendarToday, pastEvents, upcomingEvents } from '../lib/upcomingCalendar';
 
 const CATEGORY_NAMES = {
   competitions: 'Competitions & Hackathons',
@@ -23,10 +23,6 @@ function occurrenceKey(event) {
 
 function isAwarenessDay(event) {
   return event.category === 'Awareness day' && /^00:00(?::00)?$/.test(event.startTime);
-}
-
-function endOf(event) {
-  return new Date(`${event.endDate || event.startDate}T${event.endTime || '23:59'}`);
 }
 
 function dateLabel(value) {
@@ -167,10 +163,9 @@ export default function CalendarSection({ baseEvents = [], speakers = null }) {
   }, [managedEvents, baseEvents]);
 
   const viewEvents = useMemo(() => {
-    const now = new Date();
     const published = allEvents.filter((event) => event.published !== false);
     return view === 'past'
-      ? published.filter((event) => endOf(event) < now).sort((a, b) => endOf(b) - endOf(a))
+      ? pastEvents(published, today)
       : upcomingEvents(published, today);
   }, [allEvents, view, today]);
 

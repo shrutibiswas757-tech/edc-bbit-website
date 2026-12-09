@@ -9,28 +9,45 @@ export function calendarToday(now = Date.now()) {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-function upcomingOccurrence(event, today) {
-  const end = event.endDate || event.startDate;
-  if (end >= today) return event;
-  if (!event.repeatYearly) return null;
+function finalDay(event) {
+  return event.endDate || event.startDate;
+}
 
-  const originalYear = Number(end.slice(0, 4));
-  const duration = Date.parse(end) - Date.parse(event.startDate);
-  if (!Number.isFinite(duration)) return null;
-  for (let year = Number(today.slice(0, 4)); year <= 9999; year++) {
-    const startYear = Number(event.startDate.slice(0, 4)) + year - originalYear;
-    const startDate = String(startYear) + event.startDate.slice(4);
+function* occurrences(event) {
+  yield event;
+  if (!event.repeatYearly) return;
+
+  const duration = Date.parse(finalDay(event)) - Date.parse(event.startDate);
+  if (!Number.isFinite(duration)) return;
+  for (let year = Number(event.startDate.slice(0, 4)) + 1; year <= 9999; year++) {
+    const startDate = String(year).padStart(4, '0') + event.startDate.slice(4);
     const start = new Date(startDate + 'T00:00:00Z');
     // February 29 recurs in the next year that actually has that date.
     if (start.getUTCDate() !== Number(startDate.slice(-2))) continue;
     const endDate = new Date(start.getTime() + duration).toISOString().slice(0, 10);
-    if (endDate >= today) return { ...event, startDate, endDate };
+    yield { ...event, startDate, endDate };
   }
-  return null;
 }
 
 export function upcomingEvents(events, today) {
-  return events.map(event => upcomingOccurrence(event, today)).filter(Boolean)
+  return events.flatMap(event => {
+    for (const occurrence of occurrences(event)) {
+      if (finalDay(occurrence) >= today) return [occurrence];
+    }
+    return [];
+  })
     .sort((a, b) => a.startDate.localeCompare(b.startDate)
       || (a.startTime || '').localeCompare(b.startTime || ''));
+}
+
+export function pastEvents(events, today) {
+  const past = [];
+  for (const event of events) {
+    for (const occurrence of occurrences(event)) {
+      if (finalDay(occurrence) >= today) break;
+      past.push(occurrence);
+    }
+  }
+  return past.sort((a, b) => finalDay(b).localeCompare(finalDay(a))
+    || (b.endTime || '23:59').localeCompare(a.endTime || '23:59'));
 }
