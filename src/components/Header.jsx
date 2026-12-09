@@ -3,6 +3,51 @@ import { Link } from 'react-router-dom';
 import { assetUrl } from '../lib/url';
 import { LinkedInIcon } from './Icons';
 
+const institutionLocation = 'Nishchintapur, Budge Budge, Kolkata, West Bengal - 700138';
+const institutionContact = 'Contact: 033-24820676 / 8420123333 / 9007118943 / 9836888444 / 9230977199';
+
+function InstitutionMarks() {
+  return (
+    <div
+      className="institution-marks"
+      aria-label="Institutional university, council and accreditation marks"
+    >
+      <div className="institution-mark">
+        <img
+          src={assetUrl('assets/images/MAKAUAT_LOGO-vykHIc64.webp')}
+          alt="Maulana Abul Kalam Azad University of Technology"
+          width="72"
+          height="64"
+        />
+      </div>
+      <div className="institution-mark">
+        <img
+          src={assetUrl('assets/images/goverment.webp')}
+          alt="West Bengal State Council of Technical and Vocational Education and Skill Development"
+          width="72"
+          height="64"
+        />
+      </div>
+      <div className="institution-mark">
+        <img
+          src={assetUrl('assets/images/NBA_LOGO-BY-rDZVZ.png')}
+          alt="National Board of Accreditation"
+          width="72"
+          height="64"
+        />
+      </div>
+      <div className="institution-mark">
+        <img
+          src={assetUrl('assets/images/NAAC_LOGO-BslajgpV.png')}
+          alt="National Assessment and Accreditation Council"
+          width="72"
+          height="64"
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function Header({ activeSection = 'home' }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const drawerRef = useRef(null);
@@ -40,6 +85,13 @@ export default function Header({ activeSection = 'home' }) {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1081px)');
+    const resetMenu = () => { if (desktop.matches) setMenuOpen(false); };
+    desktop.addEventListener('change', resetMenu);
+    return () => desktop.removeEventListener('change', resetMenu);
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
@@ -67,50 +119,14 @@ export default function Header({ activeSection = 'home' }) {
               Approved by AICTE, Govt. of India and affiliated to MAKAUT &amp; WBSCVTESD
             </span>
             <span className="institution-location">
-              Nishchintapur, Budge Budge, Kolkata, West Bengal - 700138
+              {institutionLocation}
             </span>
             <span className="institution-contact">
-              Contact: 033-24820676 / 8420123333 / 9007118943 / 9836888444 / 9230977199
+              {institutionContact}
             </span>
           </div>
         </div>
-        <div
-          className="institution-marks"
-          aria-label="Institutional university, council and accreditation marks"
-        >
-          <div className="institution-mark">
-            <img
-              src={assetUrl('assets/images/MAKAUAT_LOGO-vykHIc64.webp')}
-              alt="Maulana Abul Kalam Azad University of Technology"
-              width="72"
-              height="64"
-            />
-          </div>
-          <div className="institution-mark">
-            <img
-              src={assetUrl('assets/images/goverment.webp')}
-              alt="West Bengal State Council of Technical and Vocational Education and Skill Development"
-              width="72"
-              height="64"
-            />
-          </div>
-          <div className="institution-mark">
-            <img
-              src={assetUrl('assets/images/NBA_LOGO-BY-rDZVZ.png')}
-              alt="National Board of Accreditation"
-              width="72"
-              height="64"
-            />
-          </div>
-          <div className="institution-mark">
-            <img
-              src={assetUrl('assets/images/NAAC_LOGO-BslajgpV.png')}
-              alt="National Assessment and Accreditation Council"
-              width="72"
-              height="64"
-            />
-          </div>
-        </div>
+        <InstitutionMarks />
       </div>
 
       <div className="container nav-container">
@@ -375,6 +391,11 @@ export default function Header({ activeSection = 'home' }) {
             <LinkedInIcon size={18} />
             Official LinkedIn
           </a>
+        </div>
+        <div className="drawer-institution">
+          <InstitutionMarks />
+          <span className="drawer-location">{institutionLocation}</span>
+          <span className="drawer-contact">{institutionContact}</span>
         </div>
       </div>
     </header>

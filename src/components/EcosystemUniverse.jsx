@@ -139,16 +139,14 @@ export default function EcosystemUniverse() {
         (_, index) => -Math.PI / 2 + index * ((Math.PI * 2) / Math.max(1, planets.length))
       );
       const period = 72000;
-      const rx = stage.clientWidth * (small ? 0.34 : 0.39);
-      const ry = stage.clientHeight * (small ? 0.35 : 0.39);
+      const rx = small ? 34 : 39;
+      const ry = small ? 35 : 39;
       const t = reduced ? 0 : now;
 
       planets.forEach((planet, index) => {
         const angle = phases[index] + (t * Math.PI * 2) / period + rotation;
-        const x = stage.clientWidth / 2 + Math.cos(angle) * rx;
-        const y = stage.clientHeight / 2 + Math.sin(angle) * ry;
-        planet.style.setProperty('--planet-x', `${(x / stage.clientWidth) * 100}%`);
-        planet.style.setProperty('--planet-y', `${(y / stage.clientHeight) * 100}%`);
+        planet.style.setProperty('--planet-x', `${50 + Math.cos(angle) * rx}%`);
+        planet.style.setProperty('--planet-y', `${50 + Math.sin(angle) * ry}%`);
       });
     },
     [particles]
@@ -162,12 +160,17 @@ export default function EcosystemUniverse() {
 
     stage?.classList.toggle('universe-galaxy-paused', !shouldAnimate);
 
+    const phone = window.matchMedia('(max-width: 767px)');
+    let lastPaint = -Infinity;
     const tick = (now) => {
       state.frameId = 0;
       if (!state.visible || state.dossierOpen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
       }
-      drawGalaxy(now);
+      if (!phone.matches || now - lastPaint >= 32) {
+        drawGalaxy(now);
+        lastPaint = now;
+      }
       state.frameId = window.requestAnimationFrame(tick);
     };
 
