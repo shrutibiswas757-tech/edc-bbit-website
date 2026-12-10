@@ -18,8 +18,10 @@ import {
 } from '../lib/supabase';
 import { validateWebUrl } from '../lib/url';
 import '../styles/admin.css';
+import StartupAdmin from '../startups/StartupAdmin';
 
 const TABS = [
+  { id: 'startups-panel', label: 'Startups' },
   { id: 'members-panel', label: 'Core members' },
   { id: 'volunteers-panel', label: 'Volunteers' },
   { id: 'speakers-panel', label: 'Speakers' },
@@ -885,6 +887,7 @@ export default function AdminPage() {
             ))}
           </nav>
 
+          {activeTab === 'startups-panel' && <StartupAdmin />}
           {/* 1. Core Members Panel */}
           {(activeTab === 'members-panel' || isVolunteerTab) && (
             <section id={activeTab} className="admin-panel admin-content-panel" role="tabpanel">
