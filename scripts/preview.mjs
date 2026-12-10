@@ -58,9 +58,9 @@ await waitForMock();
 // so the preview serves the production bundle with the mock backend baked in.
 console.log('Building the preview bundle…');
 await new Promise((resolve, reject) => {
-  const build = spawn('npm', ['run', 'build'], {
+  const build = spawn('bun', ['run', 'build'], {
     cwd: root,
-    shell: true,
+    shell: false,
     env: {
       ...process.env,
       VITE_SUPABASE_URL: `http://localhost:${MOCK_PORT}`,

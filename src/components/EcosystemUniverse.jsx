@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { INITIAL_EDC_DATA } from '../data/edcData';
 import { ExternalLinkIcon } from './Icons';
 
@@ -425,15 +426,25 @@ export default function EcosystemUniverse() {
                 🔍 Explore {selectedNode.title} Dossier
               </button>
               {selectedNode.url && selectedNode.url !== '#' && (
-                <a
-                  id="universe-detail-url"
-                  href={selectedNode.url}
-                  target={selectedNode.url.startsWith('#') ? undefined : '_blank'}
-                  rel={selectedNode.url.startsWith('#') ? undefined : 'noopener noreferrer'}
-                  className="btn btn-outline btn-sm"
-                >
-                  {selectedNode.urlLabel || 'Visit Official Portal'}
-                </a>
+                selectedNode.url.startsWith('/') ? (
+                  <Link
+                    id="universe-detail-url"
+                    to={selectedNode.url}
+                    className="btn btn-outline btn-sm"
+                  >
+                    {selectedNode.urlLabel || 'Visit Official Portal'}
+                  </Link>
+                ) : (
+                  <a
+                    id="universe-detail-url"
+                    href={selectedNode.url}
+                    target={selectedNode.url.startsWith('#') ? undefined : '_blank'}
+                    rel={selectedNode.url.startsWith('#') ? undefined : 'noopener noreferrer'}
+                    className="btn btn-outline btn-sm"
+                  >
+                    {selectedNode.urlLabel || 'Visit Official Portal'}
+                  </a>
+                )
               )}
             </div>
           </div>
@@ -518,19 +529,31 @@ export default function EcosystemUniverse() {
                 flexWrap: 'wrap',
               }}
             >
-              <a
-                id="planet-modal-action-btn"
-                href={dossierNode.url || '#'}
-                target={dossierNode.url?.startsWith('#') ? undefined : '_blank'}
-                rel={dossierNode.url?.startsWith('#') ? undefined : 'noopener noreferrer'}
-                className="btn btn-primary"
-                onClick={() => {
-                  if (dossierNode.url?.startsWith('#')) closeDossier();
-                }}
-              >
-                <span>{dossierNode.urlLabel || 'Visit Resource Portal'}</span>
-                <ExternalLinkIcon size={16} />
-              </a>
+              {dossierNode.url?.startsWith('/') ? (
+                <Link
+                  id="planet-modal-action-btn"
+                  to={dossierNode.url}
+                  className="btn btn-primary"
+                  onClick={closeDossier}
+                >
+                  <span>{dossierNode.urlLabel || 'Visit Resource Portal'}</span>
+                  <ExternalLinkIcon size={16} />
+                </Link>
+              ) : (
+                <a
+                  id="planet-modal-action-btn"
+                  href={dossierNode.url || '#'}
+                  target={dossierNode.url?.startsWith('#') ? undefined : '_blank'}
+                  rel={dossierNode.url?.startsWith('#') ? undefined : 'noopener noreferrer'}
+                  className="btn btn-primary"
+                  onClick={() => {
+                    if (dossierNode.url?.startsWith('#')) closeDossier();
+                  }}
+                >
+                  <span>{dossierNode.urlLabel || 'Visit Resource Portal'}</span>
+                  <ExternalLinkIcon size={16} />
+                </a>
+              )}
               <button type="button" className="btn btn-secondary" onClick={closeDossier}>
                 Close Dossier
               </button>

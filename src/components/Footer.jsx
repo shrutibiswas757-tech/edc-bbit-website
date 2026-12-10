@@ -63,7 +63,7 @@ export default function Footer() {
               <li><a href="#events">Flagship Hackathons</a></li>
               <li><a href="#team">Core Committee</a></li>
               <li><Link to="/alumni">Alumni &amp; Former Members</Link></li>
-              <li><Link to="/startups">Campus Startups</Link></li>
+              <li><Link to="/startups">Entrepreneurship &amp; Startups</Link></li>
               <li><a href="#join">Student Membership</a></li>
             </ul>
           </div>
