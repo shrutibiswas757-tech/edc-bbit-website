@@ -15,7 +15,7 @@ create policy "Startup administrators" on public.startup_directory for all to au
   using (auth.jwt()->'app_metadata'->>'role' = 'admin')
   with check (auth.jwt()->'app_metadata'->>'role' = 'admin');
 insert into public.startup_directory (id,content,published) values
-  ('fsl','{"background":{"small":"assets/startups/fsl-640.webp","smallWidth":640,"large":"assets/startups/fsl-1600.webp","width":1600,"height":900}}',true)
+  ('fsl','{"name":"FSL – Firewall Security Lab","background":{"small":"assets/startups/fsl-640.webp","smallWidth":640,"large":"assets/startups/fsl-1600.webp","width":1600,"height":900}}',true)
 on conflict (id) do nothing;
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
 values ('startup-pictures','startup-pictures',true,3145728,array['image/webp'])

@@ -253,31 +253,11 @@ export default function Header({ activeSection = 'home' }) {
                 <li><Link to="/alumni">Alumni</Link></li>
               </ul>
             </li>
-            <li>
-              <Link to="/startups" className="nav-link">Entrepreneurship and Startups</Link>
-            </li>
-            <li>
-              <Link to="/startups" className="nav-link">
-                Entrepreneurship
-              </Link>
-            </li>
-            <li>
-<<<<<<< HEAD
-              <Link to="/startups" className="nav-link">Entrepreneurship and Startups</Link>
-=======
-              <Link to="/startups" className="nav-link">
-                Entrepreneurship
-              </Link>
->>>>>>> origin/main
-            </li>
-            <li>
-              <Link to="/startups" className="nav-link">Entrepreneurship and Startups</Link>
-            </li>
-            <li>
-              <Link to="/startups" className="nav-link">
-                Entrepreneurship
-              </Link>
-            </li>
+          <li>
+          <Link to="/startups" className="nav-link">
+            Entrepreneurship
+          </Link>
+        </li>
             <li>
               <Link to="/admin" className="nav-link">
                 Admin
@@ -290,8 +270,6 @@ export default function Header({ activeSection = 'home' }) {
             </a>
           </div>
         </nav>
-
-        {/* Hamburger Button (Mobile) */}
         <button
           ref={hamburgerRef}
           id="hamburger-toggle"
@@ -392,26 +370,7 @@ export default function Header({ activeSection = 'home' }) {
               </li>
             </ul>
           </li>
-          <li>
-            <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>Entrepreneurship and Startups</Link>
-          </li>
-          <li>
-            <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>
-              Entrepreneurship &amp; Startups
-            </Link>
-          </li>
-          <li>
-<<<<<<< HEAD
-            <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>Entrepreneurship and Startups</Link>
-=======
-            <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>
-              Entrepreneurship &amp; Startups
-            </Link>
->>>>>>> origin/main
-          </li>
-          <li>
-            <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>Entrepreneurship and Startups</Link>
-          </li>
+
           <li>
             <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>
               Entrepreneurship &amp; Startups

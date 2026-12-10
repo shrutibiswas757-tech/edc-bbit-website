@@ -32,6 +32,11 @@ create policy "Startup administrators"
   using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
   with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
+-- Relax the legacy cover-required constraint BEFORE seeding, because '@settings'
+-- is published but has no cover picture and would violate it otherwise.
+alter table public.startup_directory drop constraint if exists published_picture;
+alter table public.startup_directory drop constraint if exists startup_name_required;
+
 -- Backfill full FSL record before adding name constraint; preserve any admin edits already saved.
 insert into public.startup_directory (id, content, published)
 values (
@@ -93,9 +98,7 @@ values (
 )
 on conflict (id) do nothing;
 
--- Relax old cover-required check constraint; require only a non-empty startup name for startup rows.
-alter table public.startup_directory drop constraint if exists published_picture;
-alter table public.startup_directory drop constraint if exists startup_name_required;
+-- Require only a non-empty startup name for startup rows ('@' rows exempt).
 alter table public.startup_directory
   add constraint startup_name_required check (
     left(id, 1) = '@' or length(btrim(coalesce(content ->> 'name', ''))) > 0

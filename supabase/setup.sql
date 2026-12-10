@@ -224,6 +224,11 @@ create table if not exists public.startup_directory (
   content jsonb not null default '{}',
   published boolean not null default false
 );
+
+-- Drop the legacy cover-required constraint BEFORE seeding, because '@settings'
+-- is published but has no cover picture and would violate it otherwise.
+alter table public.startup_directory drop constraint if exists published_picture;
+alter table public.startup_directory drop constraint if exists startup_name_required;
 alter table public.startup_directory enable row level security;
 grant select on public.startup_directory to anon, authenticated;
 grant insert, update, delete on public.startup_directory to authenticated;
@@ -302,8 +307,6 @@ values (
 )
 on conflict (id) do nothing;
 
-alter table public.startup_directory drop constraint if exists published_picture;
-alter table public.startup_directory drop constraint if exists startup_name_required;
 alter table public.startup_directory
   add constraint startup_name_required check (
     left(id, 1) = '@' or length(btrim(coalesce(content ->> 'name', ''))) > 0

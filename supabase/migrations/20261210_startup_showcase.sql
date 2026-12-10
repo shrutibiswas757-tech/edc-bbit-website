@@ -1,16 +1,29 @@
 ﻿begin;
+
 alter table public.startup_directory
   add column if not exists created_at timestamptz not null default now(),
   add column if not exists updated_at timestamptz not null default now();
+
 alter table public.startup_directory drop constraint if exists published_picture;
+
+update public.startup_directory
+set content = '{"successful":true,"featured":true,"slug":"fsl"}'::jsonb || content
+where id = 'fsl';
+
+-- Recreate the cover-required check BEFORE seeding samples. Each sample carries
+-- its own "background", so the constraint can hold for all new/updated rows;
+-- NOT VALID avoids failing on pre-existing rows (e.g., '@settings' or drafts
+-- without a cover).
 alter table public.startup_directory add constraint published_picture check (
   not published or id in ('@home','@directory','@cover','@about') or coalesce(content #>> '{background,large}', '') <> ''
-);
-update public.startup_directory set content = '{"successful":true,"featured":true,"slug":"fsl"}'::jsonb || content where id='fsl';
+) not valid;
+
 drop policy if exists "Read published startup content" on public.startup_directory;
 create policy "Read published startup content" on public.startup_directory for select using
   (published and (id in ('@home','@directory','@cover','@about') or content->'successful' = 'true'::jsonb));
+
 grant delete on public.startup_directory to authenticated;
+
 create unique index if not exists startup_public_slug on public.startup_directory
   ((coalesce(content->>'slug',id))) where left(id,1) <> '@';
 
@@ -22,7 +35,7 @@ begin
   new.updated_at := now();
   if tg_op='UPDATE' then new.created_at := old.created_at; end if;
   if left(new.id,1)='@' then
-    if new.id not in ('@home','@directory','@cover','@about') then raise exception 'Unknown site setting'; end if;
+    if new.id not in ('@home','@directory','@cover','@about','@settings') then raise exception 'Unknown site setting'; end if;
   else
     if length(trim(coalesce(c->>'name',case when new.id='fsl' then 'FSL' end,''))) not between 1 and 200 then raise exception 'Enter a startup name'; end if;
     if coalesce(c->>'slug',new.id) !~ '^[a-z0-9]+(-[a-z0-9]+)*$' or coalesce(c->>'slug',new.id) in ('about','directory') then raise exception 'Invalid or reserved startup slug'; end if;
@@ -56,6 +69,7 @@ begin
   end loop;
   return new;
 end $$;
+
 drop trigger if exists validate_startup on public.startup_directory;
 create trigger validate_startup before insert or update on public.startup_directory for each row execute function public.validate_startup_record();
 
@@ -72,5 +86,7 @@ from (values
  ('sample-seed','Seed Collective','Agriculture','2023-2027',true,false,false)
 ) as samples(slug,title,sector,batch,published,successful,featured)
 on conflict (id) do nothing;
+
 notify pgrst,'reload schema';
+
 commit;
