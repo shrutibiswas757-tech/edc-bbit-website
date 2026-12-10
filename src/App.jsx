@@ -32,6 +32,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/startups" element={<StartupPages />} />
           <Route path="/startups/directory" element={<StartupPages directory />} />
+          <Route path="/startups/about" element={<StartupPages about />} />
           <Route path="/startups/:id" element={<StartupPages />} />
           <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route path="/admin" element={<AdminPage />} />

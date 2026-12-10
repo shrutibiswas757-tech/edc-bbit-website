@@ -1,7 +1,12 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": { "api/startup-profile.js": { "includeFiles": "dist/index.html" } },
   "rewrites": [
+    { "source": "/startups", "destination": "/startups/index.html" },
+    { "source": "/startups/directory", "destination": "/startups/directory/index.html" },
+    { "source": "/startups/about", "destination": "/startups/about/index.html" },
+    { "source": "/startups/:slug", "destination": "/api/startup-profile?slug=:slug" },
     {
       "source": "/(.*)",
       "destination": "/index.html"

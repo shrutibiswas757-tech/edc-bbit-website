@@ -1,12 +1,11 @@
 import { supabase } from '../lib/supabase';
 
 export const accepted = 'image/jpeg,image/png,image/webp';
-export async function uploadPicture(file, site = false) {
+export async function uploadPicture(file, site = false, minimum = site ? 1200 : 800) {
   if (!file || !accepted.split(',').includes(file.type)) throw new Error('Choose a JPG, PNG or WebP image.');
   if (file.size > 3 * 1024 ** 2) throw new Error('Picture must be 3 MB or smaller.');
   const bitmap = await createImageBitmap(file);
   try {
-    const minimum = site ? 1200 : 800;
     if (bitmap.width < minimum) throw new Error('Picture must be at least ' + minimum + 'px wide.');
     const directory = crypto.randomUUID();
     const bucket = supabase.storage.from('startup-pictures');
