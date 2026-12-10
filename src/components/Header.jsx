@@ -254,6 +254,11 @@ export default function Header({ activeSection = 'home' }) {
               </ul>
             </li>
             <li>
+              <Link to="/startups" className="nav-link">
+                Entrepreneurship
+              </Link>
+            </li>
+            <li>
               <Link to="/admin" className="nav-link">
                 Admin
               </Link>
@@ -366,6 +371,11 @@ export default function Header({ activeSection = 'home' }) {
                 </Link>
               </li>
             </ul>
+          </li>
+          <li>
+            <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>
+              Entrepreneurship &amp; Startups
+            </Link>
           </li>
           <li>
             <Link to="/admin" className="mobile-nav-link" onClick={closeMenu}>

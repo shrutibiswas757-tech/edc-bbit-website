@@ -211,7 +211,7 @@ export const INITIAL_EDC_DATA = {
         'Pinggy (Founded by Alum Dr. Bishakh Chandra Ghosh - 6x Growth)',
       ],
       stats: '18+ Active Student Startups • SIH Finalist Teams',
-      url: 'https://www.linkedin.com/company/ed-cell-bbit/',
+      url: '/startups',
       urlLabel: 'Discover BBIT Student Startups',
     },
     {
