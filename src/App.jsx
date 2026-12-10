@@ -30,6 +30,7 @@ export default function App() {
       <Suspense fallback={<div style={{ padding: '3rem', textAlign: 'center' }}>Loading…</div>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/entrepreneurship" element={<StartupPages />} />
           <Route path="/startups" element={<StartupPages />} />
           <Route path="/startups/directory" element={<StartupPages directory />} />
           <Route path="/startups/about" element={<StartupPages about />} />

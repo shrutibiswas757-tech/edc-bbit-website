@@ -257,6 +257,28 @@ export default function Header({ activeSection = 'home' }) {
               <Link to="/startups" className="nav-link">Entrepreneurship and Startups</Link>
             </li>
             <li>
+              <Link to="/startups" className="nav-link">
+                Entrepreneurship
+              </Link>
+            </li>
+            <li>
+<<<<<<< HEAD
+              <Link to="/startups" className="nav-link">Entrepreneurship and Startups</Link>
+=======
+              <Link to="/startups" className="nav-link">
+                Entrepreneurship
+              </Link>
+>>>>>>> origin/main
+            </li>
+            <li>
+              <Link to="/startups" className="nav-link">Entrepreneurship and Startups</Link>
+            </li>
+            <li>
+              <Link to="/startups" className="nav-link">
+                Entrepreneurship
+              </Link>
+            </li>
+            <li>
               <Link to="/admin" className="nav-link">
                 Admin
               </Link>
@@ -372,6 +394,28 @@ export default function Header({ activeSection = 'home' }) {
           </li>
           <li>
             <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>Entrepreneurship and Startups</Link>
+          </li>
+          <li>
+            <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>
+              Entrepreneurship &amp; Startups
+            </Link>
+          </li>
+          <li>
+<<<<<<< HEAD
+            <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>Entrepreneurship and Startups</Link>
+=======
+            <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>
+              Entrepreneurship &amp; Startups
+            </Link>
+>>>>>>> origin/main
+          </li>
+          <li>
+            <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>Entrepreneurship and Startups</Link>
+          </li>
+          <li>
+            <Link to="/startups" className="mobile-nav-link" onClick={closeMenu}>
+              Entrepreneurship &amp; Startups
+            </Link>
           </li>
           <li>
             <Link to="/admin" className="mobile-nav-link" onClick={closeMenu}>
